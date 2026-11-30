@@ -179,8 +179,8 @@
 
     <nav id="navigation">
         <a href="index.html">Home</a>
-        <a href="register.html">Register</a>
-        <a href="Login.html">Login</a>
+        <a href="register.Html">Register</a>
+        <a href="Login.Html">Login</a>
     </nav>
 </header>
 
@@ -190,8 +190,8 @@
     <p>Explore your favourite casino games in our gaming lobby.</p>
 
     <div class="hero-buttons" id="heroButtons">
-        <a href="register.html" class="register-btn">Create Account</a>
-        <a href="Login.html" class="login-btn">Login</a>
+        <a href="register.Html" class="register-btn">Create Account</a>
+        <a href="Login.Html" class="login-btn">Login</a>
     </div>
 </section>
 
@@ -278,12 +278,12 @@
 
             navigation.innerHTML = `
                 <a href="index.html">Home</a>
-                <a href="dashboard.html">Dashboard</a>
+                <a href="dashboard.Html">Dashboard</a>
                 <a href="games.html">Games</a>
             `;
 
             heroButtons.innerHTML = `
-                <a href="dashboard.html" class="register-btn">
+                <a href="dashboard.Html" class="register-btn">
                     Go to Dashboard
                 </a>
                 <a href="games.html" class="login-btn">
@@ -303,7 +303,7 @@
         const loggedIn = localStorage.getItem("casinoLoggedIn") === "true";
 
         if (loggedIn) {
-            window.location.href = "dashboard.html";
+            window.location.href = "dashboard.Html";
         } else {
             window.location.href = "Login.html";
         }
