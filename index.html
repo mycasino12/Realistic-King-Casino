@@ -177,9 +177,9 @@
 <header>
     <h1>REALISTIC 👑 King Casino</h1>
 
-    <nav id="navigation">
+    <nav>
         <a href="index.html">Home</a>
-        <a href="register.Html">Register</a>
+        <a href="Register.Html">Register</a>
         <a href="Login.Html">Login</a>
     </nav>
 </header>
@@ -189,9 +189,14 @@
 
     <p>Explore your favourite casino games in our gaming lobby.</p>
 
-    <div class="hero-buttons" id="heroButtons">
-        <a href="register.Html" class="register-btn">Create Account</a>
+    <div class="hero-buttons">
+        <a href="Register.Html" class="register-btn">Create Account</a>
+
         <a href="Login.Html" class="login-btn">Login</a>
+
+        <a href="Promotion.Html" class="login-btn">
+            Promotions & Support
+        </a>
     </div>
 </section>
 
@@ -205,7 +210,7 @@
             <div class="game-icon">🎰</div>
             <h3>Slot Machine</h3>
             <p>Spin and enjoy our slot game.</p>
-            <button onclick="selectGame('Slot Machine', 'slots.html')">
+            <button onclick="selectGame('Slot Machine', 'Slots.htm')">
                 Play Slots
             </button>
         </div>
@@ -214,7 +219,7 @@
             <div class="game-icon">🎡</div>
             <h3>Roulette</h3>
             <p>Try your luck with the roulette wheel.</p>
-            <button onclick="selectGame('Roulette', 'roulette.html')">
+            <button onclick="selectGame('Roulette', 'Roulette.html')">
                 Explore
             </button>
         </div>
@@ -223,7 +228,7 @@
             <div class="game-icon">🃏</div>
             <h3>Blackjack</h3>
             <p>Enjoy the classic blackjack card game.</p>
-            <button onclick="selectGame('Blackjack', 'blackjack.html')">
+            <button onclick="selectGame('Blackjack', 'Blackjack.html')">
                 Explore
             </button>
         </div>
@@ -232,7 +237,7 @@
             <div class="game-icon">♠️</div>
             <h3>Poker</h3>
             <p>Discover our poker game.</p>
-            <button onclick="selectGame('Poker', 'poker.html')">
+            <button onclick="selectGame('Poker', 'Poker.html')">
                 Explore
             </button>
         </div>
@@ -266,50 +271,21 @@
 
 <script>
 
-    // Update the homepage buttons if the player is logged in
-    function updateNavigation() {
+// SELECT GAME
+function selectGame(gameName, gamePath) {
 
-        const loggedIn = localStorage.getItem("casinoLoggedIn") === "true";
+    localStorage.setItem("selectedGame", gameName);
+    localStorage.setItem("selectedGamePath", gamePath);
 
-        const navigation = document.getElementById("navigation");
-        const heroButtons = document.getElementById("heroButtons");
+    const loggedIn =
+        localStorage.getItem("casinoLoggedIn") === "true";
 
-        if (loggedIn) {
-
-            navigation.innerHTML = `
-                <a href="index.html">Home</a>
-                <a href="dashboard.Html">Dashboard</a>
-                <a href="games.html">Games</a>
-            `;
-
-            heroButtons.innerHTML = `
-                <a href="dashboard.Html" class="register-btn">
-                    Go to Dashboard
-                </a>
-               <a href="Promotion.Html" class="login-btn">Promotions & Support
-                </a>
-            `;
-
-        }
+    if (loggedIn) {
+        window.location.href = "dashboard.Html";
+    } else {
+        window.location.href = "Login.Html";
     }
-
-    // Save the selected game and direct the visitor
-    function selectGame(gameName, gamePath) {
-
-        localStorage.setItem("selectedGame", gameName);
-        localStorage.setItem("selectedGamePath", gamePath);
-
-        const loggedIn = localStorage.getItem("casinoLoggedIn") === "true";
-
-        if (loggedIn) {
-            window.location.href = "dashboard.Html";
-        } else {
-            window.location.href = "Login.html";
-        }
-    }
-
-    // Run when the homepage loads
-    updateNavigation();
+}
 
 </script>
 
