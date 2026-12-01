@@ -207,7 +207,7 @@ footer{
 
  <nav>
   <a href="dashboard.Html">Dashboard</a>
-  <a href="Payment.Html">Payment</a>
+  <a href="Payment.html">Payment</a>
   <a href="Profile.Html">Profile</a>
   <a href="wallet.html">Wallet</a>
   <a href="Promotion.Html">Support</a>
@@ -227,7 +227,7 @@ footer{
   <p>Complete the payment step and submit your receipt for review.</p>
   <p id="paymentStatus">Payment status: Not submitted</p>
 
-  <button class="payment-button" onclick="location.href='Payment.Html'">
+  <button class="payment-button" onclick="location.href='Payment.html'">
    Continue to Payment
   </button>
  </div>
@@ -465,7 +465,7 @@ function continueGame(){
 
  if(!isPaymentApproved()){
   alert("Please complete payment and wait for approval before playing.");
-  location.href = "Payment.Html";
+  location.href = "Payment.html";
   return;
  }
 
@@ -479,7 +479,7 @@ function openGames(){
 
  if(!isPaymentApproved()){
   alert("Please complete payment and wait for approval before accessing games.");
-  location.href = "Payment.Html";
+  location.href = "Payment.html";
   return;
  }
 
