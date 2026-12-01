@@ -4,7 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> Realistic King Casino - Games</title>
+<title>Realistic King Casino - Games</title>
+
+<script>
+if(localStorage.getItem("casinoPaymentStatus") !== "approved"){
+    alert("Payment approval is required before entering the Gaming Lobby.");
+    window.location.replace("Payment.html");
+}
+</script>
 
 <style>
 *{
@@ -218,9 +225,9 @@ footer{
  <div class="message" id="withdrawMessage">
   <h3>Gold Withdrawal</h3>
   <p>
-   🏆 **Gold Withdrawal**
+   Gold Withdrawal
 
-Keep playing and enjoy the games! Your coin score is currently up to 20,000. lets save it all for you Mega hits! 
+Keep playing and enjoy the games! Your coin score is currently up to 20,000. Let's save it all for you Mega hits!
 
 Enjoy the games and have fun! 🎮👑
   </p>
@@ -308,6 +315,16 @@ Enjoy the games and have fun! 🎮👑
 
 <script>
 
+// CHECK PAYMENT BEFORE OPENING ANY GAME
+function checkPayment(){
+    if(localStorage.getItem("casinoPaymentStatus") !== "approved"){
+        alert("Payment approval is required before playing.");
+        window.location.replace("Payment.html");
+        return false;
+    }
+    return true;
+}
+
 // DISPLAY SCORE
 const Score = Number(
  localStorage.getItem("Score") || 0
@@ -330,6 +347,7 @@ function closeWithdrawalMessage(){
 
 // OPEN GAME
 function playGame(path){
+ if(!checkPayment()) return;
  window.location.href = path;
 }
 
