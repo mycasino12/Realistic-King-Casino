@@ -143,6 +143,7 @@ footer{
 
 .live-player-card{
  display:flex;
+ flex-wrap:wrap;
  align-items:center;
  gap:12px;
  background:#0b1020;
@@ -197,6 +198,26 @@ footer{
  color:#22c55e;
 }
 
+.live-player-comment{
+ flex-basis:100%;
+ background:#151c30;
+ border-left:3px solid #f4c542;
+ padding:10px 12px;
+ border-radius:8px;
+ color:#d1d5db;
+ font-size:13px;
+ line-height:1.5;
+ margin-top:5px;
+}
+
+.demo-comment-label{
+ color:#f4c542;
+ font-size:11px;
+ font-weight:bold;
+ display:block;
+ margin-bottom:4px;
+}
+
 </style>
 </head>
 
@@ -206,11 +227,11 @@ footer{
  <div class="logo">👑 KING CASINO</div>
 
  <nav>
-  <a href="dashboard.Html">Dashboard</a>
+  <a href="Dashboard.Html">Dashboard</a>
   <a href="Payment.html">Payment</a>
   <a href="Profile.Html">Profile</a>
   <a href="wallet.html">Wallet</a>
-  <a href="Promotion.Html">Support</a>
+  <a href="support.html">Support</a>
  </nav>
 </header>
 
@@ -287,6 +308,10 @@ footer{
      <span class="live-player-name">Alex Morgan</span>
      <span class="live-player-status">● Online</span>
     </div>
+    <div class="live-player-comment">
+     <span class="demo-comment-label">SAMPLE DEMO COMMENT</span>
+     “I enjoy exploring the slot game during my demo session.”
+    </div>
    </div>
 
    <!-- PLAYER 2 -->
@@ -299,6 +324,10 @@ footer{
     <div class="live-player-info">
      <span class="live-player-name">Sophia Williams</span>
      <span class="live-player-status">● Online</span>
+    </div>
+    <div class="live-player-comment">
+     <span class="demo-comment-label">SAMPLE DEMO COMMENT</span>
+     “Trying out the different games has been interesting!”
     </div>
    </div>
 
@@ -313,6 +342,10 @@ footer{
      <span class="live-player-name">Daniel Carter</span>
      <span class="live-player-status">● Online</span>
     </div>
+    <div class="live-player-comment">
+     <span class="demo-comment-label">SAMPLE DEMO COMMENT</span>
+     “I reached 20,000 demo coins in this sample session.”
+    </div>
    </div>
 
    <!-- PLAYER 4 -->
@@ -325,6 +358,10 @@ footer{
     <div class="live-player-info">
      <span class="live-player-name">Emma Johnson</span>
      <span class="live-player-status">● Online</span>
+    </div>
+    <div class="live-player-comment">
+     <span class="demo-comment-label">SAMPLE DEMO COMMENT</span>
+     “Roulette is one of the games I like testing here.”
     </div>
    </div>
 
@@ -339,6 +376,10 @@ footer{
      <span class="live-player-name">Ryan Cooper</span>
      <span class="live-player-status">● Online</span>
     </div>
+    <div class="live-player-comment">
+     <span class="demo-comment-label">SAMPLE DEMO COMMENT</span>
+     “I am learning the rules and trying the games out.”
+    </div>
    </div>
 
    <!-- PLAYER 6 -->
@@ -351,6 +392,10 @@ footer{
     <div class="live-player-info">
      <span class="live-player-name">Olivia James</span>
      <span class="live-player-status">● Online</span>
+    </div>
+    <div class="live-player-comment">
+     <span class="demo-comment-label">SAMPLE DEMO COMMENT</span>
+     “Checking out the games and keeping track of my demo score.”
     </div>
    </div>
 
@@ -366,7 +411,7 @@ footer{
    <a href="wallet.html">Wallet</a>
    <a href="Transactions.Html">Transactions</a>
    <a href="Promotion.Html">Promotions</a>
-   <a href="Promotion.Html">Support</a>
+   <a href="support.html">Support</a>
   </div>
  </div>
 
@@ -408,14 +453,21 @@ updateBalance();
 // GET CREDITS
 function getCredits(){
 
- if(!isPaymentApproved()){
-  alert("Please complete payment and wait for approval.");
-  location.href = "Payment.Html";
-  return;
- }
+ let balance = Number(
+  localStorage.getItem("casinoBalance") || 0
+ );
+
+ balance += 1000;
+
+ localStorage.setItem(
+  "casinoBalance",
+  balance.toString()
+ );
+
+ updateBalance();
 
  document.getElementById("creditMessage").textContent =
-  "Credits are earned by winning games.";
+  "1,000 credits added.";
 }
 
 // PAYMENT STATUS
@@ -507,7 +559,7 @@ function logout(){
 
  localStorage.setItem("casinoLoggedIn","false");
 
- location.href = "Login.Html";
+ location.href = "Login.html";
 }
 
 </script>
