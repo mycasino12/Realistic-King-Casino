@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -207,11 +206,11 @@ footer{
  <div class="logo">👑 KING CASINO</div>
 
  <nav>
-  <a href="Dashboard.Html">Dashboard</a>
-  <a href="Payment.html">Payment</a>
+  <a href="dashboard.Html">Dashboard</a>
+  <a href="Payment.Html">Payment</a>
   <a href="Profile.Html">Profile</a>
   <a href="wallet.html">Wallet</a>
-  <a href="support.html">Support</a>
+  <a href="Promotion.Html">Support</a>
  </nav>
 </header>
 
@@ -228,7 +227,7 @@ footer{
   <p>Complete the payment step and submit your receipt for review.</p>
   <p id="paymentStatus">Payment status: Not submitted</p>
 
-  <button class="payment-button" onclick="location.href='Payment.html'">
+  <button class="payment-button" onclick="location.href='Payment.Html'">
    Continue to Payment
   </button>
  </div>
@@ -367,7 +366,7 @@ footer{
    <a href="wallet.html">Wallet</a>
    <a href="Transactions.Html">Transactions</a>
    <a href="Promotion.Html">Promotions</a>
-   <a href="support.html">Support</a>
+   <a href="Promotion.Html">Support</a>
   </div>
  </div>
 
@@ -409,21 +408,14 @@ updateBalance();
 // GET CREDITS
 function getCredits(){
 
- let balance = Number(
-  localStorage.getItem("casinoBalance") || 0
- );
-
- balance += 1000;
-
- localStorage.setItem(
-  "casinoBalance",
-  balance.toString()
- );
-
- updateBalance();
+ if(!isPaymentApproved()){
+  alert("Please complete payment and wait for approval.");
+  location.href = "Payment.Html";
+  return;
+ }
 
  document.getElementById("creditMessage").textContent =
-  "1,000 credits added.";
+  "Credits are earned by winning games.";
 }
 
 // PAYMENT STATUS
@@ -473,7 +465,7 @@ function continueGame(){
 
  if(!isPaymentApproved()){
   alert("Please complete payment and wait for approval before playing.");
-  location.href = "Payment.html";
+  location.href = "Payment.Html";
   return;
  }
 
@@ -487,7 +479,7 @@ function openGames(){
 
  if(!isPaymentApproved()){
   alert("Please complete payment and wait for approval before accessing games.");
-  location.href = "Payment.html";
+  location.href = "Payment.Html";
   return;
  }
 
@@ -515,7 +507,7 @@ function logout(){
 
  localStorage.setItem("casinoLoggedIn","false");
 
- location.href = "Login.html";
+ location.href = "Login.Html";
 }
 
 </script>
