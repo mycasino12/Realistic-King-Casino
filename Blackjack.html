@@ -13,7 +13,7 @@
 
 body {
     margin: 0;
-    background: #0b1020;
+    background: #080e19;
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
@@ -32,9 +32,9 @@ header {
 }
 
 .container {
-    max-width: 750px;
+    max-width: 950px;
     margin: 30px auto;
-    padding: 20px;
+    padding: 15px;
 }
 
 .box {
@@ -43,39 +43,153 @@ header {
     border-radius: 15px;
     border: 1px solid #343d59;
     margin-bottom: 20px;
+    box-shadow: 0 8px 25px #0005;
+}
+
+.balance-box {
+    background: #202b43;
+    border: 1px solid #f4c542;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.balance-label {
+    color: #cbd2df;
+    font-size: 13px;
+}
+
+.balance {
+    color: #f4c542;
+    font-size: 27px;
+    font-weight: bold;
+    margin-top: 7px;
 }
 
 .table {
-    background: #075b38;
-    padding: 25px;
-    border-radius: 15px;
-    margin: 20px 0;
+    background: radial-gradient(ellipse at center, #087344, #075532 65%, #043d25);
+    border: 8px solid #956c30;
+    outline: 2px solid #d6ad45;
+    border-radius: 45% / 18%;
+    padding: 30px 15px;
+    margin: 25px auto;
+    min-height: 430px;
+    box-shadow: inset 0 0 25px #001e12, 0 12px 25px #0008;
+}
+
+.table-heading {
+    color: #f7df9b;
+    font-size: 21px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hand-area {
+    margin: 22px auto;
+}
+
+.hand-area h3 {
+    color: #ffe4a1;
+    letter-spacing: 2px;
 }
 
 .cards {
-    font-size: 35px;
-    min-height: 65px;
-    margin: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 115px;
+    align-items: center;
+    margin: 12px;
 }
 
 .card {
-    display: inline-block;
-    background: white;
+    width: 67px;
+    height: 96px;
+    background: linear-gradient(135deg, #fff, #e7e7e7);
     color: #111;
-    padding: 12px;
     border-radius: 8px;
-    margin: 5px;
-    min-width: 45px;
+    border: 1px solid #bbb;
+    box-shadow: 0 5px 9px #0007;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 7px;
+    font-weight: bold;
+    animation: deal .35s ease-out;
 }
 
-.red {
-    color: red;
+.card .corner {
+    text-align: left;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.card .center {
+    font-size: 29px;
+}
+
+.card .bottom {
+    transform: rotate(180deg);
+    align-self: flex-end;
+}
+
+.card.red {
+    color: #d01827;
+}
+
+.card.back {
+    background: repeating-linear-gradient(
+        45deg,
+        #142e64,
+        #142e64 5px,
+        #244b91 5px,
+        #244b91 10px
+    );
+    border: 3px solid #f4c542;
+    color: #f4c542;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+@keyframes deal {
+    from {
+        opacity: 0;
+        transform: translateY(-25px) rotate(-8deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.score {
+    color: #ffe18a;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.controls {
+    margin: 20px auto;
+}
+
+select {
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #b99438;
+    background: #202b43;
+    color: white;
+    width: 90%;
+    max-width: 300px;
+    margin: 8px;
 }
 
 button {
-    background: #f4c542;
+    background: linear-gradient(135deg, #f4c542, #c79727);
     color: #111;
-    padding: 13px 20px;
+    padding: 13px 22px;
     border: 0;
     border-radius: 8px;
     font-weight: bold;
@@ -93,16 +207,39 @@ button:disabled {
 }
 
 #result {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: bold;
-    margin: 20px;
+    margin: 20px auto;
     color: gold;
-    min-height: 30px;
+    min-height: 45px;
+    line-height: 1.6;
 }
 
 a {
     color: #f4c542;
     margin: 10px;
+}
+
+@media(max-width:500px) {
+    .table {
+        border-radius: 25px;
+        border-width: 5px;
+        padding: 20px 8px;
+    }
+
+    .card {
+        width: 54px;
+        height: 82px;
+        padding: 5px;
+    }
+
+    .card .center {
+        font-size: 23px;
+    }
+
+    .cards {
+        gap: 5px;
+    }
 }
 </style>
 </head>
@@ -115,35 +252,67 @@ a {
 
 <div class="container">
 
+<div class="balance-box">
+    <div class="balance-label">YOUR COIN BALANCE</div>
+    <div class="balance" id="balance">0</div>
+</div>
+
 <div class="box">
 
-<h2>🃏 Blackjack Table</h2>
+<h2>🃏 BLACKJACK TABLE</h2>
 
-<button id="startButton" onclick="startGame()">
-START GAME
-</button>
+<p>Beat the dealer without going over 21!</p>
+
+<div class="controls">
+
+    <label for="betAmount">Choose your bet:</label>
+    <br>
+
+    <select id="betAmount">
+        <option value="50">50 Coins</option>
+        <option value="100" selected>100 Coins</option>
+        <option value="250">250 Coins</option>
+        <option value="500">500 Coins</option>
+        <option value="1000">1,000 Coins</option>
+    </select>
+
+</div>
 
 <div class="table">
 
-<h3>Dealer</h3>
+<div class="table-heading">KING CASINO BLACKJACK</div>
+
+<div class="hand-area">
+
+<h3>DEALER</h3>
 
 <div class="cards" id="dealerCards">
 Cards will appear here
 </div>
 
-<p id="dealerScore">Score: -</p>
+<p class="score" id="dealerScore">Score: -</p>
 
-<hr>
+</div>
 
-<h3>You</h3>
+<hr style="border-color:#d6ad45; max-width:80%;">
+
+<div class="hand-area">
+
+<h3>PLAYER</h3>
 
 <div class="cards" id="playerCards">
 Cards will appear here
 </div>
 
-<p id="playerScore">Score: -</p>
+<p class="score" id="playerScore">Score: -</p>
 
 </div>
+
+</div>
+
+<button id="startButton" onclick="startGame()">
+START GAME
+</button>
 
 <button id="hitButton" onclick="hit()" disabled>
 HIT
@@ -154,7 +323,7 @@ STAND
 </button>
 
 <div id="result">
-Click START GAME to begin!
+Select your bet and click START GAME!
 </div>
 
 </div>
@@ -178,7 +347,53 @@ GAMES LOBBY
 let deck = [];
 let playerHand = [];
 let dealerHand = [];
+
 let playing = false;
+let balance = Number(localStorage.getItem("casinoBalance")) || 0;
+let currentBet = 0;
+let roundRecorded = false;
+let dealerHidden = true;
+
+function updateBalance() {
+
+    localStorage.setItem("casinoBalance", balance);
+
+    document.getElementById("balance").textContent =
+        balance.toLocaleString() + " Coins";
+}
+
+function recordCasinoActivity(activity, description, status) {
+
+    let activities = [];
+
+    try {
+
+        activities = JSON.parse(
+            localStorage.getItem("casinoActivity") || "[]"
+        );
+
+        if (!Array.isArray(activities)) {
+            activities = [];
+        }
+
+    } catch (error) {
+
+        activities = [];
+
+    }
+
+    activities.push({
+        date: new Date().toLocaleString(),
+        activity: activity,
+        description: description,
+        status: status
+    });
+
+    localStorage.setItem(
+        "casinoActivity",
+        JSON.stringify(activities)
+    );
+}
 
 function createDeck() {
 
@@ -195,26 +410,24 @@ function createDeck() {
 
         for (let value of values) {
 
-            deck.push({
-                value,
-                suit
-            });
+            deck.push({ value, suit });
+
         }
     }
-
-    // Shuffle the deck
 
     for (let i = deck.length - 1; i > 0; i--) {
 
         let j = Math.floor(Math.random() * (i + 1));
 
         [deck[i], deck[j]] = [deck[j], deck[i]];
+
     }
 }
 
 function drawCard() {
 
     return deck.pop();
+
 }
 
 function handValue(hand) {
@@ -236,6 +449,7 @@ function handValue(hand) {
         } else {
 
             total += Number(card.value);
+
         }
     }
 
@@ -243,51 +457,82 @@ function handValue(hand) {
 
         total -= 10;
         aces--;
+
     }
 
     return total;
 }
 
-function showCards() {
+function cardHTML(card, hidden = false) {
+
+    if (hidden) {
+
+        return '<div class="card back">👑</div>';
+
+    }
+
+    const red =
+        card.suit === "♥" || card.suit === "♦"
+        ? "red"
+        : "";
+
+    return `
+        <div class="card ${red}">
+            <div class="corner">${card.value}${card.suit}</div>
+            <div class="center">${card.suit}</div>
+            <div class="corner bottom">${card.value}${card.suit}</div>
+        </div>
+    `;
+}
+
+function showCards(revealDealer = false) {
 
     document.getElementById("playerCards").innerHTML =
-        playerHand.map(card => {
-
-            let color =
-                (card.suit === "♥" || card.suit === "♦")
-                ? "red"
-                : "";
-
-            return '<span class="card ' + color + '">' +
-                card.value + card.suit +
-                '</span>';
-
-        }).join("");
+        playerHand.map(card => cardHTML(card)).join("");
 
     document.getElementById("dealerCards").innerHTML =
-        dealerHand.map(card => {
-
-            let color =
-                (card.suit === "♥" || card.suit === "♦")
-                ? "red"
-                : "";
-
-            return '<span class="card ' + color + '">' +
-                card.value + card.suit +
-                '</span>';
-
-        }).join("");
+        dealerHand.map((card, index) =>
+            cardHTML(card, index === 1 && !revealDealer)
+        ).join("");
 
     document.getElementById("playerScore").textContent =
         "Score: " + handValue(playerHand);
 
     document.getElementById("dealerScore").textContent =
-        "Score: " + handValue(dealerHand);
+        "Score: " + (
+            revealDealer
+            ? handValue(dealerHand)
+            : handValue([dealerHand[0]]) + " + hidden card"
+        );
 }
 
 function startGame() {
 
     if (playing) return;
+
+    currentBet = Number(
+        document.getElementById("betAmount").value
+    );
+
+    if (!currentBet || currentBet <= 0) {
+
+        document.getElementById("result").textContent =
+            "Please select a valid bet.";
+
+        return;
+    }
+
+    if (balance < currentBet) {
+
+        document.getElementById("result").textContent =
+            "Not enough coins. Choose a smaller bet.";
+
+        return;
+    }
+
+    balance -= currentBet;
+
+    updateBalance();
 
     createDeck();
 
@@ -295,21 +540,22 @@ function startGame() {
     dealerHand = [drawCard(), drawCard()];
 
     playing = true;
+    roundRecorded = false;
 
     document.getElementById("startButton").disabled = true;
-
     document.getElementById("hitButton").disabled = false;
-
     document.getElementById("standButton").disabled = false;
+    document.getElementById("betAmount").disabled = true;
 
     document.getElementById("result").textContent =
         "Your turn! Hit or Stand.";
 
-    showCards();
+    showCards(false);
 
     if (handValue(playerHand) === 21) {
 
         stand();
+
     }
 }
 
@@ -319,15 +565,16 @@ function hit() {
 
     playerHand.push(drawCard());
 
-    showCards();
+    showCards(false);
 
     if (handValue(playerHand) > 21) {
 
-        finishGame("You busted! Dealer wins.");
+        finishGame("You busted! Dealer wins.", "Loss");
 
     } else if (handValue(playerHand) === 21) {
 
         stand();
+
     }
 }
 
@@ -338,49 +585,117 @@ function stand() {
     while (handValue(dealerHand) < 17) {
 
         dealerHand.push(drawCard());
+
     }
 
-    let playerScore = handValue(playerHand);
-    let dealerScore = handValue(dealerHand);
+    const playerScore = handValue(playerHand);
+    const dealerScore = handValue(dealerHand);
 
     if (playerScore > 21) {
 
-        finishGame("You busted! Dealer wins.");
+        finishGame("You busted! Dealer wins.", "Loss");
 
     } else if (dealerScore > 21) {
 
-        finishGame("Dealer busted! Round complete.");
+        finishGame("Dealer busted! You win!", "Win");
 
     } else if (playerScore > dealerScore) {
 
-        finishGame("Your score is higher! Round complete.");
+        finishGame("Your score is higher! You win!", "Win");
 
     } else if (playerScore === dealerScore) {
 
-        finishGame("It's a tie! Round complete.");
+        finishGame("It's a tie! Your bet is returned.", "Tie");
 
     } else {
 
-        finishGame("Dealer's score is higher! Round complete.");
+        finishGame("Dealer's score is higher. Dealer wins.", "Loss");
+
     }
 }
 
-function finishGame(message) {
+function finishGame(message, status) {
 
+    if (roundRecorded) return;
+
+    roundRecorded = true;
     playing = false;
 
+    let payout = 0;
+    let description = "";
+
+    const playerScore = handValue(playerHand);
+    const dealerScore = handValue(dealerHand);
+
+    const naturalBlackjack =
+        playerHand.length === 2 &&
+        playerScore === 21 &&
+        dealerScore !== 21;
+
+    const dealerBlackjack =
+        dealerHand.length === 2 &&
+        dealerScore === 21;
+
+    if (naturalBlackjack && status === "Win") {
+
+        payout = currentBet * 2.5;
+
+        description =
+            "Blackjack! Won " +
+            (payout - currentBet).toLocaleString() +
+            " coins. Bet: " + currentBet.toLocaleString();
+
+    } else if (status === "Win") {
+
+        payout = currentBet * 2;
+
+        description =
+            "Won " + currentBet.toLocaleString() +
+            " coins. Bet: " + currentBet.toLocaleString();
+
+    } else if (status === "Tie") {
+
+        payout = currentBet;
+
+        description =
+            "Push: returned " +
+            currentBet.toLocaleString() + " coins.";
+
+    } else {
+
+        description =
+            "Lost " + currentBet.toLocaleString() +
+            " coins. Dealer: " + dealerScore +
+            ", Player: " + playerScore;
+    }
+
+    balance += payout;
+
+    updateBalance();
+
+    recordCasinoActivity(
+        "Blackjack",
+        description,
+        status
+    );
+
     document.getElementById("hitButton").disabled = true;
-
     document.getElementById("standButton").disabled = true;
-
     document.getElementById("startButton").disabled = false;
+    document.getElementById("betAmount").disabled = false;
 
     document.getElementById("result").textContent =
-        message + " Dealer: " + handValue(dealerHand) +
-        " | You: " + handValue(playerHand);
+        message +
+        " Dealer: " + dealerScore +
+        " | You: " + playerScore +
+        (payout > 0
+            ? " | Payout: " + payout.toLocaleString() + " coins."
+            : " | Bet lost: " + currentBet.toLocaleString() + " coins.");
 
-    showCards();
+    showCards(true);
 }
+
+updateBalance();
 
 </script>
 
