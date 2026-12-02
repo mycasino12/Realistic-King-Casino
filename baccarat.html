@@ -512,6 +512,35 @@ function updateBalance() {
 
 updateBalance();
 
+// SAVE GAME ACTIVITY FOR THE TRANSACTIONS PAGE
+function recordCasinoActivity(activity, description, status) {
+    let activities = [];
+
+    try {
+        activities = JSON.parse(
+            localStorage.getItem("casinoDemoActivity") || "[]"
+        );
+
+        if (!Array.isArray(activities)) {
+            activities = [];
+        }
+    } catch (error) {
+        activities = [];
+    }
+
+    activities.push({
+        date: new Date().toLocaleString(),
+        activity: activity,
+        description: description,
+        status: status
+    });
+
+    localStorage.setItem(
+        "casinoDemoActivity",
+        JSON.stringify(activities)
+    );
+}
+
 // BET SETTINGS
 let selectedChip = 100;
 let betAmount = 0;
@@ -714,6 +743,12 @@ function playRound() {
             "🎉 " + winner.toUpperCase() +
             " WINS! You received " + payout.toLocaleString() + " demo coins.";
 
+        recordCasinoActivity(
+            "Baccarat",
+            "Won " + (payout - betAmount).toLocaleString() + " demo coins. Bet: " + betChoice,
+            "Win"
+        );
+
     } else if (winner === "Tie" && (betChoice === "Player" || betChoice === "Banker")) {
 
         balance += betAmount;
@@ -722,10 +757,22 @@ function playRound() {
         document.getElementById("message").textContent =
             "It's a TIE! Your bet has been returned.";
 
+        recordCasinoActivity(
+            "Baccarat",
+            "Bet returned: " + betAmount.toLocaleString() + " demo coins",
+            "Tie"
+        );
+
     } else {
 
         document.getElementById("message").textContent =
             winner.toUpperCase() + " WINS! Better luck next round.";
+
+        recordCasinoActivity(
+            "Baccarat",
+            "Lost " + betAmount.toLocaleString() + " demo coins. Bet: " + betChoice,
+            "Loss"
+        );
 
     }
 
