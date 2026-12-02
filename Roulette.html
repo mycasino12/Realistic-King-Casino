@@ -32,7 +32,7 @@ header {
 }
 
 .container {
-    max-width: 650px;
+    max-width: 750px;
     margin: 30px auto;
     padding: 20px;
 }
@@ -45,10 +45,81 @@ header {
     margin-bottom: 20px;
 }
 
+.balance-box {
+    background: #202b43;
+    border: 1px solid #f4c542;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.balance-label {
+    color: #cbd2df;
+    font-size: 13px;
+}
+
+.balance {
+    color: #f4c542;
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 7px;
+}
+
 .wheel {
-    font-size: 100px;
-    margin: 25px;
-    transition: transform 1s;
+    width: 220px;
+    height: 220px;
+    margin: 25px auto;
+    border-radius: 50%;
+    border: 9px solid #c89b37;
+    background: conic-gradient(
+        #c51f32 0deg 30deg,
+        #111111 30deg 60deg,
+        #c51f32 60deg 90deg,
+        #111111 90deg 120deg,
+        #c51f32 120deg 150deg,
+        #111111 150deg 180deg,
+        #c51f32 180deg 210deg,
+        #111111 210deg 240deg,
+        #c51f32 240deg 270deg,
+        #111111 270deg 300deg,
+        #c51f32 300deg 330deg,
+        #087c45 330deg 360deg
+    );
+    box-shadow: 0 0 0 5px #e5c36b,
+                0 8px 25px #0009,
+                inset 0 0 15px #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.wheel-center {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: radial-gradient(#f5d778, #93631e);
+    border: 5px solid #fff0ae;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #171717;
+    font-weight: bold;
+    font-size: 22px;
+    box-shadow: 0 3px 10px #0009;
+}
+
+.wheel.spin-animation {
+    animation: spin 1.8s ease-out;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(1800deg);
+    }
 }
 
 select {
@@ -58,6 +129,9 @@ select {
     margin: 8px;
     width: 90%;
     max-width: 300px;
+    background: #202b43;
+    color: white;
+    border: 1px solid #b99438;
 }
 
 button {
@@ -75,12 +149,25 @@ button:hover {
     background: #ffe17b;
 }
 
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
 #result {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: bold;
     margin: 20px;
     color: gold;
-    min-height: 30px;
+    min-height: 45px;
+    line-height: 1.6;
+}
+
+.number-result {
+    font-size: 30px;
+    color: #f4c542;
+    font-weight: bold;
+    margin: 12px;
 }
 
 a {
@@ -88,16 +175,10 @@ a {
     margin: 10px;
 }
 
-.spin-animation {
-    animation: spin 1.5s ease-out;
-}
-
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(1440deg);
+@media(max-width:450px) {
+    .wheel {
+        width: 190px;
+        height: 190px;
     }
 }
 </style>
@@ -111,12 +192,24 @@ a {
 
 <div class="container">
 
+<div class="balance-box">
+    <div class="balance-label">YOUR COIN BALANCE</div>
+    <div class="balance" id="balance">0</div>
+</div>
+
 <div class="box">
-<h2>🎡 Roulette Table</h2>
+<h2>🎡 European Roulette Table</h2>
 
-<div class="wheel" id="wheel">🎡</div>
+<div class="wheel" id="wheel">
+    <div class="wheel-center">KC</div>
+</div>
 
-<p>Choose a colour to explore the roulette .</p>
+<div class="number-result" id="numberResult">SPIN</div>
+
+<p>Choose your colour and place your coin bet.</p>
+
+<label for="choice">Choose your colour:</label>
+<br>
 
 <select id="choice">
     <option value="red">Red</option>
@@ -126,7 +219,22 @@ a {
 
 <br>
 
-<button onclick="spin()">SPIN ROULETTE</button>
+<label for="betAmount">Choose your bet:</label>
+<br>
+
+<select id="betAmount">
+    <option value="50">50 Coins</option>
+    <option value="100" selected>100 Coins</option>
+    <option value="250">250 Coins</option>
+    <option value="500">500 Coins</option>
+    <option value="1000">1,000 Coins</option>
+</select>
+
+<br>
+
+<button id="spinButton" onclick="spin()">
+SPIN ROULETTE
+</button>
 
 <div id="result">Click the button to spin.</div>
 
@@ -148,11 +256,95 @@ GAMES LOBBY
 
 <script>
 
+let balance = Number(localStorage.getItem("casinoBalance")) || 0;
+
+let spinning = false;
+
+function updateBalance() {
+
+    localStorage.setItem("casinoBalance", balance);
+
+    document.getElementById("balance").textContent =
+        balance.toLocaleString() + " Coins";
+}
+
+function recordCasinoActivity(activity, description, status) {
+
+    let activities = [];
+
+    try {
+
+        activities = JSON.parse(
+            localStorage.getItem("casinoActivity") || "[]"
+        );
+
+        if (!Array.isArray(activities)) {
+            activities = [];
+        }
+
+    } catch (error) {
+
+        activities = [];
+
+    }
+
+    activities.push({
+        date: new Date().toLocaleString(),
+        activity: activity,
+        description: description,
+        status: status
+    });
+
+    localStorage.setItem(
+        "casinoActivity",
+        JSON.stringify(activities)
+    );
+}
+
 function spin() {
 
+    if (spinning) return;
+
     const wheel = document.getElementById("wheel");
+
     const result = document.getElementById("result");
+
+    const numberResult = document.getElementById("numberResult");
+
+    const button = document.getElementById("spinButton");
+
     const choice = document.getElementById("choice").value;
+
+    const bet = Number(
+        document.getElementById("betAmount").value
+    );
+
+    if (!bet || bet <= 0) {
+
+        result.textContent = "Please select a valid bet.";
+
+        return;
+    }
+
+    if (balance < bet) {
+
+        result.textContent =
+            "Not enough coins. Please choose a smaller bet.";
+
+        return;
+    }
+
+    spinning = true;
+
+    balance -= bet;
+
+    updateBalance();
+
+    button.disabled = true;
+
+    document.getElementById("choice").disabled = true;
+
+    document.getElementById("betAmount").disabled = true;
 
     wheel.classList.remove("spin-animation");
 
@@ -160,7 +352,9 @@ function spin() {
 
     wheel.classList.add("spin-animation");
 
-    result.textContent = "The wheel is spinning...";
+    result.textContent = "The roulette wheel is spinning...";
+
+    numberResult.textContent = "🎡";
 
     setTimeout(function() {
 
@@ -169,7 +363,9 @@ function spin() {
         let colour;
 
         if (number === 0) {
+
             colour = "green";
+
         } else {
 
             const redNumbers = [
@@ -182,22 +378,80 @@ function spin() {
                 : "black";
         }
 
+        numberResult.textContent =
+            number + " - " + colour.toUpperCase();
+
+        let payout = 0;
+
+        let status = "Loss";
+
+        let description = "";
+
         if (colour === choice) {
 
+            if (choice === "green") {
+
+                payout = bet * 36;
+
+            } else {
+
+                payout = bet * 2;
+
+            }
+
+            status = "Win";
+
+            balance += payout;
+
+            description =
+                "Won " + (payout - bet).toLocaleString() +
+                " coins. Number " + number +
+                " landed " + colour.toUpperCase() +
+                ". Bet: " + choice.toUpperCase();
+
             result.textContent =
-                "🎉 Your chosen colour matched! Number " +
-                number + " landed " + colour.toUpperCase() + ".";
+                "🎉 YOU WON! Number " + number +
+                " landed " + colour.toUpperCase() +
+                ". You received " + payout.toLocaleString() +
+                " coins!";
 
         } else {
+
+            status = "Loss";
+
+            description =
+                "Lost " + bet.toLocaleString() +
+                " coins. Number " + number +
+                " landed " + colour.toUpperCase() +
+                ". Your choice: " + choice.toUpperCase();
 
             result.textContent =
                 "Number " + number +
                 " landed " + colour.toUpperCase() +
-                ". Try another spin!";
+                ". You lost " + bet.toLocaleString() +
+                " coins. Try again!";
         }
 
-    }, 1500);
+        updateBalance();
+
+        recordCasinoActivity(
+            "Roulette",
+            description,
+            status
+        );
+
+        spinning = false;
+
+        button.disabled = false;
+
+        document.getElementById("choice").disabled = false;
+
+        document.getElementById("betAmount").disabled = false;
+
+    }, 1800);
 }
+
+updateBalance();
 
 </script>
 
