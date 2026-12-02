@@ -7,108 +7,187 @@
 <title>King Casino - Poker</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#07111f;
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
 }
 
-body {
-    margin: 0;
-    background: #0b1020;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
+header{
+    background:#151c30;
+    padding:18px;
+    border-bottom:2px solid gold;
 }
 
-header {
-    background: #151c30;
-    padding: 20px;
-    border-bottom: 2px solid gold;
+h1{color:#f4c542;margin:5px}
+header p{color:#ccc}
+
+.container{
+    max-width:1050px;
+    margin:auto;
+    padding:20px;
 }
 
-h1 {
-    color: gold;
+.balance-box{
+    background:#151c30;
+    border:1px solid gold;
+    border-radius:12px;
+    padding:15px;
+    margin:15px auto;
+    max-width:350px;
 }
 
-.container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
+.balance-box h3{
+    color:#f4c542;
+    margin:5px;
 }
 
-.hand {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 25px 0;
+.balance{
+    color:#fff;
+    font-size:28px;
+    font-weight:bold;
 }
 
-.card {
-    background: white;
-    color: black;
-    width: 90px;
-    height: 130px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 10px;
-    font-size: 25px;
-    font-weight: bold;
-    cursor: pointer;
-    border: 3px solid transparent;
+.table{
+    background:radial-gradient(ellipse,#176b42,#06452c 70%,#032b1d);
+    border:9px solid #8a5b20;
+    border-radius:35px;
+    padding:25px 12px;
+    margin:25px auto;
+    box-shadow:0 0 25px #000;
 }
 
-.card.red {
-    color: red;
+.table h2{
+    color:#f4c542;
+    margin:15px;
 }
 
-.card.held {
-    border: 3px solid gold;
-    transform: translateY(-10px);
+.hand{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:20px 0;
+    min-height:135px;
 }
 
-.card small {
-    font-size: 15px;
+.card{
+    background:linear-gradient(145deg,#fff,#e9e9e9);
+    color:#111;
+    width:85px;
+    height:125px;
+    border-radius:9px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:8px;
+    font-size:23px;
+    font-weight:bold;
+    border:2px solid #ddd;
+    box-shadow:0 5px 10px #0008;
+    cursor:pointer;
+    transition:.2s;
 }
 
-button {
-    background: gold;
-    color: black;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 8px;
+.card.red{color:#d40018}
+
+.card.held{
+    border:4px solid gold;
+    transform:translateY(-12px);
+    box-shadow:0 0 12px gold;
 }
 
-button:hover {
-    background: #ffdf50;
+.card small{font-size:14px}
+
+.card-back{
+    background:repeating-linear-gradient(
+        45deg,#142b55,#142b55 6px,#24477d 6px,#24477d 12px
+    );
+    border:3px solid white;
+    color:white;
+    justify-content:center;
 }
 
-.secondary {
-    background: #24304a;
-    color: white;
+.section-title{
+    color:#f4c542;
+    margin-top:25px;
 }
 
-#message {
-    color: gold;
-    font-size: 20px;
-    margin: 20px;
-    min-height: 30px;
+.controls{
+    background:#151c30;
+    border:1px solid #39435d;
+    border-radius:12px;
+    padding:18px;
+    margin:20px auto;
+    max-width:500px;
 }
 
-h2 {
-    color: gold;
+select{
+    background:#0b1020;
+    color:white;
+    border:1px solid gold;
+    border-radius:6px;
+    padding:12px;
+    margin:8px;
+    font-size:16px;
 }
 
-@media(max-width:600px) {
-    .card {
-        width: 65px;
-        height: 100px;
-        font-size: 20px;
+button{
+    background:#f4c542;
+    color:#111;
+    padding:13px 22px;
+    border:none;
+    border-radius:7px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:8px;
+}
+
+button:hover{background:#ffe078}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.secondary{
+    background:#26344f;
+    color:white;
+}
+
+#message{
+    color:#ffe078;
+    font-size:18px;
+    font-weight:bold;
+    min-height:45px;
+    margin:18px 5px;
+}
+
+.hand-name{
+    color:white;
+    font-size:15px;
+    margin:8px;
+    min-height:20px;
+}
+
+.instructions{
+    color:#d0d5df;
+    font-size:14px;
+    line-height:1.7;
+    max-width:650px;
+    margin:20px auto;
+}
+
+@media(max-width:600px){
+    .card{
+        width:58px;
+        height:92px;
+        font-size:17px;
+        padding:5px;
     }
+    .card small{font-size:11px}
+    .table{border-width:5px;border-radius:22px}
+    button{padding:11px 15px}
 }
 </style>
 </head>
@@ -116,28 +195,68 @@ h2 {
 <body>
 
 <header>
-    <h1>♠ KING POKER ♠</h1>
-    <p>Five Card Draw </p>
+    <h1>♠ KING CASINO POKER ♠</h1>
+    <p>Five Card Draw Poker</p>
 </header>
 
 <div class="container">
 
-    <h2>Your Cards</h2>
-    <p>Select cards you want to keep.</p>
+    <div class="balance-box">
+        <h3>YOUR WALLET</h3>
+        <div class="balance" id="balance">0</div>
+        <small> Coins</small>
+    </div>
 
-    <div id="playerHand" class="hand"></div>
+    <div class="controls">
+        <h3 style="color:gold">Place Your Bet</h3>
 
-    <div id="message">Click DEAL CARDS to start.</div>
+        <select id="betAmount">
+            <option value="50">50 Coins</option>
+            <option value="100">100 Coins</option>
+            <option value="250">250 Coins</option>
+            <option value="500">500 Coins</option>
+            <option value="1000">1,000 Coins</option>
+        </select>
 
-    <button id="dealButton" onclick="startGame()">DEAL CARDS</button>
+        <p style="color:#ccc;font-size:13px">
+            Your bet is deducted when you deal your cards.
+        </p>
+    </div>
 
-    <button id="drawButton" onclick="drawNewCards()" style="display:none">
-        DRAW NEW CARDS
-    </button>
+    <div class="table">
 
-    <h2>Dealer's Cards</h2>
+        <h2>♣ YOUR HAND ♣</h2>
+        <p>Select the cards you want to KEEP.</p>
 
-    <div id="dealerHand" class="hand"></div>
+        <div id="playerHand" class="hand"></div>
+        <div id="playerHandName" class="hand-name"></div>
+
+        <div id="message">Place your bet and click DEAL CARDS to begin.</div>
+
+        <button id="dealButton" onclick="startGame()">DEAL CARDS</button>
+
+        <button id="drawButton" onclick="drawNewCards()" style="display:none">
+            DRAW NEW CARDS
+        </button>
+
+        <hr style="border-color:#d3ad45;margin:25px">
+
+        <h2>♠ DEALER'S HAND ♠</h2>
+
+        <div id="dealerHand" class="hand"></div>
+        <div id="dealerHandName" class="hand-name"></div>
+
+    </div>
+
+    <div class="instructions">
+        <h3 style="color:gold">How to Play</h3>
+        1. Select your betting amount.<br>
+        2. Click DEAL CARDS to receive five cards.<br>
+        3. Click the cards you want to keep. Held cards move upwards.<br>
+        4. Click DRAW NEW CARDS to replace the cards you don't want.<br>
+        5. Your final hand is compared with the dealer's hand.<br><br>
+        A winning round pays 1:1. A tie returns your bet. A losing round loses your bet.
+    </div>
 
     <button class="secondary" onclick="location.href='Games.html'">
         GAMES LOBBY
@@ -150,191 +269,394 @@ h2 {
 </div>
 
 <script>
-
-const suits = ["♠", "♥", "♦", "♣"];
-const ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
+const suits = ["♠","♥","♦","♣"];
+const ranks = ["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
 
 let playerCards = [];
 let dealerCards = [];
 let held = [];
 let deck = [];
 let gameStarted = false;
+let currentBet = 0;
 
-function createDeck() {
+function getBalance(){
+    return Number(localStorage.getItem("casinoBalance")) || 0;
+}
 
+function updateBalance(){
+    const balance = getBalance();
+    document.getElementById("balance").textContent =
+        balance.toLocaleString();
+}
+
+function saveBalance(amount){
+    localStorage.setItem("casinoBalance", String(amount));
+    updateBalance();
+}
+
+function recordCasinoActivity(activity,description,status){
+    let activities = [];
+
+    try{
+        activities = JSON.parse(
+            localStorage.getItem("casinoActivity") || "[]"
+        );
+
+        if(!Array.isArray(activities)){
+            activities = [];
+        }
+    }catch(error){
+        activities = [];
+    }
+
+    activities.push({
+        date:new Date().toLocaleString(),
+        activity:activity,
+        description:description,
+        status:status
+    });
+
+    localStorage.setItem(
+        "casinoActivity",
+        JSON.stringify(activities)
+    );
+}
+
+function createDeck(){
     deck = [];
 
-    for (let suit of suits) {
-        for (let rank of ranks) {
-            deck.push({rank, suit});
+    for(let suit of suits){
+        for(let rank of ranks){
+            deck.push({rank,suit});
         }
     }
 
-    deck.sort(() => Math.random() - 0.5);
+    for(let i=deck.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [deck[i],deck[j]]=[deck[j],deck[i]];
+    }
 }
 
-function getCardValue(rank) {
-    return ranks.indexOf(rank) + 2;
-}
-
-function drawCard() {
+function drawCard(){
     return deck.pop();
 }
 
-function displayHand(cards, elementId, isPlayer = false) {
+function cardValue(rank){
+    return ranks.indexOf(rank)+2;
+}
 
-    const container = document.getElementById(elementId);
+function displayHand(cards,elementId,isPlayer=false,showHeld=false){
+    const container=document.getElementById(elementId);
+    container.innerHTML="";
 
-    container.innerHTML = "";
+    cards.forEach((card,index)=>{
+        const div=document.createElement("div");
+        div.className="card";
 
-    cards.forEach((card, index) => {
-
-        const div = document.createElement("div");
-
-        div.className = "card";
-
-        if (card.suit === "♥" || card.suit === "♦") {
+        if(card.suit==="♥" || card.suit==="♦"){
             div.classList.add("red");
         }
 
-        if (isPlayer && held[index]) {
+        if(isPlayer && showHeld && held[index]){
             div.classList.add("held");
         }
 
-        div.innerHTML = `
+        div.innerHTML=`
             <small>${card.rank}${card.suit}</small>
             <div>${card.suit}</div>
             <small>${card.rank}${card.suit}</small>
         `;
 
-        if (isPlayer && gameStarted) {
-            div.onclick = () => toggleHold(index);
+        if(isPlayer && gameStarted){
+            div.onclick=()=>toggleHold(index);
         }
 
         container.appendChild(div);
     });
 }
 
-function startGame() {
+function startGame(){
+    if(gameStarted)return;
+
+    currentBet=Number(document.getElementById("betAmount").value);
+    let balance=getBalance();
+
+    if(balance<currentBet){
+        document.getElementById("message").textContent=
+            "Not enough coins! Please choose a smaller bet.";
+        return;
+    }
+
+    saveBalance(balance-currentBet);
 
     createDeck();
 
-    playerCards = [];
-    dealerCards = [];
-    held = [false, false, false, false, false];
+    playerCards=[];
+    dealerCards=[];
+    held=[false,false,false,false,false];
 
-    for (let i = 0; i < 5; i++) {
+    for(let i=0;i<5;i++){
         playerCards.push(drawCard());
         dealerCards.push(drawCard());
     }
 
-    gameStarted = true;
+    gameStarted=true;
 
-    displayHand(playerCards, "playerHand", true);
+    displayHand(playerCards,"playerHand",true,true);
 
-    document.getElementById("dealerHand").innerHTML = "";
+    document.getElementById("dealerHand").innerHTML=
+        '<div class="card card-back">♠ KING ♠</div>'.repeat(5);
 
-    document.getElementById("message").textContent =
-        "Select the cards you want to keep, then draw.";
+    document.getElementById("playerHandName").textContent="";
+    document.getElementById("dealerHandName").textContent="";
 
-    document.getElementById("dealButton").style.display = "none";
+    document.getElementById("message").textContent=
+        "Choose the cards you want to keep, then draw new cards.";
 
-    document.getElementById("drawButton").style.display = "inline-block";
+    document.getElementById("dealButton").style.display="none";
+    document.getElementById("drawButton").style.display="inline-block";
 }
 
-function toggleHold(index) {
+function toggleHold(index){
+    if(!gameStarted)return;
 
-    if (!gameStarted) return;
+    held[index]=!held[index];
 
-    held[index] = !held[index];
-
-    displayHand(playerCards, "playerHand", true);
+    displayHand(playerCards,"playerHand",true,true);
 }
 
-function drawNewCards() {
+function dealerDraw(){
+    const result=evaluateHand(dealerCards);
 
-    if (!gameStarted) return;
+    let keep=[];
 
-    for (let i = 0; i < 5; i++) {
+    // Dealer keeps a pair or better.
+    if(result.rank>=2){
+        const counts={};
 
-        if (!held[i]) {
-            playerCards[i] = drawCard();
+        dealerCards.forEach((card,index)=>{
+            const value=cardValue(card.rank);
+            counts[value]=(counts[value]||[]);
+            counts[value].push(index);
+        });
+
+        Object.values(counts).forEach(group=>{
+            if(group.length>=2){
+                keep.push(...group);
+            }
+        });
+    }else{
+        // Otherwise, dealer keeps the highest card.
+        let highest=0;
+
+        dealerCards.forEach((card,index)=>{
+            if(cardValue(card.rank)>cardValue(dealerCards[highest].rank)){
+                highest=index;
+            }
+        });
+
+        keep=[highest];
+    }
+
+    const newHand=[];
+
+    for(let i=0;i<5;i++){
+        if(keep.includes(i)){
+            newHand.push(dealerCards[i]);
+        }else{
+            newHand.push(drawCard());
         }
     }
 
-    displayHand(playerCards, "playerHand", false);
-
-    displayHand(dealerCards, "dealerHand", false);
-
-    const playerResult = evaluateHand(playerCards);
-    const dealerResult = evaluateHand(dealerCards);
-
-    document.getElementById("message").textContent =
-        "Your hand: " + playerResult.name +
-        " | Dealer's hand: " + dealerResult.name;
-
-    gameStarted = false;
-
-    document.getElementById("drawButton").style.display = "none";
-
-    document.getElementById("dealButton").style.display = "inline-block";
-
-    document.getElementById("dealButton").textContent = "PLAY AGAIN";
+    dealerCards=newHand;
 }
 
-function evaluateHand(cards) {
+function drawNewCards(){
+    if(!gameStarted)return;
 
-    let values = cards.map(c => getCardValue(c.rank)).sort((a,b) => b-a);
-
-    let counts = {};
-
-    values.forEach(v => counts[v] = (counts[v] || 0) + 1);
-
-    let groups = Object.entries(counts)
-        .map(([value, count]) => [Number(value), count])
-        .sort((a,b) => b[1]-a[1] || b[0]-a[0]);
-
-    let flush = cards.every(c => c.suit === cards[0].suit);
-
-    let straight = values.every((v,i) =>
-        i === 0 || values[i-1] - v === 1
-    );
-
-    if (values.join(",") === "14,5,4,3,2") {
-        straight = true;
-        values = [5,4,3,2,1];
+    for(let i=0;i<5;i++){
+        if(!held[i]){
+            playerCards[i]=drawCard();
+        }
     }
 
-    if (flush && straight && values[0] === 14)
-        return {rank:10, name:"Royal Flush", values};
+    dealerDraw();
 
-    if (flush && straight)
-        return {rank:9, name:"Straight Flush", values};
+    displayHand(playerCards,"playerHand",false);
+    displayHand(dealerCards,"dealerHand",false);
 
-    if (groups[0][1] === 4)
-        return {rank:8, name:"Four of a Kind", values};
+    const playerResult=evaluateHand(playerCards);
+    const dealerResult=evaluateHand(dealerCards);
 
-    if (groups[0][1] === 3 && groups[1][1] === 2)
-        return {rank:7, name:"Full House", values};
+    document.getElementById("playerHandName").textContent=
+        "Your hand: "+playerResult.name;
 
-    if (flush)
-        return {rank:6, name:"Flush", values};
+    document.getElementById("dealerHandName").textContent=
+        "Dealer's hand: "+dealerResult.name;
 
-    if (straight)
-        return {rank:5, name:"Straight", values};
+    const comparison=compareHands(playerResult,dealerResult);
 
-    if (groups[0][1] === 3)
-        return {rank:4, name:"Three of a Kind", values};
+    let balance=getBalance();
 
-    if (groups[0][1] === 2 && groups[1][1] === 2)
-        return {rank:3, name:"Two Pair", values};
+    if(comparison>0){
+        const payout=currentBet*2;
+        balance+=payout;
+        saveBalance(balance);
 
-    if (groups[0][1] === 2)
-        return {rank:2, name:"One Pair", values};
+        document.getElementById("message").textContent=
+            "YOU WIN! You earned "+currentBet.toLocaleString()+
+            " coins profit!";
 
-    return {rank:1, name:"High Card", values};
+        recordCasinoActivity(
+            "Poker",
+            "Won "+currentBet+" coins",
+            "Win"
+        );
+
+    }else if(comparison<0){
+        document.getElementById("message").textContent=
+            "Dealer wins! You lost "+currentBet.toLocaleString()+
+            " coins.";
+
+        recordCasinoActivity(
+            "Poker",
+            "Lost "+currentBet+" coins",
+            "Loss"
+        );
+
+    }else{
+        balance+=currentBet;
+        saveBalance(balance);
+
+        document.getElementById("message").textContent=
+            "It's a tie! Your bet of "+currentBet+
+            " coins has been returned.";
+
+        recordCasinoActivity(
+            "Poker",
+            "Bet returned: "+currentBet+" coins",
+            "Tie"
+        );
+    }
+
+    gameStarted=false;
+
+    document.getElementById("drawButton").style.display="none";
+    document.getElementById("dealButton").style.display="inline-block";
+    document.getElementById("dealButton").textContent="PLAY AGAIN";
 }
 
+function evaluateHand(cards){
+    const values=cards.map(c=>cardValue(c.rank)).sort((a,b)=>b-a);
+
+    const counts={};
+
+    values.forEach(v=>{
+        counts[v]=(counts[v]||0)+1;
+    });
+
+    const groups=Object.entries(counts)
+        .map(([value,count])=>({
+            value:Number(value),
+            count:count
+        }))
+        .sort((a,b)=>b.count-a.count || b.value-a.value);
+
+    const flush=cards.every(c=>c.suit===cards[0].suit);
+
+    let straight=false;
+    let straightHigh=0;
+
+    const unique=[...new Set(values)];
+
+    if(unique.length===5){
+        if(values[0]-values[4]===4){
+            straight=true;
+            straightHigh=values[0];
+        }else if(values.join(",")==="14,5,4,3,2"){
+            straight=true;
+            straightHigh=5;
+        }
+    }
+
+    let rank=0;
+    let name="High Card";
+    let tie=[];
+
+    if(straight && flush && straightHigh===14){
+        rank=9;
+        name="Royal Flush";
+        tie=[14];
+
+    }else if(straight && flush){
+        rank=8;
+        name="Straight Flush";
+        tie=[straightHigh];
+
+    }else if(groups[0].count===4){
+        rank=7;
+        name="Four of a Kind";
+        tie=[groups[0].value,groups[1].value];
+
+    }else if(groups[0].count===3 && groups[1].count===2){
+        rank=6;
+        name="Full House";
+        tie=[groups[0].value,groups[1].value];
+
+    }else if(flush){
+        rank=5;
+        name="Flush";
+        tie=values;
+
+    }else if(straight){
+        rank=4;
+        name="Straight";
+        tie=[straightHigh];
+
+    }else if(groups[0].count===3){
+        rank=3;
+        name="Three of a Kind";
+        tie=groups.map(g=>g.value);
+
+    }else if(groups[0].count===2 && groups[1].count===2){
+        rank=2;
+        name="Two Pair";
+        tie=[
+            Math.max(groups[0].value,groups[1].value),
+            Math.min(groups[0].value,groups[1].value),
+            groups[2].value
+        ];
+
+    }else if(groups[0].count===2){
+        rank=1;
+        name="One Pair";
+        tie=groups.map(g=>g.value);
+
+    }else{
+        tie=values;
+    }
+
+    return {rank,name,tie};
+}
+
+function compareHands(a,b){
+    if(a.rank!==b.rank){
+        return a.rank>b.rank?1:-1;
+    }
+
+    for(let i=0;i<Math.max(a.tie.length,b.tie.length);i++){
+        const first=a.tie[i]||0;
+        const second=b.tie[i]||0;
+
+        if(first!==second){
+            return first>second?1:-1;
+        }
+    }
+
+    return 0;
+}
+
+updateBalance();
 </script>
 
 </body>
