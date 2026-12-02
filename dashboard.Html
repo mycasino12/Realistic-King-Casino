@@ -227,11 +227,11 @@ footer{
  <div class="logo">👑 KING CASINO</div>
 
  <nav>
-  <a href="Dashboard.Html">Dashboard</a>
+  <a href="dashboard.Html">dashboard</a>
   <a href="Payment.html">Payment</a>
   <a href="Profile.Html">Profile</a>
   <a href="wallet.html">Wallet</a>
-  <a href="support.html">Support</a>
+  <a href="Promotion.html">Support</a>
  </nav>
 </header>
 
@@ -281,7 +281,9 @@ footer{
 
   <p>Complete payment and wait for approval before entering the games.</p>
 
-  <button onclick="openGames()="location.href='Payment.html'"></button>
+<button onclick="location.href='Payment.html'">
+    Proceed to Payment
+</button>
  </div>
 
  <!-- LIVE PLAYERS SECTION -->
@@ -557,9 +559,11 @@ setInterval(function(){
 // LOGOUT
 function logout(){
 
- localStorage.setItem("casinoLoggedIn","false");
+    localStorage.setItem("casinoLoggedIn", "false");
 
- location.href = "Login.html";
+    alert("You have successfully logged out!");
+
+    window.location.href = "index.html";
 }
 
 </script>
