@@ -159,6 +159,44 @@
             color: #9ca3af;
         }
 
+        /* VOICE ASSISTANT */
+
+        .voice-assistant {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .voice-button {
+            background: linear-gradient(120deg, #f4c542, #d99b16);
+            color: #111;
+            border: 2px solid #ffe17b;
+            border-radius: 50px;
+            padding: 14px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px #0008;
+        }
+
+        .voice-button:hover {
+            background: #ffe17b;
+        }
+
+        .mute-button {
+            background: #263a55;
+            color: white;
+            border: 1px solid gold;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
         @media (max-width: 600px) {
             header {
                 justify-content: center;
@@ -167,6 +205,11 @@
 
             .hero h2 {
                 font-size: 28px;
+            }
+
+            .voice-assistant {
+                bottom: 12px;
+                right: 12px;
             }
         }
     </style>
@@ -269,6 +312,20 @@
     <p>Mainly Credits Only. Gamble Responsibly.</p>
 </footer>
 
+<!-- VOICE ASSISTANT BUTTONS -->
+
+<div class="voice-assistant">
+
+    <button class="voice-button" onclick="playWelcomeVoice()">
+        🔊 Hear Instructions
+    </button>
+
+    <button class="mute-button" onclick="stopVoice()" title="Stop voice">
+        🔇
+    </button>
+
+</div>
+
 <script>
 
 // SELECT GAME
@@ -286,6 +343,67 @@ function selectGame(gameName, gamePath) {
         window.location.href = "Login.Html";
     }
 }
+
+// KING CASINO VOICE ASSISTANT
+
+let voiceEnabled = true;
+
+function playWelcomeVoice() {
+
+    if (!("speechSynthesis" in window)) {
+        alert("Sorry, your browser does not support voice instructions.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const welcomeMessage =
+        "Welcome to Realistic King Casino. We are happy to have you here. " +
+        "If you are a new visitor, please click Create Account to register. " +
+        "If you already have an account, click Login to continue. " +
+        "You can explore our available games below. " +
+        "To enter the Games Lobby, please log in and complete the required payment verification. " +
+        "Thank you for visiting King Casino. Enjoy our demo games responsibly.";
+
+    const speech = new SpeechSynthesisUtterance(welcomeMessage);
+
+    speech.lang = "en-US";
+    speech.rate = 0.9;
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+
+// STOP VOICE
+
+function stopVoice() {
+
+    voiceEnabled = false;
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+}
+
+// AUTOMATIC WELCOME
+
+window.addEventListener("load", function () {
+
+    if (!voiceEnabled) return;
+
+    // Allow the page to finish loading before speaking.
+    setTimeout(function () {
+
+        if (!voiceEnabled) return;
+
+        // Some browsers require user interaction before speech.
+        // The speaker button remains available in those browsers.
+        playWelcomeVoice();
+
+    }, 1800);
+
+});
 
 </script>
 
