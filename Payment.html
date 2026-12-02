@@ -170,6 +170,51 @@ footer{
  padding:25px;
  color:#aaa;
 }
+
+/* VOICE ASSISTANT */
+
+.voice-assistant{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ z-index:9999;
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+
+.voice-button{
+ background:linear-gradient(120deg,#f4c542,#d99b16);
+ color:#111;
+ border:2px solid #ffe17b;
+ border-radius:50px;
+ padding:14px 18px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 4px 15px #0008;
+}
+
+.voice-button:hover{
+ background:#ffe17b;
+}
+
+.mute-button{
+ background:#263a55;
+ color:white;
+ border:1px solid gold;
+ border-radius:50%;
+ width:44px;
+ height:44px;
+ cursor:pointer;
+ font-size:18px;
+}
+
+@media(max-width:600px){
+ .voice-assistant{
+  bottom:12px;
+  right:12px;
+ }
+}
 </style>
 </head>
 
@@ -214,7 +259,7 @@ footer{
  <!-- RECEIPT PREVIEW SECTION -->
  <div class="box">
 
-  <h2> Image Preview</h2>
+  <h2>Image Preview</h2>
 
   <p>Please upload clear photos of your payment cards, such as Apple gift Cards or any other gift cards.</p>
 
@@ -236,7 +281,7 @@ footer{
   </a>
 
   <p style="color:#aaa;font-size:13px">
-   This Board does not transmit or store uploaded images. please contact the telegram and send in same image and wait for the activation code.
+   This Board does not transmit or store uploaded images. Please contact the Telegram admin and send the same image. Wait for the activation code.
   </p>
 
  </div>
@@ -247,7 +292,7 @@ footer{
   <h2>4-Digit Access Code</h2>
 
   <p>
-   Enter the Activation codes to continue to your selected game.
+   Enter the activation code to continue to your selected game.
   </p>
 
   <input
@@ -304,6 +349,20 @@ footer{
   </button>
 
  </div>
+
+</div>
+
+<!-- VOICE ASSISTANT -->
+
+<div class="voice-assistant">
+
+ <button class="voice-button" onclick="playPaymentVoice()">
+  🔊 Hear Instructions
+ </button>
+
+ <button class="mute-button" onclick="stopVoice()" title="Stop voice">
+  🔇
+ </button>
 
 </div>
 
@@ -397,12 +456,11 @@ function verifyCode(){
  if(validCodes.includes(code)){
 
   message.style.color="#4ade80";
-  message.textContent=" Code accepted.";
+  message.textContent="Code accepted.";
 
   // Remember Verification
   localStorage.setItem("casinoPaymentStatus","approved");
 
-  // GET SELECTED GAME
   const gamePath =
    localStorage.getItem("selectedGamePath");
 
@@ -424,6 +482,67 @@ function verifyCode(){
  }
 
 }
+
+// KING CASINO PAYMENT VOICE ASSISTANT
+
+let voiceEnabled = true;
+
+function playPaymentVoice(){
+
+ if(!("speechSynthesis" in window)){
+  alert("Your browser does not support voice instructions.");
+  return;
+ }
+
+ window.speechSynthesis.cancel();
+
+ const paymentMessage =
+  "Welcome to the King Casino Payment Center. " +
+  "This page explains the payment verification process. " +
+  "First, carefully check the displayed payment information. " +
+  "Next, follow the payment instructions provided by the administrator. " +
+  "If you need to submit a payment image, use the upload button to preview your image. " +
+  "Please note that uploading an image here does not send it to the administrator. " +
+  "You must contact the administrator on Telegram and send your payment proof through the agreed channel. " +
+  "After your payment has been checked, wait for your activation code. " +
+  "Enter your four digit activation code in the verification box and click Verify Code. " +
+  "A valid code will allow you to continue to your selected game. " +
+  "Thank you for visiting King Casino.";
+
+ const speech = new SpeechSynthesisUtterance(paymentMessage);
+
+ speech.lang = "en-US";
+ speech.rate = 0.9;
+ speech.pitch = 1;
+ speech.volume = 1;
+
+ window.speechSynthesis.speak(speech);
+
+}
+
+// STOP VOICE
+function stopVoice(){
+
+ voiceEnabled = false;
+
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
+
+}
+
+// AUTOMATIC PAYMENT INSTRUCTIONS
+window.addEventListener("load",function(){
+
+ setTimeout(function(){
+
+  if(voiceEnabled){
+   playPaymentVoice();
+  }
+
+ },1800);
+
+});
 
 </script>
 
