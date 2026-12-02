@@ -60,6 +60,27 @@ h1 {
     border: 1px solid #343d59;
 }
 
+.balance-box {
+    background: #202b43;
+    border: 1px solid #f4c542;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.balance-label {
+    color: #cbd2df;
+    font-size: 13px;
+}
+
+.balance {
+    color: #f4c542;
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 7px;
+}
+
 .reels {
     display: flex;
     justify-content: center;
@@ -83,6 +104,17 @@ h1 {
 
 .controls {
     text-align: center;
+}
+
+select {
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #f4c542;
+    background: #202b43;
+    color: white;
+    width: 90%;
+    max-width: 300px;
+    margin: 10px;
 }
 
 button {
@@ -111,6 +143,7 @@ button:disabled {
     margin-top: 20px;
     color: #f4c542;
     font-weight: bold;
+    line-height: 1.6;
 }
 
 a {
@@ -142,7 +175,27 @@ a {
 
 <h1>🎰 Slot Machine</h1>
 
+<div class="balance-box">
+    <div class="balance-label">YOUR COIN BALANCE</div>
+    <div class="balance" id="balance">0</div>
+</div>
+
 <div class="box">
+
+<div class="controls">
+
+    <label for="betAmount">Choose your bet:</label>
+    <br>
+
+    <select id="betAmount">
+        <option value="50">50 Coins</option>
+        <option value="100" selected>100 Coins</option>
+        <option value="250">250 Coins</option>
+        <option value="500">500 Coins</option>
+        <option value="1000">1,000 Coins</option>
+    </select>
+
+</div>
 
 <div class="reels">
 
@@ -179,25 +232,101 @@ const symbols = ["🍒","🍋","🍇","🍊","⭐","💎","7️⃣"];
 
 let spinning = false;
 
+let balance = Number(localStorage.getItem("casinoBalance")) || 0;
+
+function updateBalance() {
+
+    localStorage.setItem("casinoBalance", balance);
+
+    document.getElementById("balance").textContent =
+        balance.toLocaleString() + " Coins";
+}
+
+function recordCasinoActivity(activity, description, status) {
+
+    let activities = [];
+
+    try {
+
+        activities = JSON.parse(
+            localStorage.getItem("casinoActivity") || "[]"
+        );
+
+        if (!Array.isArray(activities)) {
+            activities = [];
+        }
+
+    } catch (error) {
+
+        activities = [];
+
+    }
+
+    activities.push({
+
+        date: new Date().toLocaleString(),
+
+        activity: activity,
+
+        description: description,
+
+        status: status
+
+    });
+
+    localStorage.setItem(
+        "casinoActivity",
+        JSON.stringify(activities)
+    );
+}
+
 function spin() {
 
     if (spinning) return;
 
-    spinning = true;
+    const bet = Number(
+        document.getElementById("betAmount").value
+    );
+
+    const message = document.getElementById("message");
 
     const button = document.getElementById("spin");
 
+    if (!bet || bet <= 0) {
+
+        message.textContent = "Please select a valid bet.";
+
+        return;
+    }
+
+    if (balance < bet) {
+
+        message.textContent =
+            "Not enough coins! Please choose a smaller bet.";
+
+        return;
+    }
+
+    spinning = true;
+
+    balance -= bet;
+
+    updateBalance();
+
     button.disabled = true;
 
-    document.getElementById("message").textContent =
-        "Spinning...";
+    document.getElementById("betAmount").disabled = true;
+
+    message.textContent = "🎰 Spinning... Good luck!";
 
     let count = 0;
 
     let animation = setInterval(function() {
 
         document.getElementById("r1").textContent = randomSymbol();
+
         document.getElementById("r2").textContent = randomSymbol();
+
         document.getElementById("r3").textContent = randomSymbol();
 
         count++;
@@ -207,18 +336,25 @@ function spin() {
             clearInterval(animation);
 
             let a = randomSymbol();
+
             let b = randomSymbol();
+
             let c = randomSymbol();
 
             document.getElementById("r1").textContent = a;
+
             document.getElementById("r2").textContent = b;
+
             document.getElementById("r3").textContent = c;
 
-            showResult(a,b,c);
+            showResult(a, b, c, bet);
 
             spinning = false;
 
             button.disabled = false;
+
+            document.getElementById("betAmount").disabled = false;
+
         }
 
     }, 100);
@@ -227,28 +363,78 @@ function spin() {
 function randomSymbol() {
 
     return symbols[Math.floor(Math.random() * symbols.length)];
+
 }
 
-function showResult(a,b,c) {
+function showResult(a, b, c, bet) {
 
     const message = document.getElementById("message");
 
+    let payout = 0;
+
+    let status = "Loss";
+
+    let description = "";
+
     if (a === b && b === c) {
 
+        payout = bet * 5;
+
+        status = "Win";
+
+        description =
+            "Three matching symbols! Won " +
+            (payout - bet).toLocaleString() +
+            " coins. Bet: " + bet.toLocaleString();
+
         message.textContent =
-            "🎉 THREE MATCHING SYMBOLS! Amazing spin!";
+            "🎉 THREE MATCHING SYMBOLS! JACKPOT! " +
+            "You received " + payout.toLocaleString() +
+            " coins!";
 
     } else if (a === b || a === c || b === c) {
 
+        payout = bet * 2;
+
+        status = "Win";
+
+        description =
+            "Two matching symbols! Won " +
+            (payout - bet).toLocaleString() +
+            " coins. Bet: " + bet.toLocaleString();
+
         message.textContent =
-            "✨ TWO MATCHING SYMBOLS! Nice spin!";
+            "✨ TWO MATCHING SYMBOLS! You received " +
+            payout.toLocaleString() + " coins!";
 
     } else {
 
+        payout = 0;
+
+        status = "Loss";
+
+        description =
+            "No matching symbols. Lost " +
+            bet.toLocaleString() + " coins.";
+
         message.textContent =
-            "Try another spin!";
+            "Try another spin! You lost " +
+            bet.toLocaleString() + " coins.";
+
     }
+
+    balance += payout;
+
+    updateBalance();
+
+    recordCasinoActivity(
+        "Slots",
+        description,
+        status
+    );
 }
+
+updateBalance();
 
 </script>
 
