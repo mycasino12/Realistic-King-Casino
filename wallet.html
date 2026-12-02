@@ -180,16 +180,16 @@ footer {
 <div class="container">
 
     <h1>My Wallet</h1>
-    <p class="subtitle">Manage and view your King Casino demo balance.</p>
+    <p class="subtitle">Manage and view your King Casino balance.</p>
 
     <div class="wallet-card">
 
         <h2>Available Balance</h2>
 
-        <div class="balance" id="walletBalance">00</div>
+        <div class="balance" id="walletBalance">0.0</div>
 
         <p class="-note">
-            This is the balance.
+            Your shared coin balance from all games.
         </p>
 
         <div class="actions">
@@ -224,16 +224,35 @@ footer {
 
 <script>
 function updateWalletBalance() {
+
     const savedBalance = localStorage.getItem("casinoBalance");
     const balance = Number(savedBalance || 0);
 
     document.getElementById("walletBalance").textContent =
-        balance.toLocaleString("en-US");
+        balance.toLocaleString("en-US", {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 2
+        });
 }
 
+// Display the saved balance when the wallet opens.
 updateWalletBalance();
 
+// Update if another tab changes the balance.
 window.addEventListener("storage", updateWalletBalance);
+
+// Update when the visitor returns to the wallet tab.
+window.addEventListener("focus", updateWalletBalance);
+
+// Update when the page becomes visible again.
+document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) {
+        updateWalletBalance();
+    }
+});
+
+// Update when the visitor returns using browser navigation.
+window.addEventListener("pageshow", updateWalletBalance);
 </script>
 
 </body>
