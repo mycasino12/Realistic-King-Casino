@@ -114,6 +114,26 @@ h1{
  overflow-wrap:anywhere;
 }
 
+.balance-box{
+ background:linear-gradient(135deg,#594315,#172b40);
+ border:1px solid gold;
+ border-radius:12px;
+ padding:20px;
+ text-align:center;
+ margin-top:20px;
+}
+
+.balance-box label{
+ color:#f8df91;
+ display:block;
+ margin-bottom:10px;
+}
+
+.balance-box strong{
+ color:gold;
+ font-size:28px;
+}
+
 .buttons{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
@@ -165,7 +185,7 @@ footer{
  header{
   justify-content:center;
   text-align:center;
- }
+ }';
 
  nav{
   width:100%;
@@ -183,7 +203,7 @@ footer{
 
 <header>
 
- <div class="logo">👑 KING CASINO</div>
+ <div class="logo">Realistic 👑 KING CASINO</div>
 
  <nav>
   <a href="index.html">Home</a>
@@ -198,7 +218,7 @@ footer{
  <h1>👤 My Profile</h1>
 
  <p class="intro">
-  View your account information.
+  Welcome to your King Casino account profile.
  </p>
 
  <div class="profile-card">
@@ -210,7 +230,7 @@ footer{
   </div>
 
   <div class="account-status" id="accountStatus">
-    Account
+   Checking account...
   </div>
 
   <div class="info">
@@ -230,7 +250,12 @@ footer{
 
   <div class="info">
    <label>Account Status</label>
-   <p>Active Account</p>
+   <p id="statusDetails">Checking...</p>
+  </div>
+
+  <div class="balance-box">
+   <label>👑 Your Shared Coin Balance</label>
+   <strong id="profileBalance">0</strong>
   </div>
 
   <div class="buttons">
@@ -241,6 +266,10 @@ footer{
 
    <button onclick="goGames()">
     Games Lobby
+   </button>
+
+   <button onclick="goTransactions()">
+    My Transactions
    </button>
 
    <button class="logout" onclick="logout()">
@@ -256,61 +285,83 @@ footer{
 </div>
 
 <footer>
- King Casino — My Profile
+ Realistic King Casino — My Profile
 </footer>
 
 <script>
 
 // GET REGISTERED USER INFORMATION
 
-const savedUsername =
- localStorage.getItem("casinoUsername");
+const savedUsername = localStorage.getItem("casinoUsername");
+const savedEmail = localStorage.getItem("casinoEmail");
+const loggedIn = localStorage.getItem("casinoLoggedIn");
 
-const savedEmail =
- localStorage.getItem("casinoEmail");
+// CHECK LOGIN
 
-const loggedIn =
- localStorage.getItem("casinoLoggedIn");
+if(loggedIn !== "true" || !savedUsername || !savedEmail){
 
-// DISPLAY USER INFORMATION
+ document.getElementById("profileName").textContent = "No Account Found";
+ document.getElementById("username").textContent = "Not available";
+ document.getElementById("email").textContent = "Not available";
+ document.getElementById("accountStatus").textContent = "Please login";
+ document.getElementById("statusDetails").textContent = "Not logged in";
 
-if(savedUsername && savedEmail){
-
- document.getElementById("profileName").textContent =
-  savedUsername;
-
- document.getElementById("username").textContent =
-  savedUsername;
-
- document.getElementById("email").textContent =
-  savedEmail;
+ document.querySelector(".buttons").style.display = "none";
 
 }else{
 
- document.getElementById("profileName").textContent =
-  "No Account Found";
-
- document.getElementById("username").textContent =
-  "Not available";
-
- document.getElementById("email").textContent =
-  "Not available";
-
- document.getElementById("accountStatus").textContent =
-  "Please register or login";
+ document.getElementById("profileName").textContent = savedUsername;
+ document.getElementById("username").textContent = savedUsername;
+ document.getElementById("email").textContent = savedEmail;
+ document.getElementById("accountStatus").textContent = "● Account Active";
+ document.getElementById("statusDetails").textContent = "Active Account";
 
 }
 
-// DASHBOARD
+// DISPLAY SHARED BALANCE
+
+function updateProfileBalance(){
+
+ const balance = Number(localStorage.getItem("casinoBalance")) || 0;
+
+ document.getElementById("profileBalance").textContent =
+  balance.toLocaleString();
+
+}
+
+updateProfileBalance();
+
+// REFRESH BALANCE WHEN RETURNING TO PROFILE
+
+window.addEventListener("pageshow", updateProfileBalance);
+
+window.addEventListener("storage", function(event){
+
+ if(event.key === "casinoBalance"){
+  updateProfileBalance();
+ }
+
+});
+
+// NAVIGATION
 
 function goDashboard(){
  window.location.href = "dashboard.Html";
 }
 
-// GAMES
-
 function goGames(){
+
+ if(localStorage.getItem("casinoPaymentStatus") !== "approved"){
+  alert("Payment approval is required before entering the Games Lobby.");
+  window.location.href = "Payment.html";
+  return;
+ }
+
  window.location.href = "Games.html";
+}
+
+function goTransactions(){
+ window.location.href = "Transactions.Html";
 }
 
 // LOGOUT
