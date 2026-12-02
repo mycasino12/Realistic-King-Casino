@@ -390,7 +390,7 @@ header a:hover {
     </nav>
 
     <div class="balance">
-        Demo Coins: <span id="balance">0</span>
+        Coins: <span id="balance">0</span>
     </div>
 </header>
 
@@ -487,7 +487,7 @@ header a:hover {
         <h3 style="color:#f4c542;">How to Play</h3>
         Select a chip, choose Player, Banker or Tie, then press Deal Cards.
         The hand closest to 9 wins. Player and Banker bets pay 1:1 and 0.95:1
-        respectively. Tie pays 8:1. These are demo-game payouts only.
+        respectively. Tie pays 8:1. These are game payouts only.
     </div>
 
 </div>
@@ -664,7 +664,7 @@ function playRound() {
     }
 
     if (betAmount > balance) {
-        alert("You do not have enough demo coins.");
+        alert("You do not have enough coins.");
         return;
     }
 
@@ -741,11 +741,11 @@ function playRound() {
 
         document.getElementById("message").textContent =
             "🎉 " + winner.toUpperCase() +
-            " WINS! You received " + payout.toLocaleString() + " demo coins.";
+            " WINS! You received " + payout.toLocaleString() + " coins.";
 
         recordCasinoActivity(
             "Baccarat",
-            "Won " + (payout - betAmount).toLocaleString() + " demo coins. Bet: " + betChoice,
+            "Won " + (payout - betAmount).toLocaleString() + " coins. Bet: " + betChoice,
             "Win"
         );
 
@@ -759,7 +759,7 @@ function playRound() {
 
         recordCasinoActivity(
             "Baccarat",
-            "Bet returned: " + betAmount.toLocaleString() + " demo coins",
+            "Bet returned: " + betAmount.toLocaleString() + " coins",
             "Tie"
         );
 
@@ -770,7 +770,7 @@ function playRound() {
 
         recordCasinoActivity(
             "Baccarat",
-            "Lost " + betAmount.toLocaleString() + " demo coins. Bet: " + betChoice,
+            "Lost " + betAmount.toLocaleString() + " coins. Bet: " + betChoice,
             "Loss"
         );
 
