@@ -1,0 +1,769 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Casino - Baccarat</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at top, #25304b 0%, #0b1020 60%);
+}
+
+header {
+    background: #11182a;
+    border-bottom: 2px solid #c49b32;
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    color: #f4c542;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+header a:hover {
+    color: #f4c542;
+}
+
+.balance {
+    background: #202b42;
+    border: 1px solid #d5ad46;
+    border-radius: 25px;
+    padding: 10px 17px;
+    color: #f4c542;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    color: #f4c542;
+    font-size: 34px;
+    margin-bottom: 7px;
+}
+
+.heading p {
+    color: #c4c9d5;
+}
+
+/* TABLE */
+
+.table {
+    position: relative;
+    background:
+        radial-gradient(ellipse at center, #16814c 0%, #07502f 65%, #03351f 100%);
+    border: 12px solid #8b6829;
+    outline: 3px solid #d7b65e;
+    border-radius: 48% / 22%;
+    min-height: 430px;
+    padding: 35px 20px;
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.6),
+        inset 0 0 35px rgba(0,0,0,.5);
+    overflow: hidden;
+}
+
+.table:before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px solid rgba(239,207,122,.65);
+    border-radius: 48% / 22%;
+    pointer-events: none;
+}
+
+.table-title {
+    text-align: center;
+    color: #f5d98b;
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-size: 18px;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 5px #000;
+}
+
+.hands {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.hand {
+    text-align: center;
+    min-height: 165px;
+}
+
+.hand h2 {
+    color: #fff0b5;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px #000;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    min-height: 105px;
+    flex-wrap: wrap;
+}
+
+.playing-card {
+    width: 65px;
+    height: 92px;
+    background: linear-gradient(135deg, #fff, #e9e9e9);
+    border-radius: 7px;
+    color: #151515;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 7px;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 5px 12px rgba(0,0,0,.5);
+    animation: deal .45s ease-out;
+}
+
+.playing-card.red {
+    color: #d01824;
+}
+
+.playing-card .center {
+    font-size: 29px;
+    text-align: center;
+}
+
+@keyframes deal {
+    from {
+        opacity: 0;
+        transform: translateY(-35px) rotate(-8deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.score {
+    margin-top: 8px;
+    font-size: 23px;
+    color: #ffe08a;
+    font-weight: bold;
+}
+
+/* BETTING */
+
+.betting {
+    margin-top: 30px;
+    background: #151e31;
+    border: 1px solid #b18a32;
+    border-radius: 15px;
+    padding: 22px;
+    text-align: center;
+}
+
+.betting h2 {
+    color: #f4c542;
+}
+
+.chips {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.chip {
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    border: 4px dashed white;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 9px #0008;
+    transition: .2s;
+}
+
+.chip:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.chip.selected {
+    outline: 3px solid #ffe28a;
+    outline-offset: 3px;
+}
+
+.chip-100 { background: #2477d4; }
+.chip-500 { background: #b52d38; }
+.chip-1000 { background: #252525; }
+.chip-5000 { background: #16854b; }
+.chip-10000 { background: #9a6bca; }
+
+.selected-bet {
+    color: #f4c542;
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+.bet-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.bet-option {
+    padding: 19px 8px;
+    border-radius: 12px;
+    border: 2px solid #d0aa50;
+    background: linear-gradient(145deg, #1e2b3d, #101827);
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.bet-option:hover,
+.bet-option.selected {
+    background: #8c6a23;
+    transform: translateY(-3px);
+}
+
+.bet-option small {
+    display: block;
+    color: #f6d98b;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.play-button {
+    background: linear-gradient(135deg, #ffe28a, #c28c20);
+    color: #161616;
+    border: none;
+    padding: 15px 45px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+.play-button:hover {
+    filter: brightness(1.12);
+}
+
+.play-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.message {
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    color: #ffe28a;
+    min-height: 30px;
+    margin: 20px 0;
+}
+
+.history {
+    margin-top: 25px;
+    padding: 18px;
+    background: #151e31;
+    border: 1px solid #8e702e;
+    border-radius: 12px;
+}
+
+.history h3 {
+    color: #f4c542;
+    margin-top: 0;
+}
+
+.history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.history-item {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.player-result { background: #246fd0; }
+.banker-result { background: #c5333d; }
+.tie-result { background: #26965a; }
+
+.rules {
+    color: #c5cbd8;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 25px;
+}
+
+@media(max-width:650px) {
+    .table {
+        border-radius: 25px;
+        padding: 25px 10px;
+        min-height: 400px;
+    }
+
+    .table:before {
+        border-radius: 18px;
+    }
+
+    .playing-card {
+        width: 53px;
+        height: 78px;
+        font-size: 17px;
+    }
+
+    .playing-card .center {
+        font-size: 24px;
+    }
+
+    .bet-options {
+        gap: 6px;
+    }
+
+    .bet-option {
+        font-size: 14px;
+        padding: 14px 4px;
+    }
+
+    header {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">👑 King Casino</div>
+
+    <nav>
+        <a href="dashboard.Html">Dashboard</a>
+        <a href="Games.html">Games</a>
+        <a href="wallet.html">Wallet</a>
+    </nav>
+
+    <div class="balance">
+        Demo Coins: <span id="balance">0</span>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>♠ BACCARAT ♥</h1>
+        <p>Welcome to the King Casino Baccarat Table</p>
+    </div>
+
+    <div class="table">
+
+        <div class="table-title">KING CASINO • BACCARAT</div>
+
+        <div class="hands">
+
+            <div class="hand">
+                <h2>PLAYER</h2>
+                <div class="cards" id="playerCards"></div>
+                <div class="score" id="playerScore">0</div>
+            </div>
+
+            <div class="hand">
+                <h2>BANKER</h2>
+                <div class="cards" id="bankerCards"></div>
+                <div class="score" id="bankerScore">0</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="message" id="message">
+        Choose your chips and place your bet.
+    </div>
+
+    <div class="betting">
+
+        <h2>SELECT YOUR CHIPS</h2>
+
+        <div class="chips">
+            <button class="chip chip-100 selected" onclick="selectChip(100,this)">100</button>
+            <button class="chip chip-500" onclick="selectChip(500,this)">500</button>
+            <button class="chip chip-1000" onclick="selectChip(1000,this)">1K</button>
+            <button class="chip chip-5000" onclick="selectChip(5000,this)">5K</button>
+            <button class="chip chip-10000" onclick="selectChip(10000,this)">10K</button>
+        </div>
+
+        <div class="selected-bet">
+            Selected Chip: <span id="selectedChip">100</span> coins
+        </div>
+
+        <h2>PLACE YOUR BET</h2>
+
+        <div class="bet-options">
+
+            <button class="bet-option" onclick="selectBet('Player',this)">
+                PLAYER
+                <small>1 : 1 PAYOUT</small>
+            </button>
+
+            <button class="bet-option" onclick="selectBet('Tie',this)">
+                TIE
+                <small>8 : 1 PAYOUT</small>
+            </button>
+
+            <button class="bet-option" onclick="selectBet('Banker',this)">
+                BANKER
+                <small>0.95 : 1 PAYOUT</small>
+            </button>
+
+        </div>
+
+        <div class="selected-bet">
+            Your Bet: <span id="betAmount">0</span> coins
+            <br>
+            Choice: <span id="betChoice">Not selected</span>
+        </div>
+
+        <button class="play-button" id="playButton" onclick="playRound()">
+            DEAL CARDS
+        </button>
+
+    </div>
+
+    <div class="history">
+        <h3>RECENT RESULTS</h3>
+        <div class="history-list" id="historyList">
+            No games played yet.
+        </div>
+    </div>
+
+    <div class="rules">
+        <h3 style="color:#f4c542;">How to Play</h3>
+        Select a chip, choose Player, Banker or Tie, then press Deal Cards.
+        The hand closest to 9 wins. Player and Banker bets pay 1:1 and 0.95:1
+        respectively. Tie pays 8:1. These are demo-game payouts only.
+    </div>
+
+</div>
+
+<script>
+
+// PAYMENT ACCESS CHECK
+if (localStorage.getItem("casinoPaymentStatus") !== "approved") {
+    alert("Payment approval is required before playing.");
+    window.location.replace("Payment.html");
+}
+
+// SHARED DEMO BALANCE
+let balance = Number(localStorage.getItem("casinoBalance")) || 0;
+
+function updateBalance() {
+    document.getElementById("balance").textContent =
+        balance.toLocaleString();
+
+    localStorage.setItem("casinoBalance", balance);
+}
+
+updateBalance();
+
+// BET SETTINGS
+let selectedChip = 100;
+let betAmount = 0;
+let betChoice = "";
+let gameRunning = false;
+
+function selectChip(amount, button) {
+    selectedChip = amount;
+
+    document.getElementById("selectedChip").textContent =
+        amount.toLocaleString();
+
+    document.querySelectorAll(".chip").forEach(chip => {
+        chip.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+}
+
+function selectBet(choice, button) {
+    betChoice = choice;
+    betAmount = selectedChip;
+
+    document.getElementById("betAmount").textContent =
+        betAmount.toLocaleString();
+
+    document.getElementById("betChoice").textContent = choice;
+
+    document.querySelectorAll(".bet-option").forEach(option => {
+        option.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+}
+
+// CREATE CARD
+function createDeck() {
+    const suits = ["♠", "♥", "♦", "♣"];
+    const values = [
+        {name:"A", points:1},
+        {name:"2", points:2},
+        {name:"3", points:3},
+        {name:"4", points:4},
+        {name:"5", points:5},
+        {name:"6", points:6},
+        {name:"7", points:7},
+        {name:"8", points:8},
+        {name:"9", points:9},
+        {name:"10", points:0},
+        {name:"J", points:0},
+        {name:"Q", points:0},
+        {name:"K", points:0}
+    ];
+
+    let deck = [];
+
+    for (let suit of suits) {
+        for (let value of values) {
+            deck.push({
+                name: value.name,
+                suit: suit,
+                points: value.points
+            });
+        }
+    }
+
+    for (let i = deck.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+
+    return deck;
+}
+
+function handTotal(cards) {
+    return cards.reduce((total, card) => total + card.points, 0) % 10;
+}
+
+function displayCards(cards, elementId) {
+    const container = document.getElementById(elementId);
+    container.innerHTML = "";
+
+    cards.forEach(card => {
+        let div = document.createElement("div");
+
+        let red = card.suit === "♥" || card.suit === "♦";
+
+        div.className = "playing-card" + (red ? " red" : "");
+
+        div.innerHTML = `
+            <span>${card.name}${card.suit}</span>
+            <span class="center">${card.suit}</span>
+            <span style="text-align:right">${card.name}${card.suit}</span>
+        `;
+
+        container.appendChild(div);
+    });
+}
+
+function bankerShouldDraw(bankerTotal, playerThird) {
+    if (playerThird === null) {
+        return bankerTotal <= 5;
+    }
+
+    if (bankerTotal <= 2) return true;
+    if (bankerTotal === 3) return playerThird !== 8;
+    if (bankerTotal === 4) return playerThird >= 2 && playerThird <= 7;
+    if (bankerTotal === 5) return playerThird >= 4 && playerThird <= 7;
+    if (bankerTotal === 6) return playerThird === 6 || playerThird === 7;
+
+    return false;
+}
+
+function playRound() {
+
+    if (gameRunning) return;
+
+    if (!betChoice || betAmount <= 0) {
+        alert("Please select a bet first.");
+        return;
+    }
+
+    if (betAmount > balance) {
+        alert("You do not have enough demo coins.");
+        return;
+    }
+
+    gameRunning = true;
+
+    document.getElementById("playButton").disabled = true;
+    document.getElementById("message").textContent = "Dealing cards...";
+
+    balance -= betAmount;
+    updateBalance();
+
+    const deck = createDeck();
+
+    let player = [deck.pop(), deck.pop()];
+    let banker = [deck.pop(), deck.pop()];
+
+    let playerTotal = handTotal(player);
+    let bankerTotal = handTotal(banker);
+
+    let natural = playerTotal >= 8 || bankerTotal >= 8;
+
+    if (!natural) {
+
+        let playerThird = null;
+
+        if (playerTotal <= 5) {
+            const third = deck.pop();
+            player.push(third);
+            playerThird = third.points;
+        }
+
+        if (bankerShouldDraw(bankerTotal, playerThird)) {
+            banker.push(deck.pop());
+        }
+    }
+
+    playerTotal = handTotal(player);
+    bankerTotal = handTotal(banker);
+
+    displayCards(player, "playerCards");
+    displayCards(banker, "bankerCards");
+
+    document.getElementById("playerScore").textContent = playerTotal;
+    document.getElementById("bankerScore").textContent = bankerTotal;
+
+    let winner;
+
+    if (playerTotal > bankerTotal) {
+        winner = "Player";
+    } else if (bankerTotal > playerTotal) {
+        winner = "Banker";
+    } else {
+        winner = "Tie";
+    }
+
+    let payout = 0;
+
+    if (winner === betChoice) {
+
+        if (winner === "Player") {
+            payout = betAmount * 2;
+        }
+
+        if (winner === "Banker") {
+            payout = betAmount + betAmount * 0.95;
+        }
+
+        if (winner === "Tie") {
+            payout = betAmount * 9;
+        }
+
+        balance += payout;
+        updateBalance();
+
+        document.getElementById("message").textContent =
+            "🎉 " + winner.toUpperCase() +
+            " WINS! You received " + payout.toLocaleString() + " demo coins.";
+
+    } else if (winner === "Tie" && (betChoice === "Player" || betChoice === "Banker")) {
+
+        balance += betAmount;
+        updateBalance();
+
+        document.getElementById("message").textContent =
+            "It's a TIE! Your bet has been returned.";
+
+    } else {
+
+        document.getElementById("message").textContent =
+            winner.toUpperCase() + " WINS! Better luck next round.";
+
+    }
+
+    addHistory(winner);
+
+    setTimeout(() => {
+        gameRunning = false;
+        document.getElementById("playButton").disabled = false;
+    }, 700);
+}
+
+// RECENT RESULTS
+function addHistory(winner) {
+
+    const list = document.getElementById("historyList");
+
+    if (list.textContent === "No games played yet.") {
+        list.innerHTML = "";
+    }
+
+    const item = document.createElement("div");
+
+    item.className = "history-item " +
+        (winner === "Player" ? "player-result" :
+        winner === "Banker" ? "banker-result" : "tie-result");
+
+    item.textContent =
+        winner === "Player" ? "P" :
+        winner === "Banker" ? "B" : "T";
+
+    list.prepend(item);
+
+    while (list.children.length > 12) {
+        list.removeChild(list.lastChild);
+    }
+}
+
+</script>
+
+</body>
+</html>
