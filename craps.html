@@ -13,85 +13,323 @@
 
 body {
     margin: 0;
-    background: #0b1020;
+    background: #080e19;
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
 }
 
 header {
-    background: #151c30;
-    padding: 20px;
-    border-bottom: 2px solid gold;
+    background: linear-gradient(135deg, #101a2b, #202b42);
+    padding: 22px 15px;
+    border-bottom: 3px solid #d6ad45;
+    box-shadow: 0 4px 15px #0008;
 }
 
 .logo {
     color: #f4c542;
-    font-size: 24px;
+    font-size: 25px;
     font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: #c5cbd5;
+    font-size: 12px;
+    margin-top: 7px;
+    letter-spacing: 2px;
 }
 
 .container {
-    max-width: 750px;
+    max-width: 1050px;
     margin: 25px auto;
-    padding: 20px;
+    padding: 15px;
+}
+
+.balance-box {
+    background: linear-gradient(135deg, #18243a, #26344b);
+    border: 1px solid #b99438;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: inline-block;
+    min-width: 230px;
+}
+
+.balance-label {
+    color: #c8c8c8;
+    font-size: 13px;
+}
+
+.balance {
+    color: #f4c542;
+    font-size: 27px;
+    font-weight: bold;
+    margin-top: 7px;
 }
 
 .box {
-    background: #151c30;
+    background: #131d30;
     padding: 22px;
     border-radius: 15px;
-    border: 1px solid #343d59;
-    margin-bottom: 20px;
+    border: 1px solid #34415a;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px #0005;
+}
+
+h2 {
+    color: #f4c542;
 }
 
 .table {
-    background: #075b38;
-    padding: 30px;
-    border-radius: 15px;
-    margin: 20px 0;
+    background:
+        radial-gradient(ellipse at center, #087344 0%, #075532 65%, #043d25 100%);
+    border: 9px solid #8c6328;
+    outline: 3px solid #d6ad45;
+    border-radius: 48% / 18%;
+    padding: 35px 18px;
+    margin: 30px auto;
+    max-width: 900px;
+    min-height: 390px;
+    box-shadow:
+        inset 0 0 25px #001e12,
+        0 12px 25px #0009;
+    position: relative;
 }
 
-.dice {
-    font-size: 65px;
-    margin: 15px;
+.table-title {
+    color: #f7df9b;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.table-subtitle {
+    color: #c8e6d5;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.table-line {
+    border: 1px solid #e4c36c;
+    border-radius: 40px;
+    margin: 22px auto;
+    padding: 15px;
+    max-width: 650px;
+}
+
+.bet-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.bet-mark {
+    border: 2px solid #e2c36d;
+    border-radius: 10px;
+    padding: 13px 18px;
+    color: #ffe5a0;
+    font-weight: bold;
+    min-width: 125px;
+    background: #06462d;
+    font-size: 13px;
+}
+
+.bet-mark small {
+    display: block;
+    color: #d2e6d9;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+.dice-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 30px 0;
+    min-height: 105px;
+}
+
+.die {
+    width: 78px;
+    height: 78px;
+    background: linear-gradient(145deg, #ffffff, #d9d9d9);
+    border-radius: 13px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 3px;
+    box-shadow:
+        0 7px 12px #001b10,
+        inset 0 2px 4px #fff;
+    transform: rotate(-3deg);
+}
+
+.die:nth-child(2) {
+    transform: rotate(4deg);
+}
+
+.pip {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: transparent;
+    justify-self: center;
+    align-self: center;
+}
+
+.pip.active {
+    background: #b31d25;
+    box-shadow: inset 0 1px 2px #620b10;
+}
+
+.dice-rolling {
+    animation: shake .12s infinite;
+}
+
+@keyframes shake {
+    0% { transform: rotate(-8deg) translateY(-3px); }
+    50% { transform: rotate(8deg) translateY(3px); }
+    100% { transform: rotate(-8deg) translateY(-3px); }
+}
+
+.total {
+    color: #ffe18a;
+    font-size: 29px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.point {
+    color: white;
+    font-size: 18px;
+    background: #063e29;
+    border: 1px solid #d6ad45;
+    padding: 10px 20px;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+#result {
+    background: #101a2a;
+    border: 1px solid #b28b32;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 20px auto;
+    max-width: 700px;
+    min-height: 65px;
+    color: #f4d77c;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+select {
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #b99438;
+    background: #202c42;
+    color: white;
+    width: 90%;
+    max-width: 300px;
+    font-size: 15px;
 }
 
 button {
-    background: #f4c542;
-    color: #111;
-    padding: 13px 20px;
+    background: linear-gradient(135deg, #f4c542, #c79727);
+    color: #171717;
+    padding: 14px 25px;
     border: 0;
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
-    margin: 8px;
+    margin: 7px;
+    transition: .2s;
 }
 
 button:hover {
     background: #ffe17b;
+    transform: translateY(-2px);
 }
 
-select {
-    padding: 12px;
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary {
+    background: #263650;
+    color: white;
+    border: 1px solid #b99438;
+}
+
+.history {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.history-item {
+    background: #263650;
+    border: 1px solid #b99438;
     border-radius: 8px;
-    border: 0;
-    margin: 8px;
-    width: 90%;
-    max-width: 300px;
+    padding: 10px 13px;
+    font-weight: bold;
+    color: #ffe18a;
 }
 
-#result {
-    font-size: 19px;
-    font-weight: bold;
-    margin: 20px;
-    color: gold;
-    min-height: 35px;
+.rules {
+    text-align: left;
+    max-width: 650px;
+    margin: auto;
+    color: #d0d7e2;
+    line-height: 1.8;
+}
+
+.rules strong {
+    color: #f4c542;
 }
 
 a {
     color: #f4c542;
-    margin: 10px;
+}
+
+@media(max-width:600px) {
+    .table {
+        border-radius: 28px;
+        padding: 25px 10px;
+        border-width: 6px;
+    }
+
+    .die {
+        width: 65px;
+        height: 65px;
+    }
+
+    .pip {
+        width: 9px;
+        height: 9px;
+    }
+
+    .bet-mark {
+        min-width: 105px;
+        padding: 10px;
+    }
 }
 </style>
 </head>
@@ -99,128 +337,318 @@ a {
 <body>
 
 <header>
-<div class="logo">👑 KING CASINO - CRAPS</div>
+    <div class="logo">👑 KING CASINO</div>
+    <div class="subtitle">PREMIUM CASINO EXPERIENCE</div>
 </header>
 
 <div class="container">
 
-<div class="box">
+    <div class="balance-box">
+        <div class="balance-label">YOUR COIN BALANCE</div>
+        <div class="balance" id="balance">0</div>
+    </div>
 
-<h2>🎲 Craps Table</h2>
+    <div class="box">
+        <h2>🎲 CRAPS</h2>
+        <p>Place your bet, roll the dice and try to win!</p>
 
-<p>Choose a game mode and roll the dice!</p>
+        <div class="controls">
+            <label for="choice">Choose your bet:</label>
 
-<select id="choice">
-    <option value="pass">Pass Line</option>
-    <option value="dontpass">Don't Pass</option>
-</select>
+            <select id="choice">
+                <option value="pass">Pass Line</option>
+                <option value="dontpass">Don't Pass</option>
+            </select>
 
-<br>
+            <label for="betAmount">Choose your coin bet:</label>
 
-<button onclick="rollDice()">ROLL DICE</button>
+            <select id="betAmount">
+                <option value="50">50 Coins</option>
+                <option value="100" selected>100 Coins</option>
+                <option value="250">250 Coins</option>
+                <option value="500">500 Coins</option>
+                <option value="1000">1,000 Coins</option>
+            </select>
+        </div>
 
-<div class="table">
+        <div class="table">
 
-<div class="dice" id="dice">🎲 🎲</div>
+            <div class="table-title">KING CASINO CRAPS</div>
+            <div class="table-subtitle">PLACE YOUR BET • ROLL THE DICE</div>
 
-<h2 id="total">Total: -</h2>
+            <div class="table-line">
 
-<p id="pointDisplay">Point: -</p>
+                <div class="dice-area">
+                    <div class="die" id="die1"></div>
+                    <div class="die" id="die2"></div>
+                </div>
 
-</div>
+                <div class="total" id="total">TOTAL: -</div>
 
-<div id="result">
-Ready to roll!
-</div>
+                <div class="point" id="pointDisplay">
+                    POINT: -
+                </div>
 
-<button onclick="resetGame()">NEW ROUND</button>
+            </div>
 
-</div>
+            <div class="bet-area">
+                <div class="bet-mark">
+                    PASS LINE
+                    <small>7 or 11 wins on come-out</small>
+                </div>
 
-<div class="box">
+                <div class="bet-mark">
+                    DON'T PASS
+                    <small>2 or 3 wins on come-out</small>
+                </div>
+            </div>
 
-<button onclick="location.href='dashboard.Html'">
-DASHBOARD
-</button>
+        </div>
 
-<button onclick="location.href='Games.html'">
-GAMES LOBBY
-</button>
+        <div id="result">
+            Welcome to King Casino Craps. Select your bet and roll the dice!
+        </div>
 
-</div>
+        <button id="rollButton" onclick="rollDice()">
+            🎲 ROLL DICE
+        </button>
+
+        <button class="secondary" onclick="resetGame()">
+            NEW ROUND
+        </button>
+
+    </div>
+
+    <div class="box">
+        <h2>📊 RECENT DICE ROLLS</h2>
+        <div class="history" id="history">
+            <span style="color:#aaa;">No rolls yet.</span>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>📖 HOW TO PLAY CRAPS</h2>
+
+        <div class="rules">
+            <p><strong>Pass Line:</strong> On the first roll, 7 or 11 wins. A 2, 3 or 12 loses. Any other total establishes the point. Roll that point again before a 7 to win.</p>
+
+            <p><strong>Don't Pass:</strong> On the first roll, 2 or 3 wins, 7 or 11 loses, and 12 is a push (your bet is returned). If a point is established, roll a 7 before the point to win.</p>
+
+            <p><strong>Payout:</strong> Pass Line and Don't Pass pay even money in this.</p>
+        </div>
+    </div>
+
+    <div class="box">
+        <button onclick="location.href='dashboard.Html'">
+            DASHBOARD
+        </button>
+
+        <button onclick="location.href='Games.html'">
+            GAMES LOBBY
+        </button>
+    </div>
 
 </div>
 
 <script>
-
+let balance = Number(localStorage.getItem("casinoBalance")) || 0;
 let point = null;
 let roundActive = false;
 let currentChoice = "pass";
+let currentBet = 0;
+let roundRecorded = false;
+let recentRolls = [];
+
+const dicePatterns = {
+    1: [5],
+    2: [1, 9],
+    3: [1, 5, 9],
+    4: [1, 3, 7, 9],
+    5: [1, 3, 5, 7, 9],
+    6: [1, 3, 4, 6, 7, 9]
+};
+
+function updateBalance() {
+    localStorage.setItem("casinoBalance", balance);
+    document.getElementById("balance").textContent =
+        balance.toLocaleString() + " Coins";
+}
+
+function drawDie(elementId, number) {
+    const die = document.getElementById(elementId);
+    die.innerHTML = "";
+
+    for (let i = 1; i <= 9; i++) {
+        const pip = document.createElement("span");
+        pip.className = "pip";
+
+        if (dicePatterns[number].includes(i)) {
+            pip.classList.add("active");
+        }
+
+        die.appendChild(pip);
+    }
+}
+
+function showDice(die1, die2) {
+    drawDie("die1", die1);
+    drawDie("die2", die2);
+}
+
+function animateDice() {
+    document.getElementById("die1").classList.add("dice-rolling");
+    document.getElementById("die2").classList.add("dice-rolling");
+
+    document.getElementById("rollButton").disabled = true;
+
+    setTimeout(() => {
+        document.getElementById("die1").classList.remove("dice-rolling");
+        document.getElementById("die2").classList.remove("dice-rolling");
+        document.getElementById("rollButton").disabled = false;
+    }, 500);
+}
+
+function recordCasinoActivity(activity, description, status) {
+    let activities = [];
+
+    try {
+        activities = JSON.parse(
+            localStorage.getItem("casinoActivity") || "[]"
+        );
+
+        if (!Array.isArray(activities)) {
+            activities = [];
+        }
+    } catch (error) {
+        activities = [];
+    }
+
+    activities.push({
+        date: new Date().toLocaleString(),
+        activity: activity,
+        description: description,
+        status: status
+    });
+
+    localStorage.setItem(
+        "casino Activity",
+        JSON.stringify(activities)
+    );
+}
+
+function addHistory(die1, die2, total) {
+    recentRolls.unshift({
+        die1: die1,
+        die2: die2,
+        total: total
+    });
+
+    recentRolls = recentRolls.slice(0, 8);
+
+    const history = document.getElementById("history");
+    history.innerHTML = "";
+
+    recentRolls.forEach(roll => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+        item.textContent =
+            roll.die1 + " + " + roll.die2 + " = " + roll.total;
+        history.appendChild(item);
+    });
+}
 
 function rollDice() {
-
-    const result = document.getElementById("result");
-
     if (!roundActive) {
+        currentBet = Number(
+            document.getElementById("betAmount").value
+        );
 
         currentChoice = document.getElementById("choice").value;
 
-        point = null;
+        if (!currentBet || currentBet <= 0) {
+            document.getElementById("result").textContent =
+                "Please select a valid bet.";
+            return;
+        }
 
+        if (balance < currentBet) {
+            document.getElementById("result").textContent =
+                "Not enough coins for this bet. Please choose a smaller bet.";
+            return;
+        }
+
+        balance -= currentBet;
+        updateBalance();
+
+        point = null;
         roundActive = true;
+        roundRecorded = false;
+
+        document.getElementById("choice").disabled = true;
+        document.getElementById("betAmount").disabled = true;
+
+        document.getElementById("result").textContent =
+            "Your " + currentBet.toLocaleString() +
+            " coin bet is placed. Rolling...";
     }
 
-    let die1 = Math.floor(Math.random() * 6) + 1;
+    const die1 = Math.floor(Math.random() * 6) + 1;
+    const die2 = Math.floor(Math.random() * 6) + 1;
+    const total = die1 + die2;
 
-    let die2 = Math.floor(Math.random() * 6) + 1;
-
-    let total = die1 + die2;
-
-    const faces = ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-
-    document.getElementById("dice").textContent =
-        faces[die1] + " " + faces[die2];
+    showDice(die1, die2);
+    animateDice();
 
     document.getElementById("total").textContent =
-        "Total: " + total;
+        "TOTAL: " + total;
 
-    // Come-out roll
+    addHistory(die1, die2, total);
+
+    // COME-OUT ROLL
 
     if (point === null) {
 
         if (currentChoice === "pass") {
 
             if (total === 7 || total === 11) {
-
-                endRound("🎉 Pass Line wins! Come-out roll: " + total);
+                endRound(
+                    "🎉 PASS LINE WINS! You rolled " + total + ".",
+                    "Win"
+                );
                 return;
+            }
 
-            } else if (total === 2 || total === 3) {
-
-                endRound("Pass Line loses. Come-out roll: " + total);
-                return;
-
-            } else if (total === 12) {
-
-                endRound("Pass Line loses. Come-out roll: 12");
+            if (total === 2 || total === 3 || total === 12) {
+                endRound(
+                    "PASS LINE LOSES! You rolled " + total + ".",
+                    "Loss"
+                );
                 return;
             }
 
         } else {
 
             if (total === 2 || total === 3) {
-
-                endRound("🎉 Don't Pass wins! Come-out roll: " + total);
+                endRound(
+                    "🎉 DON'T PASS WINS! You rolled " + total + ".",
+                    "Win"
+                );
                 return;
+            }
 
-            } else if (total === 7 || total === 11) {
-
-                endRound("Don't Pass loses. Come-out roll: " + total);
+            if (total === 7 || total === 11) {
+                endRound(
+                    "DON'T PASS LOSES! You rolled " + total + ".",
+                    "Loss"
+                );
                 return;
+            }
 
-            } else if (total === 12) {
-
-                endRound("It's a push! Come-out roll: 12");
+            if (total === 12) {
+                endRound(
+                    "PUSH! Your Don't Pass bet has been returned.",
+                    "Tie"
+                );
                 return;
             }
         }
@@ -228,74 +656,131 @@ function rollDice() {
         point = total;
 
         document.getElementById("pointDisplay").textContent =
-            "Point: " + point;
+            "POINT: " + point;
 
-        result.textContent =
-            "Point established: " + point + ". Roll again!";
+        document.getElementById("result").textContent =
+            "POINT ESTABLISHED: " + point +
+            ". Keep rolling until the point or a 7 appears!";
 
         return;
     }
 
-    // Point phase
+    // POINT PHASE
 
     if (total === point) {
 
         if (currentChoice === "pass") {
-
-            endRound("🎉 Pass Line wins! Point " + point + " was rolled again.");
-
+            endRound(
+                "🎉 PASS LINE WINS! You rolled the point " + point + " again.",
+                "Win"
+            );
         } else {
-
-            endRound("Don't Pass loses! Point " + point + " was rolled again.");
+            endRound(
+                "DON'T PASS LOSES! The point " + point + " was rolled again.",
+                "Loss"
+            );
         }
 
     } else if (total === 7) {
 
         if (currentChoice === "pass") {
-
-            endRound("Pass Line loses! Seven was rolled.");
-
+            endRound(
+                "PASS LINE LOSES! Seven appeared before the point.",
+                "Loss"
+            );
         } else {
-
-            endRound("🎉 Don't Pass wins! Seven was rolled.");
+            endRound(
+                "🎉 DON'T PASS WINS! Seven appeared before the point.",
+                "Win"
+            );
         }
 
     } else {
 
-        result.textContent =
-            "No decision yet. Point is " + point + ". Roll again!";
+        document.getElementById("result").textContent =
+            "No decision yet. Your point is " + point +
+            ". Roll again!";
     }
 }
 
-function endRound(message) {
+function endRound(message, status) {
+    if (roundRecorded) return;
 
+    roundRecorded = true;
     roundActive = false;
 
-    point = null;
+    let payout = 0;
+    let description = "";
+
+    if (status === "Win") {
+        payout = currentBet * 2;
+        balance += payout;
+
+        description =
+            "Won " + currentBet.toLocaleString() +
+            " coins. Bet: " +
+            (currentChoice === "pass" ? "Pass Line" : "Don't Pass");
+
+    } else if (status === "Tie") {
+        payout = currentBet;
+        balance += payout;
+
+        description =
+            "Bet returned: " + currentBet.toLocaleString() +
+            " coins. Don't Pass push.";
+
+    } else {
+        description =
+            "Lost " + currentBet.toLocaleString() +
+            " coins. Bet: " +
+            (currentChoice === "pass" ? "Pass Line" : "Don't Pass");
+    }
+
+    updateBalance();
+
+    recordCasinoActivity("Craps", description, status);
 
     document.getElementById("pointDisplay").textContent =
-        "Point: -";
+        "POINT: -";
 
     document.getElementById("result").textContent =
-        message;
+        message + " " +
+        (status === "Win"
+            ? "You received " + payout.toLocaleString() + " coins."
+            : status === "Tie"
+                ? "Your bet has been returned."
+                : "You lost " + currentBet.toLocaleString() + " coins.");
+
+    document.getElementById("choice").disabled = false;
+    document.getElementById("betAmount").disabled = false;
 }
 
 function resetGame() {
-
     point = null;
-
     roundActive = false;
+    roundRecorded = false;
+    currentBet = 0;
 
-    document.getElementById("dice").textContent = "🎲 🎲";
+    document.getElementById("choice").disabled = false;
+    document.getElementById("betAmount").disabled = false;
+    document.getElementById("rollButton").disabled = false;
 
-    document.getElementById("total").textContent = "Total: -";
+    document.getElementById("die1").classList.remove("dice-rolling");
+    document.getElementById("die2").classList.remove("dice-rolling");
 
-    document.getElementById("pointDisplay").textContent = "Point: -";
+    showDice(1, 1);
+
+    document.getElementById("total").textContent = "TOTAL: -";
+
+    document.getElementById("pointDisplay").textContent =
+        "POINT: -";
 
     document.getElementById("result").textContent =
-        "New round. Click ROLL DICE to begin.";
+        "New round. Select your bet and roll the dice!";
 }
 
+showDice(1, 1);
+updateBalance();
 </script>
 
 </body>
