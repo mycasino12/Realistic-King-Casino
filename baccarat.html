@@ -518,7 +518,7 @@ function recordCasinoActivity(activity, description, status) {
 
     try {
         activities = JSON.parse(
-            localStorage.getItem("casinoDemoActivity") || "[]"
+            localStorage.getItem("casinoActivity") || "[]"
         );
 
         if (!Array.isArray(activities)) {
@@ -536,7 +536,7 @@ function recordCasinoActivity(activity, description, status) {
     });
 
     localStorage.setItem(
-        "casinoDemoActivity",
+        "casinoActivity",
         JSON.stringify(activities)
     );
 }
