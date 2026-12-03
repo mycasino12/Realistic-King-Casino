@@ -325,30 +325,54 @@ function checkPayment(){
     return true;
 }
 
-// DISPLAY SCORE
-const Score = Number(
- localStorage.getItem("Score") || 0
-);
+// READ THE SAME BALANCE USED BY ALL GAMES AND WALLET
+function updateCoinScore(){
 
-document.getElementById("coinTotal").textContent =
- Score.toLocaleString(undefined,{
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
- });
+    const balance = Number(
+        localStorage.getItem("casinoBalance") || 0
+    );
+
+    document.getElementById("coinTotal").textContent =
+        balance.toLocaleString("en-US",{
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+        });
+}
+
+// DISPLAY BALANCE WHEN LOBBY OPENS
+updateCoinScore();
+
+// UPDATE WHEN ANOTHER TAB CHANGES THE BALANCE
+window.addEventListener("storage",function(event){
+    if(event.key === "casinoBalance"){
+        updateCoinScore();
+    }
+});
+
+// UPDATE WHEN VISITOR RETURNS TO THIS PAGE
+window.addEventListener("focus",updateCoinScore);
+
+window.addEventListener("pageshow",updateCoinScore);
+
+document.addEventListener("visibilitychange",function(){
+    if(!document.hidden){
+        updateCoinScore();
+    }
+});
 
 // GOLD WITHDRAWAL MESSAGE
 function showWithdrawalMessage(){
- document.getElementById("withdrawMessage").style.display="block";
+    document.getElementById("withdrawMessage").style.display="block";
 }
 
 function closeWithdrawalMessage(){
- document.getElementById("withdrawMessage").style.display="none";
+    document.getElementById("withdrawMessage").style.display="none";
 }
 
 // OPEN GAME
 function playGame(path){
- if(!checkPayment()) return;
- window.location.href = path;
+    if(!checkPayment()) return;
+    window.location.href = path;
 }
 
 </script>
