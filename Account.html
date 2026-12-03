@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Casino - Demo Account</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0b1020;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.account-container {
+    width: 100%;
+    max-width: 480px;
+    background: #151c30;
+    border: 1px solid #f4c542;
+    border-radius: 15px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(244,197,66,0.12);
+}
+
+.logo {
+    color: #f4c542;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 28px;
+}
+
+h2 {
+    color: #f4c542;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #39445c;
+    border-radius: 7px;
+    background: #07111f;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #f4c542;
+}
+
+.account-number {
+    margin-top: 22px;
+    padding: 20px 12px;
+    background: #07111f;
+    border: 1px dashed #f4c542;
+    border-radius: 9px;
+}
+
+.account-number small {
+    color: #aaa;
+    display: block;
+    margin-bottom: 10px;
+}
+
+#accountNumber {
+    color: #f4c542;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+}
+
+button, .back-button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 16px;
+    border: none;
+    border-radius: 7px;
+    background: #f4c542;
+    color: #07111f;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .back-button:hover {
+    background: #ffda65;
+}
+
+.copy-button {
+    background: #26344e;
+    color: white;
+    border: 1px solid #f4c542;
+}
+
+.copy-button:hover {
+    background: #354665;
+}
+
+.note {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="account-container">
+
+    <div class="logo">👑 KING CASINO</div>
+    <p class="subtitle">Demo Account Registration</p>
+
+    <h2>Your Demo Account</h2>
+
+    <label for="accountName">Account Name</label>
+    <input type="text" id="accountName" placeholder="Enter your name">
+
+    <div class="account-number">
+        <small>YOUR DEMO ACCOUNT NUMBER</small>
+        <div id="accountNumber">Not generated yet</div>
+    </div>
+
+    <button onclick="generateAccount()">
+        Generate Demo Account
+    </button>
+
+    <button class="copy-button" onclick="copyAccount()">
+        Copy Account Number
+    </button>
+
+    <a href="wallet.html" class="back-button">
+        Back to Wallet
+    </a>
+
+    <p class="note">
+        This is a fictional demo account number for King Casino.
+        It is not a real bank account and cannot receive real payments.
+    </p>
+
+</div>
+
+<script>
+const nameInput = document.getElementById("accountName");
+const numberDisplay = document.getElementById("accountNumber");
+
+const savedName = localStorage.getItem("casinoUsername") || "";
+const savedEmail = localStorage.getItem("casinoEmail") || "";
+
+nameInput.value = savedName;
+
+// Create a separate storage key for each registered email.
+function getAccountStorageKey() {
+    const identity = savedEmail || savedName;
+
+    if (!identity) {
+        return null;
+    }
+
+    return "casinoDemoAccount_" +
+        identity.toLowerCase().trim().replace(/[^a-z0-9]/g, "_");
+}
+
+// Show an existing account number if one was already created.
+function loadAccount() {
+    const key = getAccountStorageKey();
+
+    if (!key) {
+        return;
+    }
+
+    const savedAccount = localStorage.getItem(key);
+
+    if (savedAccount) {
+        numberDisplay.textContent = savedAccount;
+    }
+}
+
+function generateAccount() {
+    const name = nameInput.value.trim();
+
+    if (!name) {
+        alert("Please enter your account name.");
+        nameInput.focus();
+        return;
+    }
+
+    const key = getAccountStorageKey();
+
+    if (!key) {
+        alert("Please register or log in before creating a demo account.");
+        return;
+    }
+
+    // Keep the account number already assigned to this user.
+    let accountNumber = localStorage.getItem(key);
+
+    if (!accountNumber) {
+        const randomDigits = Math.floor(
+            1000000000 + Math.random() * 9000000000
+        );
+
+        accountNumber = "KC" + randomDigits;
+        localStorage.setItem(key, accountNumber);
+    }
+
+    localStorage.setItem("casinoUsername", name);
+    nameInput.value = name;
+    numberDisplay.textContent = accountNumber;
+
+    alert("Your King Casino demo account is ready!");
+}
+
+async function copyAccount() {
+    const accountNumber = numberDisplay.textContent;
+
+    if (accountNumber === "Not generated yet") {
+        alert("Please generate your demo account number first.");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(accountNumber);
+        alert("Demo account number copied!");
+    } catch (error) {
+        alert("Please select and copy the account number manually.");
+    }
+}
+
+loadAccount();
+</script>
+
+</body>
+</html>
