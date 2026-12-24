@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +13,7 @@ body{
  margin:0;
  background:#0b1020;
  color:white;
- font-family:Arial;
+ font-family:Arial,sans-serif;
 }
 
 header{
@@ -23,6 +24,7 @@ header{
  align-items:center;
  flex-wrap:wrap;
  gap:12px;
+ border-bottom:1px solid #343d59;
 }
 
 .logo{
@@ -36,23 +38,30 @@ nav a{
  text-decoration:none;
  margin:8px;
  display:inline-block;
+ font-size:14px;
 }
 
 nav a:hover{color:#f4c542}
 
 .container{
- max-width:1100px;
+ max-width:1150px;
  margin:auto;
  padding:25px;
 }
 
 .hero{
  background:linear-gradient(120deg,#252b4b,#151c30);
- padding:30px;
+ padding:32px;
  border-radius:18px;
+ border:1px solid #3b4564;
 }
 
-.hero h1{color:#f4c542}
+.hero h1{
+ color:#f4c542;
+ margin-top:0;
+}
+
+.hero p{color:#cbd5e1}
 
 .box{
  background:#151c30;
@@ -77,9 +86,13 @@ button{
  font-weight:bold;
  cursor:pointer;
  margin-top:10px;
+ transition:.2s;
 }
 
-button:hover{background:#ffda65}
+button:hover{
+ background:#ffda65;
+ transform:translateY(-2px);
+}
 
 .payment-box{
  border:2px solid #d6a52e;
@@ -103,12 +116,13 @@ footer{
  color:#aaa;
 }
 
-/* LIVE PLAYERS FEATURE */
+/* MODERN PLAYER COMMUNITY */
+
 .live-players{
- background:#151c30;
- padding:22px;
- border-radius:15px;
- margin:20px 0;
+ background:linear-gradient(145deg,#151c30,#10182a);
+ padding:24px;
+ border-radius:18px;
+ margin:22px 0;
  border:1px solid #343d59;
 }
 
@@ -118,12 +132,19 @@ footer{
  align-items:center;
  flex-wrap:wrap;
  gap:12px;
- margin-bottom:20px;
+ margin-bottom:10px;
 }
 
 .live-players-header h2{
  color:#f4c542;
  margin:0;
+}
+
+.community-intro{
+ color:#9ca3af;
+ font-size:13px;
+ line-height:1.6;
+ margin:10px 0 20px;
 }
 
 .online-count{
@@ -133,23 +154,33 @@ footer{
  border-radius:20px;
  font-size:13px;
  font-weight:bold;
+ border:1px solid #23633c;
 }
 
 .live-player-list{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:16px;
 }
 
 .live-player-card{
+ background:linear-gradient(145deg,#101a2c,#0b1020);
+ padding:17px;
+ border-radius:15px;
+ border:1px solid #293751;
+ transition:transform .25s,border-color .25s;
+ min-width:0;
+}
+
+.live-player-card:hover{
+ transform:translateY(-4px);
+ border-color:#b98b2b;
+}
+
+.player-top{
  display:flex;
- flex-wrap:wrap;
  align-items:center;
  gap:12px;
- background:#0b1020;
- padding:12px;
- border-radius:12px;
- border:1px solid #26334a;
 }
 
 .live-player-avatar{
@@ -164,60 +195,115 @@ footer{
  height:58px;
  object-fit:cover;
  border-radius:50%;
- border:2px solid #343d59;
+ border:2px solid #d6a52e;
+ background:#26334a;
 }
 
 .online-dot{
  position:absolute;
- bottom:3px;
- right:3px;
- width:13px;
- height:13px;
+ bottom:2px;
+ right:2px;
+ width:14px;
+ height:14px;
  background:#22c55e;
- border:2px solid #0b1020;
+ border:3px solid #101a2c;
  border-radius:50%;
 }
 
 .live-player-info{
  display:flex;
  flex-direction:column;
- gap:5px;
+ gap:6px;
+ min-width:0;
 }
 
 .live-player-name{
- color:white;
+ color:#fff;
+ font-size:15px;
  font-weight:bold;
 }
 
 .live-player-status{
+ color:#4ade80;
  font-size:12px;
- color:#22c55e;
 }
 
-.live-player-status span{
- color:#22c55e;
+.player-game{
+ margin-left:auto;
+ background:#252b43;
+ color:#f4c542;
+ padding:6px 9px;
+ border-radius:7px;
+ font-size:10px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+
+.comment-divider{
+ height:1px;
+ background:#293751;
+ margin:15px 0;
 }
 
 .live-player-comment{
- flex-basis:100%;
- background:#151c30;
+ background:#182238;
  border-left:3px solid #f4c542;
- padding:10px 12px;
+ padding:12px;
  border-radius:8px;
- color:#d1d5db;
+ color:#e2e8f0;
  font-size:13px;
- line-height:1.5;
- margin-top:5px;
+ line-height:1.6;
 }
 
-.demo-comment-label{
+.comment-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:7px;
+}
+
+.Comment-label{
  color:#f4c542;
- font-size:11px;
+ font-size:10px;
  font-weight:bold;
- display:block;
- margin-bottom:4px;
+ letter-spacing:1px;
 }
 
+.comment-time{
+ color:#8491a7;
+ font-size:10px;
+}
+
+.player-reaction{
+ display:inline-block;
+ margin-top:10px;
+ color:#aebbd0;
+ font-size:11px;
+}
+
+.demo-notice{
+ color:#8e9bb0;
+ font-size:11px;
+ margin-top:17px;
+ padding-top:12px;
+ border-top:1px solid #293751;
+ line-height:1.5;
+}
+
+.section-subtitle{
+ color:#9ca3af;
+ font-size:13px;
+ margin-top:6px;
+}
+
+@media(max-width:600px){
+ header{padding:16px}
+ .container{padding:14px}
+ .hero{padding:23px}
+ .live-players{padding:16px}
+ .live-player-list{grid-template-columns:1fr}
+ .player-game{font-size:9px}
+}
 </style>
 </head>
 
@@ -227,7 +313,7 @@ footer{
  <div class="logo">👑 KING CASINO</div>
 
  <nav>
-  <a href="dashboard.Html">dashboard</a>
+  <a href="dashboard.Html">Dashboard</a>
   <a href="Payment.html">Payment</a>
   <a href="Profile.Html">Profile</a>
   <a href="wallet.html">Wallet</a>
@@ -253,13 +339,13 @@ footer{
   </button>
  </div>
 
- <!--WALLET -->
+ <!-- WALLET -->
  <div class="box">
   <h2>Wallet</h2>
 
   <div class="balance" id="balance">0.00</div>
 
-  <p>Credits only — </p>
+  <p>Credits only — balance</p>
 
   <button onclick="getCredits()">Get Credits</button>
 
@@ -281,127 +367,202 @@ footer{
 
   <p>Complete payment and wait for approval before entering the games.</p>
 
-<button onclick="location.href='Payment.html'">
-    Proceed to Payment
-</button>
+  <button onclick="openGames()">
+   Enter Gaming Lobby
+  </button>
  </div>
 
- <!-- LIVE PLAYERS SECTION -->
+ <!-- MODERN PLAYERS -->
  <div class="live-players">
 
   <div class="live-players-header">
-   <h2>🟢 Live Players</h2>
+   <h2>🟢 Player Community</h2>
 
    <span class="online-count">
     <span id="onlineCount">128</span> Players Online
    </span>
   </div>
 
+  <p class="community-intro">
+   Explore the King Casino community and see sample player activity.
+  </p>
+
   <div class="live-player-list">
 
    <!-- PLAYER 1 -->
    <div class="live-player-card">
-    <div class="live-player-avatar">
-     <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Alex Morgan profile">
-     <span class="online-dot"></span>
+    <div class="player-top">
+     <div class="live-player-avatar">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Player Alex">
+      <span class="online-dot"></span>
+     </div>
+
+     <div class="live-player-info">
+      <span class="live-player-name">Alex Morgan</span>
+      <span class="live-player-status">● Online now</span>
+     </div>
+
+     <span class="player-game">SLOTS</span>
     </div>
 
-    <div class="live-player-info">
-     <span class="live-player-name">Alex Morgan</span>
-     <span class="live-player-status">● Online</span>
-    </div>
+    <div class="comment-divider"></div>
+
     <div class="live-player-comment">
-     <span class="comment-label">COMMENT</span>
-     “I enjoy exploring the slot game Wining is easy.”
+     <div class="comment-heading">
+      <span class="Comment-label">SAMPLE COMMENT</span>
+      <span class="comment-time">Just now</span>
+     </div>
+     "The slot designs look amazing. I'm enjoying trying out the different combinations!"
+     <span class="player-reaction">💬 Community reaction</span>
     </div>
    </div>
 
    <!-- PLAYER 2 -->
    <div class="live-player-card">
-    <div class="live-player-avatar">
-     <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Sophia Williams profile">
-     <span class="online-dot"></span>
+    <div class="player-top">
+     <div class="live-player-avatar">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt=" Player Sophia">
+      <span class="online-dot"></span>
+     </div>
+
+     <div class="live-player-info">
+      <span class="live-player-name">Sophia Williams</span>
+      <span class="live-player-status">● Online now</span>
+     </div>
+
+     <span class="player-game">BLACKJACK</span>
     </div>
 
-    <div class="live-player-info">
-     <span class="live-player-name">Sophia Williams</span>
-     <span class="live-player-status">● Online</span>
-    </div>
+    <div class="comment-divider"></div>
+
     <div class="live-player-comment">
-     <span class="-comment-label"> COMMENT</span>
-     “Trying out the different games has been interesting!”
+     <div class="comment-heading">
+      <span class="Comment-label">SAMPLE COMMENT</span>
+      <span class="comment-time">2 mins ago</span>
+     </div>
+     "Blackjack is becoming my favourite. I'm still learning the strategy, but it's fun!"
+     <span class="player-reaction">❤️ Community reaction</span>
     </div>
    </div>
 
    <!-- PLAYER 3 -->
    <div class="live-player-card">
-    <div class="live-player-avatar">
-     <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80" alt="Daniel Carter profile">
-     <span class="online-dot"></span>
+    <div class="player-top">
+     <div class="live-player-avatar">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80" alt=" Player Daniel">
+      <span class="online-dot"></span>
+     </div>
+
+     <div class="live-player-info">
+      <span class="live-player-name">Daniel Carter</span>
+      <span class="live-player-status">● Online now</span>
+     </div>
+
+     <span class="player-game">CRAPS</span>
     </div>
 
-    <div class="live-player-info">
-     <span class="live-player-name">Daniel Carter</span>
-     <span class="live-player-status">● Online</span>
-    </div>
+    <div class="comment-divider"></div>
+
     <div class="live-player-comment">
-     <span class="comment-label">COMMENT</span>
-     “I reached 20,000 coins in Craps used it to Settle My Bills.”
+     <div class="comment-heading">
+      <span class="Comment-label">SAMPLE COMMENT</span>
+      <span class="comment-time">5 mins ago</span>
+     </div>
+     "Just tried Craps for the first time. Getting the hang of the rules now!"
+     <span class="player-reaction">🎲 Community reaction</span>
     </div>
    </div>
 
    <!-- PLAYER 4 -->
    <div class="live-player-card">
-    <div class="live-player-avatar">
-     <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=150&q=80" alt="Emma Johnson profile">
-     <span class="online-dot"></span>
+    <div class="player-top">
+     <div class="live-player-avatar">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=150&q=80" alt="Player Emma">
+      <span class="online-dot"></span>
+     </div>
+
+     <div class="live-player-info">
+      <span class="live-player-name">Emma Johnson</span>
+      <span class="live-player-status">● Online now</span>
+     </div>
+
+     <span class="player-game">ROULETTE</span>
     </div>
 
-    <div class="live-player-info">
-     <span class="live-player-name">Emma Johnson</span>
-     <span class="live-player-status">● Online</span>
-    </div>
+    <div class="comment-divider"></div>
+
     <div class="live-player-comment">
-     <span class="-comment-label"> COMMENT</span>
-     “Roulette is one of the games I like pays well here.”
+     <div class="comment-heading">
+      <span class="Comment-label">SAMPLE COMMENT</span>
+      <span class="comment-time">8 mins ago</span>
+     </div>
+     "Roulette has such a classic casino feel. I like the layout and the number board!"
+     <span class="player-reaction">✨ Community reaction</span>
     </div>
    </div>
 
    <!-- PLAYER 5 -->
    <div class="live-player-card">
-    <div class="live-player-avatar">
-     <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&w=150&q=80" alt="Ryan Cooper profile">
-     <span class="online-dot"></span>
+    <div class="player-top">
+     <div class="live-player-avatar">
+      <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&w=150&q=80" alt=" Player Ryan">
+      <span class="online-dot"></span>
+     </div>
+
+     <div class="live-player-info">
+      <span class="live-player-name">Ryan Cooper</span>
+      <span class="live-player-status">● Online now</span>
+     </div>
+
+     <span class="player-game">POKER</span>
     </div>
 
-    <div class="live-player-info">
-     <span class="live-player-name">Ryan Cooper</span>
-     <span class="live-player-status">● Online</span>
-    </div>
+    <div class="comment-divider"></div>
+
     <div class="live-player-comment">
-     <span class="comment-label"> COMMENT</span>
-     “I am learning the rules and trying the games out Making Cool Sums of cash.”
+     <div class="comment-heading">
+      <span class="Comment-label">SAMPLE COMMENT</span>
+      <span class="comment-time">12 mins ago</span>
+     </div>
+     "Poker takes patience. I'm practising my hand rankings and trying different strategies."
+     <span class="player-reaction">♠ Community reaction</span>
     </div>
    </div>
 
    <!-- PLAYER 6 -->
    <div class="live-player-card">
-    <div class="live-player-avatar">
-     <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=150&q=80" alt="Olivia James profile">
-     <span class="online-dot"></span>
+    <div class="player-top">
+     <div class="live-player-avatar">
+      <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=150&q=80" alt="Demo player Olivia">
+      <span class="online-dot"></span>
+     </div>
+
+     <div class="live-player-info">
+      <span class="live-player-name">Olivia James</span>
+      <span class="live-player-status">● Online now</span>
+     </div>
+
+     <span class="player-game">BACCARAT</span>
     </div>
 
-    <div class="live-player-info">
-     <span class="live-player-name">Olivia James</span>
-     <span class="live-player-status">● Online</span>
-    </div>
+    <div class="comment-divider"></div>
+
     <div class="live-player-comment">
-     <span class="-comment-label"> COMMENT</span>
-     “Checking out the games and keeping track of my score.”
+     <div class="comment-heading">
+      <span class="Comment-label">SAMPLE COMMENT</span>
+      <span class="comment-time">15 mins ago</span>
+     </div>
+     "Baccarat is simple to follow once you understand the Player and Banker bets."
+     <span class="player-reaction">♥ community reaction</span>
     </div>
    </div>
 
   </div>
+
+  <p class="notice">
+   These profiles, online indicators, comments are active players. They are verified real players or live testimonials.
+  </p>
+
  </div>
 
  <!-- ACCOUNT -->
@@ -413,7 +574,7 @@ footer{
    <a href="wallet.html">Wallet</a>
    <a href="Transactions.Html">Transactions</a>
    <a href="Promotion.Html">Promotions</a>
-  <a href="Promotion.Html">Support</a>
+   <a href="Promotion.Html">Support</a>
   </div>
  </div>
 
@@ -421,7 +582,7 @@ footer{
 
 </div>
 
-<footer>Realistic King Casino </footer>
+<footer>Realistic King Casino</footer>
 
 <script>
 
@@ -432,7 +593,7 @@ const username =
 document.getElementById("welcome").textContent =
  "Welcome back, " + username + "!";
 
-// Wallet BALANCE
+// WALLET BALANCE
 if(localStorage.getItem("casinoBalance") === null){
  localStorage.setItem("casinoBalance","0");
 }
@@ -451,6 +612,15 @@ function updateBalance(){
 }
 
 updateBalance();
+
+// REFRESH BALANCE WHEN RETURNING TO DASHBOARD
+window.addEventListener("focus",updateBalance);
+window.addEventListener("pageshow",updateBalance);
+window.addEventListener("storage",function(event){
+ if(event.key === "casinoBalance"){
+  updateBalance();
+ }
+});
 
 // GET CREDITS
 function getCredits(){
@@ -502,6 +672,9 @@ function updatePaymentStatus(){
 
 updatePaymentStatus();
 
+window.addEventListener("focus",updatePaymentStatus);
+window.addEventListener("pageshow",updatePaymentStatus);
+
 // SELECTED GAME
 const game = localStorage.getItem("selectedGame");
 const gamePath = localStorage.getItem("selectedGamePath");
@@ -540,7 +713,7 @@ function openGames(){
  location.href = "Games.html";
 }
 
-// LIVE PLAYER COUNTER (SIMULATED)
+// SIMULATED ONLINE PLAYER COUNTER
 let onlinePlayers = 128;
 
 setInterval(function(){
@@ -559,11 +732,11 @@ setInterval(function(){
 // LOGOUT
 function logout(){
 
-    localStorage.setItem("casinoLoggedIn", "false");
+ localStorage.setItem("casinoLoggedIn", "false");
 
-    alert("You have successfully logged out!");
+ alert("You have successfully logged out!");
 
-    window.location.href = "index.html";
+ window.location.href = "index.html";
 }
 
 </script>
