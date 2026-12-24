@@ -13,120 +13,347 @@
 
 body {
     margin: 0;
-    background: #0b1020;
+    background:
+        radial-gradient(ellipse at top, #1b2940 0%, #080d18 65%);
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
 }
 
 header {
-    background: #151c30;
-    padding: 18px;
-    border-bottom: 2px solid gold;
+    background: linear-gradient(135deg, #111a2d, #202b43);
+    padding: 20px;
+    border-bottom: 2px solid #d5ad48;
+    box-shadow: 0 5px 25px #0008;
 }
 
 .logo {
     color: #f4c542;
-    font-size: 24px;
+    font-size: 25px;
     font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px #f4c54255;
+}
+
+.subtitle {
+    color: #c5cbd5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 7px;
 }
 
 .container {
-    max-width: 750px;
-    margin: 30px auto;
-    padding: 20px;
-}
-
-.box {
-    background: #151c30;
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid #343d59;
-    margin-bottom: 20px;
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 15px;
 }
 
 .balance-box {
-    background: #202b43;
-    border: 1px solid #f4c542;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 20px;
+    background: linear-gradient(135deg, #202e47, #111a2d);
+    border: 1px solid #d4ad4c;
+    padding: 17px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px #0006;
 }
 
 .balance-label {
     color: #cbd2df;
-    font-size: 13px;
+    font-size: 12px;
+    letter-spacing: 2px;
 }
 
 .balance {
     color: #f4c542;
-    font-size: 26px;
+    font-size: 30px;
     font-weight: bold;
-    margin-top: 7px;
+    margin-top: 8px;
+    text-shadow: 0 0 12px #f4c54244;
 }
 
-.wheel {
-    width: 220px;
-    height: 220px;
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.box {
+    background: linear-gradient(145deg, #19243a, #10192a);
+    padding: 22px;
+    border-radius: 17px;
+    border: 1px solid #39465e;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 30px #0007;
+}
+
+h2 {
+    color: #f4d477;
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.section-subtitle {
+    color: #aeb8c9;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: -8px;
+    margin-bottom: 20px;
+}
+
+/* ROULETTE WHEEL */
+
+.wheel-stage {
+    position: relative;
+    width: 310px;
+    height: 310px;
+    max-width: 100%;
     margin: 25px auto;
-    border-radius: 50%;
-    border: 9px solid #c89b37;
-    background: conic-gradient(
-        #c51f32 0deg 30deg,
-        #111111 30deg 60deg,
-        #c51f32 60deg 90deg,
-        #111111 90deg 120deg,
-        #c51f32 120deg 150deg,
-        #111111 150deg 180deg,
-        #c51f32 180deg 210deg,
-        #111111 210deg 240deg,
-        #c51f32 240deg 270deg,
-        #111111 270deg 300deg,
-        #c51f32 300deg 330deg,
-        #087c45 330deg 360deg
-    );
-    box-shadow: 0 0 0 5px #e5c36b,
-                0 8px 25px #0009,
-                inset 0 0 15px #000;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
 }
 
-.wheel-center {
-    width: 75px;
-    height: 75px;
+.wheel-outer {
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
-    background: radial-gradient(#f5d778, #93631e);
-    border: 5px solid #fff0ae;
+    padding: 10px;
+    background: linear-gradient(135deg, #fff0a8, #95651c, #e6c36a, #70430e);
+    box-shadow:
+        0 0 0 4px #38270e,
+        0 0 0 7px #d6b45d,
+        0 12px 30px #000b;
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    background:
+        radial-gradient(circle, #ad8233 0%, #6e4818 58%, #171717 61%);
+    border: 5px solid #f0d17a;
+    box-shadow: inset 0 0 20px #000;
+    transition: transform 4.5s cubic-bezier(.12,.72,.08,1);
+}
+
+.wheel-pocket {
+    position: absolute;
+    width: 29px;
+    height: 32px;
+    top: 50%;
+    left: 50%;
+    margin-left: -14.5px;
+    margin-top: -16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+    color: white;
+    border: 1px solid #d8b45d;
+    border-radius: 4px;
+    transform-origin: center center;
+}
+
+.wheel-pocket.red {
+    background: linear-gradient(#d82b3d, #8b101e);
+}
+
+.wheel-pocket.black {
+    background: linear-gradient(#444, #080808);
+}
+
+.wheel-pocket.green {
+    background: linear-gradient(#168f51, #064d2b);
+}
+
+.wheel-pocket.winning {
+    background: #ffe17b !important;
+    color: #171717;
+    border: 2px solid white;
+    box-shadow: 0 0 15px #ffe17b;
+    z-index: 5;
+}
+
+.wheel-hub {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff1a9, #c18a2d 60%, #68400e);
+    border: 6px solid #f4d889;
+    box-shadow: 0 0 0 5px #593a12, inset 0 0 12px #70450d;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #171717;
+    font-size: 21px;
     font-weight: bold;
-    font-size: 22px;
-    box-shadow: 0 3px 10px #0009;
+    z-index: 4;
 }
 
-.wheel.spin-animation {
-    animation: spin 1.8s ease-out;
+.ball-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 6;
+    transition: transform 4.5s cubic-bezier(.12,.72,.08,1);
 }
 
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(1800deg);
-    }
+.ball {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    top: 12px;
+    left: 50%;
+    margin-left: -6.5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, white, #ddd 45%, #777);
+    box-shadow: 0 0 8px white, 0 2px 4px black;
+}
+
+.pointer {
+    position: absolute;
+    z-index: 8;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-top: 22px solid #ffe17b;
+    filter: drop-shadow(0 2px 3px black);
+}
+
+/* RESULT */
+
+.number-result {
+    font-size: 34px;
+    color: #f4c542;
+    font-weight: bold;
+    margin: 15px;
+    text-shadow: 0 0 12px #f4c54255;
+}
+
+.result-colour {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #cbd2df;
+}
+
+#result {
+    font-size: 17px;
+    font-weight: bold;
+    margin: 18px 0;
+    color: gold;
+    min-height: 48px;
+    line-height: 1.6;
+}
+
+/* BETTING TABLE */
+
+.table-surface {
+    background:
+        radial-gradient(ellipse at center, #147044, #07512f 75%, #043c24);
+    border: 5px solid #9a712b;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow:
+        inset 0 0 25px #001d10,
+        0 8px 20px #0008;
+}
+
+.table-title {
+    color: #f7e4a1;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.number-board {
+    display: grid;
+    grid-template-columns: 1fr repeat(12, 1fr);
+    gap: 4px;
+}
+
+.number-button {
+    min-width: 0;
+    height: 35px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #e1c36d;
+    border-radius: 4px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #151515;
+    transition: .2s;
+}
+
+.number-button.red {
+    background: linear-gradient(#d72c3d, #8f101d);
+}
+
+.number-button.black {
+    background: linear-gradient(#333, #080808);
+}
+
+.number-button.green {
+    background: linear-gradient(#159251, #07532e);
+}
+
+.number-button:hover {
+    transform: scale(1.07);
+    border: 2px solid white;
+}
+
+.number-button.selected {
+    outline: 3px solid #ffe17b;
+    box-shadow: 0 0 12px #ffe17b;
+    transform: scale(1.06);
+}
+
+.number-button.winner {
+    border: 2px solid #ffe17b;
+    box-shadow: 0 0 14px #ffe17b;
+}
+
+.zero-button {
+    grid-row: span 3;
+    height: auto;
+}
+
+.table-note {
+    color: #e5e7eb;
+    font-size: 11px;
+    margin-top: 13px;
+    line-height: 1.6;
+}
+
+.controls {
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    color: #e4d6a6;
+    font-size: 13px;
+    margin: 13px 0 5px;
 }
 
 select {
     padding: 12px;
     border-radius: 8px;
-    border: 0;
-    margin: 8px;
+    margin: 7px;
     width: 90%;
     max-width: 300px;
     background: #202b43;
@@ -135,50 +362,80 @@ select {
 }
 
 button {
-    background: #f4c542;
-    color: #111;
+    background: linear-gradient(135deg, #ffe17b, #d6a72f);
+    color: #171717;
     padding: 13px 20px;
-    border: 0;
+    border: 1px solid #fff0ae;
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
     margin: 8px;
+    transition: .2s;
 }
 
 button:hover {
-    background: #ffe17b;
+    background: linear-gradient(135deg, #fff0ae, #f4c542);
+    transform: translateY(-1px);
 }
 
 button:disabled {
     opacity: .5;
     cursor: not-allowed;
+    transform: none;
 }
 
-#result {
-    font-size: 18px;
-    font-weight: bold;
-    margin: 20px;
-    color: gold;
-    min-height: 45px;
-    line-height: 1.6;
+.spin-button {
+    width: 90%;
+    max-width: 300px;
+    font-size: 15px;
+    letter-spacing: 1px;
+    padding: 15px;
+    box-shadow: 0 5px 15px #0005;
 }
 
-.number-result {
-    font-size: 30px;
-    color: #f4c542;
-    font-weight: bold;
-    margin: 12px;
+.nav-box {
+    background: #151c30;
+    padding: 18px;
+    border-radius: 15px;
+    border: 1px solid #343d59;
+    margin-top: 20px;
 }
 
-a {
-    color: #f4c542;
-    margin: 10px;
+.nav-button {
+    min-width: 160px;
+}
+
+@media(max-width:750px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media(max-width:450px) {
-    .wheel {
-        width: 190px;
-        height: 190px;
+    .wheel-stage {
+        width: 260px;
+        height: 260px;
+    }
+
+    .wheel-pocket {
+        width: 25px;
+        height: 28px;
+        margin-left: -12.5px;
+        margin-top: -14px;
+        font-size: 9px;
+    }
+
+    .number-button {
+        height: 29px;
+        font-size: 10px;
+    }
+
+    .box {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 20px;
     }
 }
 </style>
@@ -187,78 +444,254 @@ a {
 <body>
 
 <header>
-<div class="logo">👑 KING CASINO - ROULETTE</div>
+    <div class="logo">👑 KING CASINO</div>
+    <div class="subtitle">PREMIUM EUROPEAN ROULETTE</div>
 </header>
 
 <div class="container">
 
-<div class="balance-box">
-    <div class="balance-label">YOUR COIN BALANCE</div>
-    <div class="balance" id="balance">0</div>
-</div>
+    <div class="balance-box">
+        <div class="balance-label">YOUR COIN BALANCE</div>
+        <div class="balance" id="balance">0 Coins</div>
+    </div>
 
-<div class="box">
-<h2>🎡 European Roulette Table</h2>
+    <div class="game-layout">
 
-<div class="wheel" id="wheel">
-    <div class="wheel-center">KC</div>
-</div>
+        <!-- ROULETTE WHEEL -->
+        <div class="box">
+            <h2>🎡 European Roulette</h2>
+            <div class="section-subtitle">THE WHEEL OF FORTUNE</div>
 
-<div class="number-result" id="numberResult">SPIN</div>
+            <div class="wheel-stage">
+                <div class="pointer"></div>
 
-<p>Choose your colour and place your coin bet.</p>
+                <div class="wheel-outer">
+                    <div class="wheel" id="wheel">
+                        <div id="pockets"></div>
+                        <div class="wheel-hub">KC</div>
+                    </div>
+                </div>
 
-<label for="choice">Choose your colour:</label>
-<br>
+                <div class="ball-track" id="ballTrack">
+                    <div class="ball"></div>
+                </div>
+            </div>
 
-<select id="choice">
-    <option value="red">Red</option>
-    <option value="black">Black</option>
-    <option value="green">Green (0)</option>
-</select>
+            <div class="number-result" id="numberResult">SPIN</div>
+            <div class="result-colour" id="resultColour">
+                WAITING FOR THE NEXT SPIN
+            </div>
 
-<br>
+            <div id="result">Place your bet and spin the wheel.</div>
+        </div>
 
-<label for="betAmount">Choose your bet:</label>
-<br>
+        <!-- BETTING AREA -->
+        <div class="box">
+            <h2>♠ Place Your Bet</h2>
+            <div class="section-subtitle">EUROPEAN ROULETTE TABLE • 0–36</div>
 
-<select id="betAmount">
-    <option value="50">50 Coins</option>
-    <option value="100" selected>100 Coins</option>
-    <option value="250">250 Coins</option>
-    <option value="500">500 Coins</option>
-    <option value="1000">1,000 Coins</option>
-</select>
+            <div class="table-surface">
+                <div class="table-title">KING CASINO ROULETTE</div>
 
-<br>
+                <div class="number-board" id="numberBoard">
+                </div>
 
-<button id="spinButton" onclick="spin()">
-SPIN ROULETTE
-</button>
+                <div class="table-note">
+                    Select a number for a straight-number bet, or choose
+                    Colour Bet below.
+                </div>
+            </div>
 
-<div id="result">Click the button to spin.</div>
+            <div class="controls">
 
-</div>
+                <label for="betMode">Choose your bet type:</label>
+                <select id="betMode" onchange="changeBetMode()">
+                    <option value="colour">Colour Bet</option>
+                    <option value="number">Straight Number Bet</option>
+                </select>
 
-<div class="box">
+                <div id="colourControls">
+                    <label for="choice">Choose your colour:</label>
+                    <select id="choice">
+                        <option value="red">Red</option>
+                        <option value="black">Black</option>
+                        <option value="green">Green (0)</option>
+                    </select>
+                </div>
 
-<button onclick="location.href='dashboard.Html'">
-DASHBOARD
-</button>
+                <div id="numberControls" style="display:none;">
+                    <label>Selected number:</label>
+                    <div id="selectedNumber" style="color:#f4c542;font-size:24px;font-weight:bold;">
+                        None
+                    </div>
+                </div>
 
-<button onclick="location.href='Games.html'">
-GAMES LOBBY
-</button>
+                <label for="betAmount">Choose your bet:</label>
+                <select id="betAmount">
+                    <option value="50">50 Coins</option>
+                    <option value="100" selected>100 Coins</option>
+                    <option value="250">250 Coins</option>
+                    <option value="500">500 Coins</option>
+                    <option value="1000">1,000 Coins</option>
+                </select>
 
-</div>
+                <br>
+
+                <button class="spin-button" id="spinButton" onclick="spin()">
+                    SPIN ROULETTE
+                </button>
+
+                <div class="table-note">
+                    Red / Black: 1:1 profit<br>
+                    Green 0: 35:1 profit<br>
+                    Straight number: 35:1 profit
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="nav-box">
+        <button class="nav-button" onclick="location.href='dashboard.Html'">
+            DASHBOARD
+        </button>
+
+        <button class="nav-button" onclick="location.href='Games.html'">
+            GAMES LOBBY
+        </button>
+    </div>
 
 </div>
 
 <script>
 
-let balance = Number(localStorage.getItem("casinoBalance")) || 0;
+const rouletteNumbers = [
+    0, 32, 15, 19, 4, 21, 2, 25, 17, 34,
+    6, 27, 13, 36, 11, 30, 8, 23, 10, 5,
+    24, 16, 33, 1, 20, 14, 31, 9, 22, 18,
+    29, 7, 28, 12, 35, 3, 26
+];
 
+const redNumbers = [
+    1,3,5,7,9,12,14,16,18,
+    19,21,23,25,27,30,32,34,36
+];
+
+let balance = Number(localStorage.getItem("casinoBalance")) || 0;
 let spinning = false;
+let selectedNumber = null;
+let lastWinningNumber = null;
+
+const wheel = document.getElementById("wheel");
+const pocketsContainer = document.getElementById("pockets");
+const ballTrack = document.getElementById("ballTrack");
+const numberBoard = document.getElementById("numberBoard");
+
+const pocketStep = 360 / 37;
+
+function getColour(number) {
+    if (number === 0) return "green";
+    return redNumbers.includes(number) ? "red" : "black";
+}
+
+function createWheel() {
+
+    rouletteNumbers.forEach(function(number, index) {
+
+        const pocket = document.createElement("div");
+        const angle = index * pocketStep - 90;
+
+        pocket.className = "wheel-pocket " + getColour(number);
+        pocket.textContent = number;
+        pocket.dataset.number = number;
+
+        pocket.style.transform =
+            "rotate(" + angle + "deg) translateY(-112px) rotate(" +
+            (-angle) + "deg)";
+
+        pocketsContainer.appendChild(pocket);
+    });
+}
+
+function createNumberBoard() {
+
+    const zero = document.createElement("button");
+
+    zero.className = "number-button green zero-button";
+    zero.textContent = "0";
+    zero.dataset.number = "0";
+    zero.onclick = function() {
+        selectNumber(0);
+    };
+
+    numberBoard.appendChild(zero);
+
+    for (let row = 0; row < 3; row++) {
+
+        for (let column = 0; column < 12; column++) {
+
+            const number = column * 3 + (3 - row);
+
+            const button = document.createElement("button");
+
+            button.className =
+                "number-button " + getColour(number);
+
+            button.textContent = number;
+            button.dataset.number = number;
+
+            button.onclick = function() {
+                selectNumber(number);
+            };
+
+            numberBoard.appendChild(button);
+        }
+    }
+}
+
+function selectNumber(number) {
+
+    if (spinning) return;
+
+    selectedNumber = number;
+
+    document.getElementById("selectedNumber").textContent = number;
+
+    document.querySelectorAll(".number-button").forEach(function(button) {
+        button.classList.remove("selected");
+    });
+
+    const selectedButton = document.querySelector(
+        '.number-button[data-number="' + number + '"]'
+    );
+
+    if (selectedButton) {
+        selectedButton.classList.add("selected");
+    }
+
+    document.getElementById("betMode").value = "number";
+    changeBetMode();
+}
+
+function changeBetMode() {
+
+    const mode = document.getElementById("betMode").value;
+
+    document.getElementById("colourControls").style.display =
+        mode === "colour" ? "block" : "none";
+
+    document.getElementById("numberControls").style.display =
+        mode === "number" ? "block" : "none";
+}
+
+function refreshBalance() {
+
+    balance = Number(localStorage.getItem("casinoBalance")) || 0;
+
+    document.getElementById("balance").textContent =
+        balance.toLocaleString() + " Coins";
+}
 
 function updateBalance() {
 
@@ -275,7 +708,7 @@ function recordCasinoActivity(activity, description, status) {
     try {
 
         activities = JSON.parse(
-            localStorage.getItem("casinoActivity") || "[]"
+            localStorage.getItem("casino-Activity") || "[]"
         );
 
         if (!Array.isArray(activities)) {
@@ -296,124 +729,158 @@ function recordCasinoActivity(activity, description, status) {
     });
 
     localStorage.setItem(
-        "casinoActivity",
+        "casino-Activity",
         JSON.stringify(activities)
     );
+}
+
+function clearWinningHighlights() {
+
+    document.querySelectorAll(".wheel-pocket").forEach(function(pocket) {
+        pocket.classList.remove("winning");
+    });
+
+    document.querySelectorAll(".number-button").forEach(function(button) {
+        button.classList.remove("winner");
+    });
+}
+
+function highlightWinningNumber(number) {
+
+    const pocket = document.querySelector(
+        '.wheel-pocket[data-number="' + number + '"]'
+    );
+
+    const button = document.querySelector(
+        '.number-button[data-number="' + number + '"]'
+    );
+
+    if (pocket) pocket.classList.add("winning");
+    if (button) button.classList.add("winner");
 }
 
 function spin() {
 
     if (spinning) return;
 
-    const wheel = document.getElementById("wheel");
+    refreshBalance();
 
     const result = document.getElementById("result");
-
     const numberResult = document.getElementById("numberResult");
+    const resultColour = document.getElementById("resultColour");
+    const spinButton = document.getElementById("spinButton");
 
-    const button = document.getElementById("spinButton");
-
+    const mode = document.getElementById("betMode").value;
     const choice = document.getElementById("choice").value;
-
-    const bet = Number(
-        document.getElementById("betAmount").value
-    );
+    const bet = Number(document.getElementById("betAmount").value);
 
     if (!bet || bet <= 0) {
-
         result.textContent = "Please select a valid bet.";
+        return;
+    }
 
+    if (mode === "number" && selectedNumber === null) {
+        result.textContent = "Please select a number on the betting table.";
         return;
     }
 
     if (balance < bet) {
-
-        result.textContent =
-            "Not enough coins. Please choose a smaller bet.";
-
+        result.textContent = "Not enough coins. Please choose a smaller bet.";
         return;
     }
 
     spinning = true;
 
     balance -= bet;
-
     updateBalance();
 
-    button.disabled = true;
-
+    spinButton.disabled = true;
+    document.getElementById("betMode").disabled = true;
     document.getElementById("choice").disabled = true;
-
     document.getElementById("betAmount").disabled = true;
 
-    wheel.classList.remove("spin-animation");
+    document.querySelectorAll(".number-button").forEach(function(button) {
+        button.disabled = true;
+    });
+
+    clearWinningHighlights();
+
+    result.textContent = "The wheel is spinning. Good luck!";
+    numberResult.textContent = "🎡";
+    resultColour.textContent = "THE BALL IS IN MOTION";
+
+    const winningNumber = Math.floor(Math.random() * 37);
+    const winningIndex = rouletteNumbers.indexOf(winningNumber);
+    const winningColour = getColour(winningNumber);
+
+    const finalRotation =
+        360 * 7 - (winningIndex * pocketStep);
+
+    const ballRotation = 360 * 9;
+
+    wheel.style.transform = "rotate(0deg)";
+    ballTrack.style.transform = "rotate(0deg)";
 
     void wheel.offsetWidth;
 
-    wheel.classList.add("spin-animation");
+    wheel.style.transform =
+        "rotate(" + finalRotation + "deg)";
 
-    result.textContent = "The roulette wheel is spinning...";
-
-    numberResult.textContent = "🎡";
+    ballTrack.style.transform =
+        "rotate(" + ballRotation + "deg)";
 
     setTimeout(function() {
 
-        const number = Math.floor(Math.random() * 37);
+        numberResult.textContent = winningNumber;
 
-        let colour;
+        resultColour.textContent =
+            winningColour.toUpperCase() + " POCKET";
 
-        if (number === 0) {
+        highlightWinningNumber(winningNumber);
 
-            colour = "green";
+        let won = false;
+        let payout = 0;
+        let status = "Loss";
+        let description = "";
+
+        if (mode === "colour") {
+
+            won = winningColour === choice;
+
+            if (won) {
+
+                payout = choice === "green" ? bet * 36 : bet * 2;
+
+            }
 
         } else {
 
-            const redNumbers = [
-                1,3,5,7,9,12,14,16,18,
-                19,21,23,25,27,30,32,34,36
-            ];
+            won = winningNumber === selectedNumber;
 
-            colour = redNumbers.includes(number)
-                ? "red"
-                : "black";
+            if (won) {
+                payout = bet * 36;
+            }
+
         }
 
-        numberResult.textContent =
-            number + " - " + colour.toUpperCase();
-
-        let payout = 0;
-
-        let status = "Loss";
-
-        let description = "";
-
-        if (colour === choice) {
-
-            if (choice === "green") {
-
-                payout = bet * 36;
-
-            } else {
-
-                payout = bet * 2;
-
-            }
+        if (won) {
 
             status = "Win";
 
             balance += payout;
 
+            const netProfit = payout - bet;
+
             description =
-                "Won " + (payout - bet).toLocaleString() +
-                " coins. Number " + number +
-                " landed " + colour.toUpperCase() +
-                ". Bet: " + choice.toUpperCase();
+                "Won " + netProfit.toLocaleString() +
+                " coins net profit. Number " + winningNumber +
+                " landed " + winningColour.toUpperCase() +
+                ". Bet: " + bet.toLocaleString() + " coins.";
 
             result.textContent =
-                "🎉 YOU WON! Number " + number +
-                " landed " + colour.toUpperCase() +
-                ". You received " + payout.toLocaleString() +
-                " coins!";
+                "🎉 YOU WON! You received " +
+                payout.toLocaleString() + " coins. Net profit: " +
+                netProfit.toLocaleString() + " coins!";
 
         } else {
 
@@ -421,15 +888,17 @@ function spin() {
 
             description =
                 "Lost " + bet.toLocaleString() +
-                " coins. Number " + number +
-                " landed " + colour.toUpperCase() +
-                ". Your choice: " + choice.toUpperCase();
+                " coins. Number " + winningNumber +
+                " landed " + winningColour.toUpperCase() +
+                ". Your bet: " +
+                (mode === "colour" ? choice.toUpperCase() :
+                "Number " + selectedNumber) + ".";
 
             result.textContent =
-                "Number " + number +
-                " landed " + colour.toUpperCase() +
+                "The ball landed on " + winningNumber +
                 ". You lost " + bet.toLocaleString() +
-                " coins. Try again!";
+                " coins. Better luck next time!";
+
         }
 
         updateBalance();
@@ -442,15 +911,29 @@ function spin() {
 
         spinning = false;
 
-        button.disabled = false;
-
+        spinButton.disabled = false;
+        document.getElementById("betMode").disabled = false;
         document.getElementById("choice").disabled = false;
-
         document.getElementById("betAmount").disabled = false;
 
-    }, 1800);
+        document.querySelectorAll(".number-button").forEach(function(button) {
+            button.disabled = false;
+        });
+
+    }, 4600);
 }
 
+window.addEventListener("focus", refreshBalance);
+window.addEventListener("pageshow", refreshBalance);
+
+window.addEventListener("storage", function(event) {
+    if (event.key === "casinoBalance") {
+        refreshBalance();
+    }
+});
+
+createWheel();
+createNumberBoard();
 updateBalance();
 
 </script>
