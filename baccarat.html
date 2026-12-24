@@ -16,11 +16,11 @@ body {
     font-family: Arial, sans-serif;
     color: white;
     background:
-        radial-gradient(ellipse at top, #25304b 0%, #0b1020 60%);
+        radial-gradient(ellipse at top, #25304b 0%, #0b1020 65%);
 }
 
 header {
-    background: #11182a;
+    background: linear-gradient(135deg, #10182a, #202c43);
     border-bottom: 2px solid #c49b32;
     padding: 16px 22px;
     display: flex;
@@ -28,18 +28,26 @@ header {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
+    box-shadow: 0 5px 20px #0008;
 }
 
 .logo {
     color: #f4c542;
     font-size: 23px;
     font-weight: bold;
+    letter-spacing: 1px;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
 header a {
     color: white;
     text-decoration: none;
-    margin-left: 15px;
+    font-size: 14px;
 }
 
 header a:hover {
@@ -47,12 +55,13 @@ header a:hover {
 }
 
 .balance {
-    background: #202b42;
+    background: linear-gradient(135deg, #263650, #121d30);
     border: 1px solid #d5ad46;
     border-radius: 25px;
     padding: 10px 17px;
     color: #f4c542;
     font-weight: bold;
+    box-shadow: 0 3px 12px #0005;
 }
 
 .container {
@@ -68,15 +77,18 @@ header a:hover {
 
 .heading h1 {
     color: #f4c542;
-    font-size: 34px;
+    font-size: 36px;
     margin-bottom: 7px;
+    text-shadow: 0 0 15px #f4c54244;
 }
 
 .heading p {
     color: #c4c9d5;
+    letter-spacing: 1px;
+    font-size: 13px;
 }
 
-/* TABLE */
+/* LUXURY BACCARAT TABLE */
 
 .table {
     position: relative;
@@ -85,7 +97,7 @@ header a:hover {
     border: 12px solid #8b6829;
     outline: 3px solid #d7b65e;
     border-radius: 48% / 22%;
-    min-height: 430px;
+    min-height: 440px;
     padding: 35px 20px;
     box-shadow:
         0 15px 35px rgba(0,0,0,.6),
@@ -102,6 +114,15 @@ header a:hover {
     pointer-events: none;
 }
 
+.table:after {
+    content: "";
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 48% / 22%;
+    pointer-events: none;
+}
+
 .table-title {
     text-align: center;
     color: #f5d98b;
@@ -110,6 +131,18 @@ header a:hover {
     font-size: 18px;
     margin-bottom: 25px;
     text-shadow: 0 2px 5px #000;
+    position: relative;
+    z-index: 1;
+}
+
+.table-subtitle {
+    color: #d4e8d9;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: -17px;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 1;
 }
 
 .hands {
@@ -122,13 +155,18 @@ header a:hover {
 
 .hand {
     text-align: center;
-    min-height: 165px;
+    min-height: 180px;
+    padding: 15px 8px;
+    background: rgba(0,0,0,.12);
+    border: 1px solid rgba(239,207,122,.25);
+    border-radius: 15px;
 }
 
 .hand h2 {
     color: #fff0b5;
     letter-spacing: 2px;
     text-shadow: 0 2px 4px #000;
+    font-size: 18px;
 }
 
 .cards {
@@ -137,11 +175,12 @@ header a:hover {
     gap: 9px;
     min-height: 105px;
     flex-wrap: wrap;
+    align-items: center;
 }
 
 .playing-card {
     width: 65px;
-    height: 92px;
+    height: 94px;
     background: linear-gradient(135deg, #fff, #e9e9e9);
     border-radius: 7px;
     color: #151515;
@@ -150,10 +189,14 @@ header a:hover {
     justify-content: space-between;
     padding: 7px;
     font-family: Georgia, serif;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: bold;
-    box-shadow: 0 5px 12px rgba(0,0,0,.5);
+    box-shadow:
+        0 5px 12px rgba(0,0,0,.5),
+        inset 0 0 0 1px #ddd;
     animation: deal .45s ease-out;
+    border: 1px solid #c9c9c9;
+    text-align: left;
 }
 
 .playing-card.red {
@@ -163,6 +206,26 @@ header a:hover {
 .playing-card .center {
     font-size: 29px;
     text-align: center;
+}
+
+.playing-card .bottom {
+    text-align: right;
+}
+
+.card-back {
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #172b4c,
+            #172b4c 5px,
+            #263f69 5px,
+            #263f69 10px
+        );
+    border: 3px solid #d5b75d;
+    color: #f4d47b;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
 }
 
 @keyframes deal {
@@ -178,24 +241,34 @@ header a:hover {
 
 .score {
     margin-top: 8px;
-    font-size: 23px;
+    font-size: 25px;
     color: #ffe08a;
     font-weight: bold;
+    text-shadow: 0 2px 5px #000;
+}
+
+.hand-label {
+    color: #d9e8df;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 3px;
 }
 
 /* BETTING */
 
 .betting {
     margin-top: 30px;
-    background: #151e31;
+    background: linear-gradient(145deg, #19243a, #101827);
     border: 1px solid #b18a32;
     border-radius: 15px;
     padding: 22px;
     text-align: center;
+    box-shadow: 0 10px 25px #0005;
 }
 
 .betting h2 {
     color: #f4c542;
+    letter-spacing: 1px;
 }
 
 .chips {
@@ -225,6 +298,7 @@ header a:hover {
 .chip.selected {
     outline: 3px solid #ffe28a;
     outline-offset: 3px;
+    transform: translateY(-4px);
 }
 
 .chip-100 { background: #2477d4; }
@@ -237,6 +311,7 @@ header a:hover {
     color: #f4c542;
     font-size: 18px;
     margin: 15px 0;
+    line-height: 1.8;
 }
 
 .bet-options {
@@ -260,8 +335,9 @@ header a:hover {
 
 .bet-option:hover,
 .bet-option.selected {
-    background: #8c6a23;
+    background: linear-gradient(145deg, #98752c, #654915);
     transform: translateY(-3px);
+    box-shadow: 0 5px 15px #0005;
 }
 
 .bet-option small {
@@ -281,15 +357,18 @@ header a:hover {
     font-weight: bold;
     cursor: pointer;
     margin-top: 22px;
+    box-shadow: 0 5px 15px #0005;
 }
 
 .play-button:hover {
     filter: brightness(1.12);
+    transform: translateY(-2px);
 }
 
 .play-button:disabled {
     opacity: .5;
     cursor: not-allowed;
+    transform: none;
 }
 
 .message {
@@ -297,14 +376,15 @@ header a:hover {
     font-size: 21px;
     font-weight: bold;
     color: #ffe28a;
-    min-height: 30px;
+    min-height: 35px;
     margin: 20px 0;
+    line-height: 1.5;
 }
 
 .history {
     margin-top: 25px;
     padding: 18px;
-    background: #151e31;
+    background: linear-gradient(145deg, #151e31, #101827);
     border: 1px solid #8e702e;
     border-radius: 12px;
 }
@@ -328,6 +408,8 @@ header a:hover {
     align-items: center;
     justify-content: center;
     font-weight: bold;
+    border: 2px solid rgba(255,255,255,.3);
+    box-shadow: 0 3px 7px #0005;
 }
 
 .player-result { background: #246fd0; }
@@ -339,6 +421,10 @@ header a:hover {
     font-size: 13px;
     line-height: 1.7;
     margin-top: 25px;
+    background: #151e31;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #343d59;
 }
 
 @media(max-width:650px) {
@@ -348,7 +434,8 @@ header a:hover {
         min-height: 400px;
     }
 
-    .table:before {
+    .table:before,
+    .table:after {
         border-radius: 18px;
     }
 
@@ -375,6 +462,22 @@ header a:hover {
         justify-content: center;
     }
 }
+
+@media(max-width:380px) {
+    .hands {
+        gap: 8px;
+    }
+
+    .playing-card {
+        width: 46px;
+        height: 70px;
+        padding: 5px;
+    }
+
+    .betting {
+        padding: 14px;
+    }
+}
 </style>
 </head>
 
@@ -398,12 +501,13 @@ header a:hover {
 
     <div class="heading">
         <h1>♠ BACCARAT ♥</h1>
-        <p>Welcome to the King Casino Baccarat Table</p>
+        <p>WELCOME TO THE KING CASINO PREMIUM BACCARAT TABLE</p>
     </div>
 
     <div class="table">
 
         <div class="table-title">KING CASINO • BACCARAT</div>
+        <div class="table-subtitle">THE CLASSIC GAME OF PLAYER VS BANKER</div>
 
         <div class="hands">
 
@@ -411,12 +515,14 @@ header a:hover {
                 <h2>PLAYER</h2>
                 <div class="cards" id="playerCards"></div>
                 <div class="score" id="playerScore">0</div>
+                <div class="hand-label">PLAYER TOTAL</div>
             </div>
 
             <div class="hand">
                 <h2>BANKER</h2>
                 <div class="cards" id="bankerCards"></div>
                 <div class="score" id="bankerScore">0</div>
+                <div class="hand-label">BANKER TOTAL</div>
             </div>
 
         </div>
@@ -484,10 +590,21 @@ header a:hover {
     </div>
 
     <div class="rules">
-        <h3 style="color:#f4c542;">How to Play</h3>
+        <h3 style="color:#f4c542;">How to Play Baccarat</h3>
         Select a chip, choose Player, Banker or Tie, then press Deal Cards.
-        The hand closest to 9 wins. Player and Banker bets pay 1:1 and 0.95:1
-        respectively. Tie pays 8:1. These are game payouts only.
+        The hand closest to 9 wins.
+
+        <br>
+        Player pays 1:1 profit.
+        Banker pays 0.95:1 profit.
+        Tie pays 8:1 profit.
+
+        <br>
+        If you bet on Player or Banker and the result is a tie,
+        your original bet is returned.
+
+        <br>
+        These are game payouts using coins only.
     </div>
 
 </div>
@@ -500,30 +617,39 @@ if (localStorage.getItem("casinoPaymentStatus") !== "approved") {
     window.location.replace("Payment.html");
 }
 
-// SHARED DEMO BALANCE
+// SHARED BALANCE
 let balance = Number(localStorage.getItem("casinoBalance")) || 0;
 
-function updateBalance() {
+function refreshBalance() {
+    balance = Number(localStorage.getItem("casinoBalance")) || 0;
+
     document.getElementById("balance").textContent =
         balance.toLocaleString();
+}
 
+function updateBalance() {
     localStorage.setItem("casinoBalance", balance);
+
+    document.getElementById("balance").textContent =
+        balance.toLocaleString();
 }
 
 updateBalance();
 
 // SAVE GAME ACTIVITY FOR THE TRANSACTIONS PAGE
 function recordCasinoActivity(activity, description, status) {
+
     let activities = [];
 
     try {
         activities = JSON.parse(
-            localStorage.getItem("casinoActivity") || "[]"
+            localStorage.getItem("casino-Activity") || "[]"
         );
 
         if (!Array.isArray(activities)) {
             activities = [];
         }
+
     } catch (error) {
         activities = [];
     }
@@ -536,7 +662,7 @@ function recordCasinoActivity(activity, description, status) {
     });
 
     localStorage.setItem(
-        "casinoActivity",
+        "casino-Activity",
         JSON.stringify(activities)
     );
 }
@@ -548,6 +674,9 @@ let betChoice = "";
 let gameRunning = false;
 
 function selectChip(amount, button) {
+
+    if (gameRunning) return;
+
     selectedChip = amount;
 
     document.getElementById("selectedChip").textContent =
@@ -561,6 +690,9 @@ function selectChip(amount, button) {
 }
 
 function selectBet(choice, button) {
+
+    if (gameRunning) return;
+
     betChoice = choice;
     betAmount = selectedChip;
 
@@ -576,9 +708,11 @@ function selectBet(choice, button) {
     button.classList.add("selected");
 }
 
-// CREATE CARD
+// CREATE SHUFFLED DECK
 function createDeck() {
+
     const suits = ["♠", "♥", "♦", "♣"];
+
     const values = [
         {name:"A", points:1},
         {name:"2", points:2},
@@ -619,11 +753,14 @@ function handTotal(cards) {
     return cards.reduce((total, card) => total + card.points, 0) % 10;
 }
 
+// DISPLAY PLAYING CARDS
 function displayCards(cards, elementId) {
+
     const container = document.getElementById(elementId);
     container.innerHTML = "";
 
-    cards.forEach(card => {
+    cards.forEach((card, index) => {
+
         let div = document.createElement("div");
 
         let red = card.suit === "♥" || card.suit === "♦";
@@ -633,14 +770,16 @@ function displayCards(cards, elementId) {
         div.innerHTML = `
             <span>${card.name}${card.suit}</span>
             <span class="center">${card.suit}</span>
-            <span style="text-align:right">${card.name}${card.suit}</span>
+            <span class="bottom">${card.name}${card.suit}</span>
         `;
 
         container.appendChild(div);
     });
 }
 
+// BACCARAT BANKER DRAW RULES
 function bankerShouldDraw(bankerTotal, playerThird) {
+
     if (playerThird === null) {
         return bankerTotal <= 5;
     }
@@ -654,9 +793,13 @@ function bankerShouldDraw(bankerTotal, playerThird) {
     return false;
 }
 
+// PLAY BACCARAT
 function playRound() {
 
     if (gameRunning) return;
+
+    // Get the latest shared balance before accepting the bet.
+    refreshBalance();
 
     if (!betChoice || betAmount <= 0) {
         alert("Please select a bet first.");
@@ -670,8 +813,12 @@ function playRound() {
 
     gameRunning = true;
 
-    document.getElementById("playButton").disabled = true;
-    document.getElementById("message").textContent = "Dealing cards...";
+    const playButton = document.getElementById("playButton");
+
+    playButton.disabled = true;
+
+    document.getElementById("message").textContent =
+        "Dealing cards... Good luck!";
 
     balance -= betAmount;
     updateBalance();
@@ -684,18 +831,23 @@ function playRound() {
     let playerTotal = handTotal(player);
     let bankerTotal = handTotal(banker);
 
+    // A natural 8 or 9 ends the drawing.
     let natural = playerTotal >= 8 || bankerTotal >= 8;
 
     if (!natural) {
 
         let playerThird = null;
 
+        // Player draws on totals 0 to 5.
         if (playerTotal <= 5) {
+
             const third = deck.pop();
+
             player.push(third);
             playerThird = third.points;
         }
 
+        // Banker follows the standard third-card rules.
         if (bankerShouldDraw(bankerTotal, playerThird)) {
             banker.push(deck.pop());
         }
@@ -721,7 +873,10 @@ function playRound() {
     }
 
     let payout = 0;
+    let status = "Loss";
+    let description = "";
 
+    // WINNING BET
     if (winner === betChoice) {
 
         if (winner === "Player") {
@@ -729,58 +884,86 @@ function playRound() {
         }
 
         if (winner === "Banker") {
-            payout = betAmount + betAmount * 0.95;
+            payout = betAmount * 1.95;
         }
 
         if (winner === "Tie") {
             payout = betAmount * 9;
         }
 
+        status = "Win";
+
         balance += payout;
         updateBalance();
 
+        let netProfit = payout - betAmount;
+
+        description =
+            "Won " + netProfit.toLocaleString() +
+            " coins net profit. Bet: " +
+            betAmount.toLocaleString() +
+            " coins on " + betChoice + ".";
+
         document.getElementById("message").textContent =
             "🎉 " + winner.toUpperCase() +
-            " WINS! You received " + payout.toLocaleString() + " coins.";
+            " WINS! You received " +
+            payout.toLocaleString() + " coins!";
 
-        recordCasinoActivity(
-            "Baccarat",
-            "Won " + (payout - betAmount).toLocaleString() + " coins. Bet: " + betChoice,
-            "Win"
-        );
+    }
 
-    } else if (winner === "Tie" && (betChoice === "Player" || betChoice === "Banker")) {
+    // PLAYER OR BANKER BET PUSHED BY A TIE
+    else if (
+        winner === "Tie" &&
+        (betChoice === "Player" || betChoice === "Banker")
+    ) {
 
         balance += betAmount;
         updateBalance();
 
-        document.getElementById("message").textContent =
-            "It's a TIE! Your bet has been returned.";
+        status = "Tie";
 
-        recordCasinoActivity(
-            "Baccarat",
-            "Bet returned: " + betAmount.toLocaleString() + " coins",
-            "Tie"
-        );
-
-    } else {
+        description =
+            "Bet returned: " +
+            betAmount.toLocaleString() +
+            " coins. The round ended in a tie.";
 
         document.getElementById("message").textContent =
-            winner.toUpperCase() + " WINS! Better luck next round.";
-
-        recordCasinoActivity(
-            "Baccarat",
-            "Lost " + betAmount.toLocaleString() + " coins. Bet: " + betChoice,
-            "Loss"
-        );
+            "🤝 IT'S A TIE! Your bet has been returned.";
 
     }
 
+    // LOSING BET
+    else {
+
+        status = "Loss";
+
+        description =
+            "Lost " + betAmount.toLocaleString() +
+            " coins. Winning hand: " + winner +
+            ". Your bet: " + betChoice + ".";
+
+        document.getElementById("message").textContent =
+            winner.toUpperCase() +
+            " WINS! Better luck next round.";
+
+    }
+
+    // Record exactly one transaction for this completed round.
+    recordCasinoActivity(
+        "Baccarat",
+        description,
+        status
+    );
+
     addHistory(winner);
 
+    // Re-enable the game after the round.
     setTimeout(() => {
+
         gameRunning = false;
-        document.getElementById("playButton").disabled = false;
+
+        playButton.disabled = false;
+
     }, 700);
 }
 
@@ -803,12 +986,25 @@ function addHistory(winner) {
         winner === "Player" ? "P" :
         winner === "Banker" ? "B" : "T";
 
+    item.title = winner;
+
     list.prepend(item);
 
     while (list.children.length > 12) {
         list.removeChild(list.lastChild);
     }
 }
+
+// KEEP THE BALANCE FRESH WHEN RETURNING TO THE PAGE
+window.addEventListener("focus", refreshBalance);
+
+window.addEventListener("pageshow", refreshBalance);
+
+window.addEventListener("storage", function(event) {
+    if (event.key === "casinoBalance") {
+        refreshBalance();
+    }
+});
 
 </script>
 
