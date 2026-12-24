@@ -4,120 +4,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>King Casino - Blackjack</title>
+<title>King Casino - Premium Blackjack</title>
 
 <style>
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --gold: #f4c542;
+    --gold-light: #ffe7a0;
+    --dark: #080e19;
+    --panel: #151c30;
+}
+
 body {
     margin: 0;
-    background: #080e19;
+    background: radial-gradient(ellipse at top, #18263a, #080e19 65%);
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
 }
 
+/* HEADER */
+
 header {
-    background: #151c30;
+    background: linear-gradient(120deg, #101827, #1b2a40);
     padding: 20px;
-    border-bottom: 2px solid gold;
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 5px 20px #0008;
 }
 
 .logo {
-    color: #f4c542;
-    font-size: 24px;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 26px;
     font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 12px #b8860b77;
 }
 
+.subtitle {
+    color: #aeb8c7;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 6px;
+}
+
+/* MAIN CONTAINER */
+
 .container {
-    max-width: 950px;
+    max-width: 1050px;
     margin: 30px auto;
     padding: 15px;
 }
 
 .box {
-    background: #151c30;
+    background: linear-gradient(145deg, #19243a, #101827);
     padding: 25px;
     border-radius: 15px;
-    border: 1px solid #343d59;
-    margin-bottom: 20px;
-    box-shadow: 0 8px 25px #0005;
+    border: 1px solid #39465d;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px #0006;
 }
 
+/* BALANCE */
+
 .balance-box {
-    background: #202b43;
-    border: 1px solid #f4c542;
-    padding: 15px;
+    background: linear-gradient(120deg, #202d43, #111c2e);
+    border: 1px solid var(--gold);
+    padding: 17px;
     border-radius: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 0 18px #f4c54216;
 }
 
 .balance-label {
     color: #cbd2df;
     font-size: 13px;
+    letter-spacing: 2px;
 }
 
 .balance {
-    color: #f4c542;
-    font-size: 27px;
+    color: var(--gold);
+    font-size: 29px;
     font-weight: bold;
-    margin-top: 7px;
+    margin-top: 8px;
 }
 
+/* TABLE */
+
 .table {
-    background: radial-gradient(ellipse at center, #087344, #075532 65%, #043d25);
-    border: 8px solid #956c30;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #138052 0%, #08613c 55%, #034327 100%);
+    border: 12px solid #754b24;
     outline: 2px solid #d6ad45;
-    border-radius: 45% / 18%;
-    padding: 30px 15px;
-    margin: 25px auto;
-    min-height: 430px;
-    box-shadow: inset 0 0 25px #001e12, 0 12px 25px #0008;
+    border-radius: 48% / 20%;
+    padding: 32px 15px;
+    margin: 30px auto;
+    min-height: 485px;
+    box-shadow:
+        inset 0 0 35px #001e12,
+        inset 0 0 5px 5px #ffffff12,
+        0 15px 30px #0009;
+}
+
+.table::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #d6ad4580;
+    border-radius: 48% / 20%;
+    pointer-events: none;
 }
 
 .table-heading {
+    position: relative;
     color: #f7df9b;
-    font-size: 21px;
-    letter-spacing: 3px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    letter-spacing: 4px;
     font-weight: bold;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 5px #002414;
 }
 
+.table-marking {
+    color: #e5d4a1;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin: 8px auto 17px;
+    opacity: .8;
+}
+
+/* HAND AREAS */
+
 .hand-area {
+    position: relative;
     margin: 22px auto;
 }
 
 .hand-area h3 {
     color: #ffe4a1;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin-bottom: 12px;
 }
 
 .cards {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 9px;
     min-height: 115px;
     align-items: center;
     margin: 12px;
 }
 
+/* PLAYING CARDS */
+
 .card {
-    width: 67px;
-    height: 96px;
+    width: 72px;
+    height: 103px;
     background: linear-gradient(135deg, #fff, #e7e7e7);
     color: #111;
     border-radius: 8px;
-    border: 1px solid #bbb;
-    box-shadow: 0 5px 9px #0007;
+    border: 1px solid #c6c6c6;
+    box-shadow: 0 6px 12px #0008;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 7px;
     font-weight: bold;
     animation: deal .35s ease-out;
+    position: relative;
 }
 
 .card .corner {
@@ -127,7 +190,7 @@ header {
 }
 
 .card .center {
-    font-size: 29px;
+    font-size: 31px;
 }
 
 .card .bottom {
@@ -140,18 +203,20 @@ header {
 }
 
 .card.back {
-    background: repeating-linear-gradient(
-        45deg,
-        #142e64,
-        #142e64 5px,
-        #244b91 5px,
-        #244b91 10px
-    );
-    border: 3px solid #f4c542;
-    color: #f4c542;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #142e64,
+            #142e64 5px,
+            #244b91 5px,
+            #244b91 10px
+        );
+    border: 3px solid var(--gold);
+    color: var(--gold);
     align-items: center;
     justify-content: center;
-    font-size: 30px;
+    font-size: 32px;
+    box-shadow: 0 6px 12px #0008;
 }
 
 @keyframes deal {
@@ -165,14 +230,24 @@ header {
     }
 }
 
+/* SCORES */
+
 .score {
     color: #ffe18a;
     font-size: 19px;
     font-weight: bold;
+    margin: 10px;
 }
+
+/* BETTING AREA */
 
 .controls {
     margin: 20px auto;
+}
+
+label {
+    color: #e8d6a5;
+    font-weight: bold;
 }
 
 select {
@@ -183,8 +258,54 @@ select {
     color: white;
     width: 90%;
     max-width: 300px;
-    margin: 8px;
+    margin: 10px;
+    font-size: 15px;
 }
+
+.bet-info {
+    color: #aeb8c7;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* CHIPS */
+
+.chip-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 15px auto;
+}
+
+.chip {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    border: 4px dashed #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 3px 6px #0008;
+}
+
+.chip.gold {
+    background: #b88920;
+}
+
+.chip.red {
+    background: #b52230;
+}
+
+.chip.blue {
+    background: #244f9a;
+}
+
+/* BUTTONS */
 
 button {
     background: linear-gradient(135deg, #f4c542, #c79727);
@@ -195,36 +316,68 @@ button {
     font-weight: bold;
     cursor: pointer;
     margin: 8px;
+    transition: .2s;
 }
 
 button:hover {
     background: #ffe17b;
+    transform: translateY(-2px);
 }
 
 button:disabled {
     opacity: .4;
     cursor: not-allowed;
+    transform: none;
 }
 
 #result {
     font-size: 18px;
     font-weight: bold;
     margin: 20px auto;
-    color: gold;
+    color: var(--gold);
     min-height: 45px;
     line-height: 1.6;
 }
 
+.table-divider {
+    border: 0;
+    border-top: 1px solid #d6ad45;
+    max-width: 80%;
+    opacity: .7;
+}
+
+/* NAVIGATION */
+
 a {
-    color: #f4c542;
+    color: var(--gold);
     margin: 10px;
 }
 
-@media(max-width:500px) {
+.navigation-box button {
+    min-width: 150px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+    .container {
+        padding: 10px;
+        margin: 18px auto;
+    }
+
+    .box {
+        padding: 17px 12px;
+    }
+
     .table {
-        border-radius: 25px;
-        border-width: 5px;
-        padding: 20px 8px;
+        border-radius: 28px;
+        border-width: 6px;
+        padding: 20px 7px;
+        min-height: 430px;
+    }
+
+    .table::before {
+        border-radius: 22px;
     }
 
     .card {
@@ -240,6 +393,15 @@ a {
     .cards {
         gap: 5px;
     }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .table-heading {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
 }
 </style>
 </head>
@@ -247,98 +409,120 @@ a {
 <body>
 
 <header>
-<div class="logo">👑 KING CASINO - BLACKJACK</div>
+    <div class="logo">👑 KING CASINO - BLACKJACK</div>
+    <div class="subtitle">THE ROYAL CARD TABLE</div>
 </header>
 
 <div class="container">
 
-<div class="balance-box">
-    <div class="balance-label">YOUR COIN BALANCE</div>
-    <div class="balance" id="balance">0</div>
-</div>
+    <div class="balance-box">
+        <div class="balance-label">YOUR COIN BALANCE</div>
+        <div class="balance" id="balance">0 Coins</div>
+    </div>
 
-<div class="box">
+    <div class="box">
 
-<h2>🃏 BLACKJACK TABLE</h2>
+        <h2>🃏 PREMIUM BLACKJACK</h2>
 
-<p>Beat the dealer without going over 21!</p>
+        <p>Beat the dealer without going over 21!</p>
 
-<div class="controls">
+        <div class="controls">
 
-    <label for="betAmount">Choose your bet:</label>
-    <br>
+            <label for="betAmount">Choose your bet:</label>
+            <br>
 
-    <select id="betAmount">
-        <option value="50">50 Coins</option>
-        <option value="100" selected>100 Coins</option>
-        <option value="250">250 Coins</option>
-        <option value="500">500 Coins</option>
-        <option value="1000">1,000 Coins</option>
-    </select>
+            <select id="betAmount">
+                <option value="50">50 Coins</option>
+                <option value="100" selected>100 Coins</option>
+                <option value="250">250 Coins</option>
+                <option value="500">500 Coins</option>
+                <option value="1000">1,000 Coins</option>
+            </select>
 
-</div>
+            <div class="bet-info">
+                Select your coin wager before starting.
+            </div>
 
-<div class="table">
+            <div class="chip-row">
+                <div class="chip gold">50</div>
+                <div class="chip red">100</div>
+                <div class="chip blue">250</div>
+                <div class="chip gold">500</div>
+            </div>
 
-<div class="table-heading">KING CASINO BLACKJACK</div>
+        </div>
 
-<div class="hand-area">
+        <div class="table">
 
-<h3>DEALER</h3>
+            <div class="table-heading">
+                KING CASINO BLACKJACK
+            </div>
 
-<div class="cards" id="dealerCards">
-Cards will appear here
-</div>
+            <div class="table-marking">
+                DEALER MUST STAND ON 17
+            </div>
 
-<p class="score" id="dealerScore">Score: -</p>
+            <div class="hand-area">
 
-</div>
+                <h3>♛ DEALER</h3>
 
-<hr style="border-color:#d6ad45; max-width:80%;">
+                <div class="cards" id="dealerCards">
+                    Cards will appear here
+                </div>
 
-<div class="hand-area">
+                <p class="score" id="dealerScore">Score: -</p>
 
-<h3>PLAYER</h3>
+            </div>
 
-<div class="cards" id="playerCards">
-Cards will appear here
-</div>
+            <hr class="table-divider">
 
-<p class="score" id="playerScore">Score: -</p>
+            <div class="hand-area">
 
-</div>
+                <h3>♠ PLAYER</h3>
 
-</div>
+                <div class="cards" id="playerCards">
+                    Cards will appear here
+                </div>
 
-<button id="startButton" onclick="startGame()">
-START GAME
-</button>
+                <p class="score" id="playerScore">Score: -</p>
 
-<button id="hitButton" onclick="hit()" disabled>
-HIT
-</button>
+            </div>
 
-<button id="standButton" onclick="stand()" disabled>
-STAND
-</button>
+            <div class="table-marking">
+                GOOD LUCK • PLAY RESPONSIBLY
+            </div>
 
-<div id="result">
-Select your bet and click START GAME!
-</div>
+        </div>
 
-</div>
+        <button id="startButton" onclick="startGame()">
+            START GAME
+        </button>
 
-<div class="box">
+        <button id="hitButton" onclick="hit()" disabled>
+            HIT
+        </button>
 
-<button onclick="location.href='dashboard.Html'">
-DASHBOARD
-</button>
+        <button id="standButton" onclick="stand()" disabled>
+            STAND
+        </button>
 
-<button onclick="location.href='Games.html'">
-GAMES LOBBY
-</button>
+        <div id="result">
+            Select your bet and click START GAME!
+        </div>
 
-</div>
+    </div>
+
+    <div class="box navigation-box">
+
+        <button onclick="location.href='dashboard.Html'">
+            DASHBOARD
+        </button>
+
+        <button onclick="location.href='Games.html'">
+            GAMES LOBBY
+        </button>
+
+    </div>
 
 </div>
 
@@ -352,7 +536,9 @@ let playing = false;
 let balance = Number(localStorage.getItem("casinoBalance")) || 0;
 let currentBet = 0;
 let roundRecorded = false;
-let dealerHidden = true;
+
+
+// UPDATE SHARED BALANCE
 
 function updateBalance() {
 
@@ -362,6 +548,24 @@ function updateBalance() {
         balance.toLocaleString() + " Coins";
 }
 
+
+// REFRESH BALANCE WHEN RETURNING TO THIS PAGE
+
+function refreshBalance() {
+
+    if (!playing) {
+        balance = Number(localStorage.getItem("casinoBalance")) || 0;
+        updateBalance();
+    }
+
+}
+
+window.addEventListener("focus", refreshBalance);
+window.addEventListener("pageshow", refreshBalance);
+
+
+// RECORD GAME ACTIVITY FOR TRANSACTIONS PAGE
+
 function recordCasinoActivity(activity, description, status) {
 
     let activities = [];
@@ -369,7 +573,7 @@ function recordCasinoActivity(activity, description, status) {
     try {
 
         activities = JSON.parse(
-            localStorage.getItem("casinoActivity") || "[]"
+            localStorage.getItem("casino-Activity") || "[]"
         );
 
         if (!Array.isArray(activities)) {
@@ -390,10 +594,14 @@ function recordCasinoActivity(activity, description, status) {
     });
 
     localStorage.setItem(
-        "casinoActivity",
+        "casino-Activity",
         JSON.stringify(activities)
     );
+
 }
+
+
+// CREATE AND SHUFFLE DECK
 
 function createDeck() {
 
@@ -413,6 +621,7 @@ function createDeck() {
             deck.push({ value, suit });
 
         }
+
     }
 
     for (let i = deck.length - 1; i > 0; i--) {
@@ -422,13 +631,20 @@ function createDeck() {
         [deck[i], deck[j]] = [deck[j], deck[i]];
 
     }
+
 }
+
+
+// DRAW CARD
 
 function drawCard() {
 
     return deck.pop();
 
 }
+
+
+// CALCULATE HAND VALUE
 
 function handValue(hand) {
 
@@ -451,6 +667,7 @@ function handValue(hand) {
             total += Number(card.value);
 
         }
+
     }
 
     while (total > 21 && aces > 0) {
@@ -461,7 +678,20 @@ function handValue(hand) {
     }
 
     return total;
+
 }
+
+
+// CHECK FOR NATURAL BLACKJACK
+
+function hasNaturalBlackjack(hand) {
+
+    return hand.length === 2 && handValue(hand) === 21;
+
+}
+
+
+// DISPLAY PLAYING CARDS
 
 function cardHTML(card, hidden = false) {
 
@@ -483,7 +713,11 @@ function cardHTML(card, hidden = false) {
             <div class="corner bottom">${card.value}${card.suit}</div>
         </div>
     `;
+
 }
+
+
+// SHOW PLAYER AND DEALER CARDS
 
 function showCards(revealDealer = false) {
 
@@ -504,7 +738,11 @@ function showCards(revealDealer = false) {
             ? handValue(dealerHand)
             : handValue([dealerHand[0]]) + " + hidden card"
         );
+
 }
+
+
+// START GAME
 
 function startGame() {
 
@@ -522,7 +760,12 @@ function startGame() {
         return;
     }
 
+    // Get the latest shared balance before accepting the bet.
+    balance = Number(localStorage.getItem("casinoBalance")) || 0;
+
     if (balance < currentBet) {
+
+        updateBalance();
 
         document.getElementById("result").textContent =
             "Not enough coins. Choose a smaller bet.";
@@ -548,16 +791,21 @@ function startGame() {
     document.getElementById("betAmount").disabled = true;
 
     document.getElementById("result").textContent =
-        "Your turn! Hit or Stand.";
+        "Your turn! Choose Hit or Stand.";
 
     showCards(false);
 
-    if (handValue(playerHand) === 21) {
+    // A natural blackjack ends the player's turn.
+    if (hasNaturalBlackjack(playerHand)) {
 
         stand();
 
     }
+
 }
+
+
+// HIT
 
 function hit() {
 
@@ -576,7 +824,11 @@ function hit() {
         stand();
 
     }
+
 }
+
+
+// STAND
 
 function stand() {
 
@@ -591,9 +843,24 @@ function stand() {
     const playerScore = handValue(playerHand);
     const dealerScore = handValue(dealerHand);
 
+    const playerNatural = hasNaturalBlackjack(playerHand);
+    const dealerNatural = hasNaturalBlackjack(dealerHand);
+
     if (playerScore > 21) {
 
         finishGame("You busted! Dealer wins.", "Loss");
+
+    } else if (playerNatural && dealerNatural) {
+
+        finishGame("Both have Blackjack! Your bet is returned.", "Tie");
+
+    } else if (dealerNatural) {
+
+        finishGame("Dealer has Blackjack! Dealer wins.", "Loss");
+
+    } else if (playerNatural) {
+
+        finishGame("BLACKJACK! You win with a natural 21!", "Win");
 
     } else if (dealerScore > 21) {
 
@@ -612,7 +879,11 @@ function stand() {
         finishGame("Dealer's score is higher. Dealer wins.", "Loss");
 
     }
+
 }
+
+
+// FINISH ROUND AND UPDATE WALLET
 
 function finishGame(message, status) {
 
@@ -628,38 +899,39 @@ function finishGame(message, status) {
     const dealerScore = handValue(dealerHand);
 
     const naturalBlackjack =
-        playerHand.length === 2 &&
-        playerScore === 21 &&
-        dealerScore !== 21;
-
-    const dealerBlackjack =
-        dealerHand.length === 2 &&
-        dealerScore === 21;
+        hasNaturalBlackjack(playerHand) &&
+        !hasNaturalBlackjack(dealerHand);
 
     if (naturalBlackjack && status === "Win") {
 
+        // Natural Blackjack pays 3:2 profit.
         payout = currentBet * 2.5;
 
         description =
             "Blackjack! Won " +
             (payout - currentBet).toLocaleString() +
-            " coins. Bet: " + currentBet.toLocaleString();
+            " coins in net profit. Bet: " +
+            currentBet.toLocaleString();
 
     } else if (status === "Win") {
 
+        // Regular win pays 1:1 profit.
         payout = currentBet * 2;
 
         description =
             "Won " + currentBet.toLocaleString() +
-            " coins. Bet: " + currentBet.toLocaleString();
+            " coins in net profit. Bet: " +
+            currentBet.toLocaleString();
 
     } else if (status === "Tie") {
 
+        // Return original bet.
         payout = currentBet;
 
         description =
             "Push: returned " +
-            currentBet.toLocaleString() + " coins.";
+            currentBet.toLocaleString() +
+            " coins.";
 
     } else {
 
@@ -667,12 +939,14 @@ function finishGame(message, status) {
             "Lost " + currentBet.toLocaleString() +
             " coins. Dealer: " + dealerScore +
             ", Player: " + playerScore;
+
     }
 
     balance += payout;
 
     updateBalance();
 
+    // Save one transaction for this completed round.
     recordCasinoActivity(
         "Blackjack",
         description,
@@ -693,7 +967,11 @@ function finishGame(message, status) {
             : " | Bet lost: " + currentBet.toLocaleString() + " coins.");
 
     showCards(true);
+
 }
+
+
+// INITIAL BALANCE DISPLAY
 
 updateBalance();
 
