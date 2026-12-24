@@ -2,317 +2,722 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Realistic King Casino</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<title>King Casino | Premium Gaming Experience</title>
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #07111f;
-            color: white;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        header {
-            background: #101d30;
-            padding: 20px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+:root {
+    --gold: #f4c542;
+    --gold-light: #ffe49a;
+    --dark: #070b14;
+    --panel: #111a29;
+    --panel-light: #19283b;
+    --muted: #aab4c4;
+}
 
-        header h1 {
-            color: gold;
-            margin: 0;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: white;
+}
 
-        nav {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+/* HEADER */
 
-        nav a {
-            text-decoration: none;
-            color: white;
-            background: #263a55;
-            padding: 10px 16px;
-            border-radius: 8px;
-        }
+header {
+    background: rgba(7, 11, 20, 0.97);
+    border-bottom: 1px solid rgba(244,197,66,0.35);
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
 
-        nav a:hover {
-            background: #b8860b;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-        .hero {
-            text-align: center;
-            padding: 65px 20px 45px;
-            background: linear-gradient(135deg, #101d30, #172b45);
-        }
+.brand-crown {
+    font-size: 38px;
+    filter: drop-shadow(0 0 8px #d6a82e);
+}
 
-        .hero h2 {
-            color: gold;
-            font-size: 38px;
-        }
+.brand-name {
+    margin: 0;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 12px #a77b17;
+}
 
-        .hero p {
-            color: #cbd5e1;
-            font-size: 17px;
-        }
+.brand-subtitle {
+    color: #c3cad4;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-top: 4px;
+}
 
-        .hero-buttons {
-            margin-top: 25px;
-        }
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
 
-        .hero-buttons a {
-            display: inline-block;
-            padding: 13px 24px;
-            margin: 8px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-        }
+nav a {
+    text-decoration: none;
+    color: white;
+    background: #18263a;
+    border: 1px solid #34435a;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.25s;
+}
 
-        .register-btn {
-            background: gold;
-            color: #111;
-        }
+nav a:hover {
+    background: #8d6818;
+    border-color: var(--gold);
+    color: white;
+}
 
-        .login-btn {
-            background: #263a55;
-            color: white;
-        }
+/* HERO */
 
-        .games-section {
-            padding: 35px 20px 60px;
-            max-width: 1200px;
-            margin: auto;
-        }
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 450px;
+    padding: 85px 20px 75px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 100%, #60420e55, transparent 55%),
+        linear-gradient(135deg, #111d30, #070b14 65%, #211609);
+    border-bottom: 1px solid #6e551e;
+}
 
-        .games-section h2 {
-            text-align: center;
-            color: gold;
-            margin-bottom: 30px;
-        }
+.hero::before {
+    content: "♠";
+    position: absolute;
+    left: 5%;
+    top: 25px;
+    font-size: 180px;
+    color: rgba(255,255,255,0.025);
+    transform: rotate(-15deg);
+}
 
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
-        }
+.hero::after {
+    content: "♦";
+    position: absolute;
+    right: 5%;
+    bottom: 5px;
+    font-size: 190px;
+    color: rgba(244,197,66,0.035);
+    transform: rotate(15deg);
+}
 
-        .game-card {
-            background: #132238;
-            border: 1px solid #263a55;
-            border-radius: 14px;
-            padding: 25px 20px;
-            text-align: center;
-            transition: 0.3s;
-        }
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: auto;
+}
 
-        .game-card:hover {
-            transform: translateY(-5px);
-            border-color: gold;
-        }
+.hero-label {
+    display: inline-block;
+    border: 1px solid #9c772b;
+    color: var(--gold-light);
+    padding: 8px 18px;
+    border-radius: 30px;
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
 
-        .game-icon {
-            font-size: 60px;
-            margin-bottom: 15px;
-        }
+.hero h2 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 58px);
+    margin: 0 0 17px;
+    text-shadow: 0 3px 20px #b78b2d55;
+}
 
-        .game-card h3 {
-            color: gold;
-            margin: 10px 0;
-        }
+.hero p {
+    color: #d2d8e2;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 680px;
+    margin: 0 auto;
+}
 
-        .game-card p {
-            color: #cbd5e1;
-            min-height: 40px;
-        }
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
 
-        .game-card button {
-            background: gold;
-            color: #111;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-        }
+.hero-buttons a {
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.25s;
+}
 
-        .game-card button:hover {
-            background: #e5b800;
-        }
+.register-btn {
+    background: linear-gradient(120deg, #ffe18a, #c99727);
+    color: #17120a;
+    box-shadow: 0 5px 20px #d9a52b33;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #101d30;
-            color: #9ca3af;
-        }
+.login-btn {
+    background: #1b2b42;
+    border: 1px solid #64738a;
+    color: white;
+}
 
-        /* VOICE ASSISTANT */
+.hero-buttons a:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
 
-        .voice-assistant {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+/* FEATURE STRIP */
 
-        .voice-button {
-            background: linear-gradient(120deg, #f4c542, #d99b16);
-            color: #111;
-            border: 2px solid #ffe17b;
-            border-radius: 50px;
-            padding: 14px 18px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 15px #0008;
-        }
+.feature-strip {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    padding: 22px 15px;
+    background: #0d1522;
+    border-bottom: 1px solid #243348;
+}
 
-        .voice-button:hover {
-            background: #ffe17b;
-        }
+.feature {
+    color: #d6dce6;
+    font-size: 13px;
+}
 
-        .mute-button {
-            background: #263a55;
-            color: white;
-            border: 1px solid gold;
-            border-radius: 50%;
-            width: 44px;
-            height: 44px;
-            cursor: pointer;
-            font-size: 18px;
-        }
+.feature span {
+    color: var(--gold);
+    margin-right: 7px;
+}
 
-        @media (max-width: 600px) {
-            header {
-                justify-content: center;
-                text-align: center;
-            }
+/* GAME SECTION */
 
-            .hero h2 {
-                font-size: 28px;
-            }
+.games-section {
+    padding: 55px 20px 70px;
+    max-width: 1250px;
+    margin: auto;
+}
 
-            .voice-assistant {
-                bottom: 12px;
-                right: 12px;
-            }
-        }
-    </style>
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 23px;
+}
+
+/* GAME CARDS */
+
+.game-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1b2b40, #0e1726);
+    border: 1px solid #34445a;
+    border-radius: 13px;
+    padding: 0 0 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 28px #0008, 0 0 15px #e6b63822;
+}
+
+.game-art {
+    height: 155px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle, #4d3b17 0%, #1b2c36 48%, #09121e 100%);
+    border-bottom: 1px solid #806321;
+}
+
+.game-art::before {
+    content: "";
+    position: absolute;
+    width: 175px;
+    height: 175px;
+    border: 1px solid #f4c54235;
+    border-radius: 50%;
+}
+
+.game-icon {
+    position: relative;
+    z-index: 1;
+    font-size: 76px;
+    filter: drop-shadow(0 5px 10px #000);
+    transition: 0.3s;
+}
+
+.game-card:hover .game-icon {
+    transform: scale(1.12);
+}
+
+.game-card-content {
+    padding: 0 20px;
+}
+
+.game-card h3 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin: 18px 0 10px;
+}
+
+.game-card p {
+    color: #bdc7d5;
+    font-size: 13px;
+    min-height: 35px;
+    line-height: 1.6;
+}
+
+.game-tag {
+    display: inline-block;
+    color: #f5d986;
+    background: #60481755;
+    border: 1px solid #8c6a2b;
+    padding: 5px 11px;
+    font-size: 10px;
+    border-radius: 20px;
+    margin: 5px 0 15px;
+    letter-spacing: 1px;
+}
+
+.game-card button {
+    width: 100%;
+    padding: 13px;
+    border-radius: 7px;
+    border: 1px solid #f9dc80;
+    background: linear-gradient(120deg, #f9dc80, #c28c1c);
+    color: #15100a;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.game-card button:hover {
+    background: #ffe8a3;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: #0d1522;
+    border-top: 1px solid #34435a;
+    color: #9ca3af;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* VOICE ASSISTANT */
+
+.voice-assistant {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.voice-button {
+    background: linear-gradient(120deg, #f4c542, #d99b16);
+    color: #111;
+    border: 2px solid #ffe17b;
+    border-radius: 50px;
+    padding: 14px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #0008;
+}
+
+.voice-button:hover {
+    background: #ffe17b;
+}
+
+.mute-button {
+    background: #263a55;
+    color: white;
+    border: 1px solid gold;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .brand {
+        justify-content: center;
+    }
+
+    .brand-name {
+        font-size: 23px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 18px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .feature-strip {
+        gap: 16px;
+    }
+
+    .games-section {
+        padding-top: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .voice-assistant {
+        bottom: 12px;
+        right: 12px;
+    }
+}
+</style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-    <h1>REALISTIC 👑 King Casino</h1>
+
+    <div class="brand">
+        <div class="brand-crown">👑</div>
+
+        <div>
+            <h1 class="brand-name">KING CASINO</h1>
+            <div class="brand-subtitle">THE ROYAL GAMING EXPERIENCE</div>
+        </div>
+    </div>
 
     <nav>
         <a href="index.html">Home</a>
         <a href="Register.Html">Register</a>
         <a href="Login.Html">Login</a>
     </nav>
+
 </header>
 
+<!-- HERO SECTION -->
+
 <section class="hero">
-    <h2>Welcome to King Casino</h2>
 
-    <p>Explore your favourite casino games in our gaming lobby.</p>
+    <div class="hero-content">
 
-    <div class="hero-buttons">
-        <a href="Register.Html" class="register-btn">Create Account</a>
+        <div class="hero-label">
+            WELCOME TO THE ROYAL TABLE
+        </div>
 
-        <a href="Login.Html" class="login-btn">Login</a>
+        <h2>Experience the Thrill of King Casino</h2>
 
-        <a href="Promotion.Html" class="login-btn">
-            Promotions & Support
-        </a>
+        <p>
+            Step into a premium gaming experience.
+            Explore classic casino favourites, enjoy beautifully
+            presented games and discover the world of King Casino.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="Register.Html" class="register-btn">
+                CREATE ACCOUNT
+            </a>
+
+            <a href="Login.Html" class="login-btn">
+                LOGIN
+            </a>
+
+            <a href="Promotion.Html" class="login-btn">
+                PROMOTIONS & SUPPORT
+            </a>
+
+        </div>
+
     </div>
+
 </section>
+
+<!-- FEATURE STRIP -->
+
+<div class="feature-strip">
+
+    <div class="feature">
+        <span>♛</span> Royal Casino Design
+    </div>
+
+    <div class="feature">
+        <span>♠</span> Classic Casino Games
+    </div>
+
+    <div class="feature">
+        <span>◆</span> Demo Credits
+    </div>
+
+    <div class="feature">
+        <span>★</span> Play Responsibly
+    </div>
+
+</div>
+
+<!-- GAMES SECTION -->
 
 <section class="games-section">
 
-    <h2>Explore Our Games</h2>
+    <div class="section-heading">
+
+        <h2>Explore Our Games</h2>
+
+        <p>
+            Discover your favourite games in the King Casino collection.
+        </p>
+
+    </div>
 
     <div class="games-grid">
 
-        <div class="game-card">
-            <div class="game-icon">🎰</div>
-            <h3>Slot Machine</h3>
-            <p>Spin and enjoy our slot game.</p>
-            <button onclick="selectGame('Slot Machine', 'Slots.htm')">
-                Play Slots
-            </button>
-        </div>
+        <!-- SLOTS -->
 
         <div class="game-card">
-            <div class="game-icon">🎡</div>
-            <h3>Roulette</h3>
-            <p>Try your luck with the roulette wheel.</p>
-            <button onclick="selectGame('Roulette', 'Roulette.html')">
-                Explore
-            </button>
+
+            <div class="game-art">
+                <div class="game-icon">🎰</div>
+            </div>
+
+            <div class="game-card-content">
+
+                <h3>Slot Machine</h3>
+
+                <p>
+                    Spin the reels and enjoy the excitement
+                    of classic slot gaming.
+                </p>
+
+                <div class="game-tag">SLOT EXPERIENCE</div>
+
+                <button onclick="selectGame('Slot Machine', 'Slots.htm')">
+                    PLAY SLOTS
+                </button>
+
+            </div>
         </div>
 
-        <div class="game-card">
-            <div class="game-icon">🃏</div>
-            <h3>Blackjack</h3>
-            <p>Enjoy the classic blackjack card game.</p>
-            <button onclick="selectGame('Blackjack', 'Blackjack.html')">
-                Explore
-            </button>
-        </div>
+        <!-- ROULETTE -->
 
         <div class="game-card">
-            <div class="game-icon">♠️</div>
-            <h3>Poker</h3>
-            <p>Discover our poker game.</p>
-            <button onclick="selectGame('Poker', 'Poker.html')">
-                Explore
-            </button>
+
+            <div class="game-art">
+                <div class="game-icon">🎡</div>
+            </div>
+
+            <div class="game-card-content">
+
+                <h3>Roulette</h3>
+
+                <p>
+                    Watch the wheel spin and discover
+                    where the winning number lands.
+                </p>
+
+                <div class="game-tag">EUROPEAN ROULETTE</div>
+
+                <button onclick="selectGame('Roulette', 'Roulette.html')">
+                    PLAY ROULETTE
+                </button>
+
+            </div>
         </div>
 
-        <div class="game-card">
-            <div class="game-icon">🥂</div>
-            <h3>Baccarat</h3>
-            <p>Explore the baccarat table.</p>
-            <button onclick="selectGame('Baccarat', 'baccarat.html')">
-                Explore
-            </button>
-        </div>
+        <!-- BLACKJACK -->
 
         <div class="game-card">
-            <div class="game-icon">🎲</div>
-            <h3>Craps</h3>
-            <p>Discover our dice game.</p>
-            <button onclick="selectGame('Craps', 'craps.html')">
-                Explore
-            </button>
+
+            <div class="game-art">
+                <div class="game-icon">🃏</div>
+            </div>
+
+            <div class="game-card-content">
+
+                <h3>Blackjack</h3>
+
+                <p>
+                    Challenge the dealer in this
+                    timeless card game.
+                </p>
+
+                <div class="game-tag">CARD TABLE</div>
+
+                <button onclick="selectGame('Blackjack', 'Blackjack.html')">
+                    PLAY BLACKJACK
+                </button>
+
+            </div>
+        </div>
+
+        <!-- POKER -->
+
+        <div class="game-card">
+
+            <div class="game-art">
+                <div class="game-icon">♠️</div>
+            </div>
+
+            <div class="game-card-content">
+
+                <h3>Poker</h3>
+
+                <p>
+                    Test your card skills and build
+                    your best poker hand.
+                </p>
+
+                <div class="game-tag">FIVE CARD DRAW</div>
+
+                <button onclick="selectGame('Poker', 'Poker.html')">
+                    PLAY POKER
+                </button>
+
+            </div>
+        </div>
+
+        <!-- BACCARAT -->
+
+        <div class="game-card">
+
+            <div class="game-art">
+                <div class="game-icon">🥂</div>
+            </div>
+
+            <div class="game-card-content">
+
+                <h3>Baccarat</h3>
+
+                <p>
+                    Experience the elegance of the
+                    classic baccarat table.
+                </p>
+
+                <div class="game-tag">BACCARAT TABLE</div>
+
+                <button onclick="selectGame('Baccarat', 'baccarat.html')">
+                    PLAY BACCARAT
+                </button>
+
+            </div>
+        </div>
+
+        <!-- CRAPS -->
+
+        <div class="game-card">
+
+            <div class="game-art">
+                <div class="game-icon">🎲</div>
+            </div>
+
+            <div class="game-card-content">
+
+                <h3>Craps</h3>
+
+                <p>
+                    Roll the dice and enjoy the
+                    excitement of the craps table.
+                </p>
+
+                <div class="game-tag">DICE TABLE</div>
+
+                <button onclick="selectGame('Craps', 'craps.html')">
+                    PLAY CRAPS
+                </button>
+
+            </div>
         </div>
 
     </div>
 
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-    <p>&copy; 2026 Realistic King Casino. Gaming website.</p>
-    <p>Mainly Credits Only. Gamble Responsibly.</p>
+
+    <p>
+        &copy; 2026 King Casino. All Rights Reserved.
+    </p>
+
+    <p>
+        Demo gaming experience. Credits are for demonstration only.
+        Play responsibly.
+    </p>
+
 </footer>
 
-<!-- VOICE ASSISTANT BUTTONS -->
+<!-- VOICE ASSISTANT -->
 
 <div class="voice-assistant">
 
@@ -329,6 +734,7 @@
 <script>
 
 // SELECT GAME
+
 function selectGame(gameName, gamePath) {
 
     localStorage.setItem("selectedGame", gameName);
@@ -344,6 +750,7 @@ function selectGame(gameName, gamePath) {
     }
 }
 
+
 // KING CASINO VOICE ASSISTANT
 
 let voiceEnabled = true;
@@ -358,11 +765,11 @@ function playWelcomeVoice() {
     window.speechSynthesis.cancel();
 
     const welcomeMessage =
-        "Welcome to Realistic King Casino. We are happy to have you here. " +
+        "Welcome to King Casino. We are happy to have you here. " +
         "If you are a new visitor, please click Create Account to register. " +
         "If you already have an account, click Login to continue. " +
-        "You can explore our available games below. " +
-        "To enter the Games Lobby, please log in and complete the required payment verification. " +
+        "You can explore our available casino games below. " +
+        "To enter the Games Lobby, please log in and complete the required demo payment verification. " +
         "Thank you for visiting King Casino. Enjoy our demo games responsibly.";
 
     const speech = new SpeechSynthesisUtterance(welcomeMessage);
@@ -375,6 +782,7 @@ function playWelcomeVoice() {
     window.speechSynthesis.speak(speech);
 }
 
+
 // STOP VOICE
 
 function stopVoice() {
@@ -386,19 +794,17 @@ function stopVoice() {
     }
 }
 
+
 // AUTOMATIC WELCOME
 
 window.addEventListener("load", function () {
 
     if (!voiceEnabled) return;
 
-    // Allow the page to finish loading before speaking.
     setTimeout(function () {
 
         if (!voiceEnabled) return;
 
-        // Some browsers require user interaction before speech.
-        // The speaker button remains available in those browsers.
         playWelcomeVoice();
 
     }, 1800);
