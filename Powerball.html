@@ -1,1 +1,294 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Casino - Powerball</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{background:#151c30;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{color:#f4c542;font-size:22px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:8px}
+nav a:hover{color:#f4c542}
+.container{max-width:1050px;margin:auto;padding:24px}
+h1,h2{color:#f4c542;text-align:center}
+.intro{text-align:center;color:#bbb;line-height:1.6}
+.panel{background:#151c30;border:1px solid #343d59;border-radius:16px;padding:22px;margin:22px 0}
+.balance{text-align:center;color:#f4c542;font-size:30px;font-weight:bold;margin:12px}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer;background:#f4c542;color:#111}
+button:hover{background:#ffe17b}
+button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.actions button{flex:1;min-width:130px}
+.ball-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px auto;max-width:650px}
+.ball{width:43px;height:43px;border-radius:50%;background:#f1f1f1;color:#111;font-weight:bold;border:2px solid #bbb;padding:0}
+.ball.selected{background:#f4c542;border-color:white;box-shadow:0 0 10px #f4c542}
+.special-grid .ball{background:#d71920;color:white;border-color:#ff7777}
+.special-grid .ball.selected{background:#f4c542;color:#111;border-color:white}
+.selection{text-align:center;color:#ddd;line-height:1.8}
+.ticket{background:#202b45;border:1px solid #59647c;border-radius:12px;padding:15px;margin:12px 0}
+.ticket-balls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.ticket-ball{width:34px;height:34px;border-radius:50%;background:#eee;color:#111;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px}
+.ticket-ball.red{background:#d71920;color:white}
+.official{border:1px solid #d71920;background:#171d30}
+.official .ticket-ball.red{background:#d71920}
+.small{color:#aaa;font-size:13px;line-height:1.5}
+.result{color:#4ade80;font-weight:bold;line-height:1.6}
+.warning{color:#ffd36b;line-height:1.6}
+.history-empty{text-align:center;color:#aaa}
+footer{text-align:center;color:#999;padding:25px}
+@media(max-width:600px){.container{padding:14px}header{justify-content:center;text-align:center}nav{width:100%;text-align:center}.panel{padding:16px}.ball{width:39px;height:39px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">👑 KING CASINO</div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="dashboard.Html">Dashboard</a>
+  <a href="Games.html">Games Lobby</a>
+  <a href="wallet.html">Wallet</a>
+ </nav>
+</header>
+
+<div class="container">
+<h1>🔴 POWERBALL</h1>
+<p class="intro">Choose your numbers, save a ticket, and compare it with the published Powerball results.</p>
+
+<div class="panel">
+ <h2>🪙 Your Coin Balance</h2>
+ <div class="balance" id="balance">0.00</div>
+ <p class="small" style="text-align:center">Each ticket costs 100 coins.</p>
+</div>
+
+<div class="panel">
+ <h2>Choose Your Numbers</h2>
+ <p class="intro">Select five white numbers from 1–69 and one red Powerball from 1–26.</p>
+
+ <h3 style="text-align:center">White Balls — Choose 5</h3>
+ <div class="ball-grid" id="whiteGrid"></div>
+ <p class="selection" id="whiteSelection">Selected: 0 / 5</p>
+
+ <h3 style="text-align:center">Red Powerball — Choose 1</h3>
+ <div class="ball-grid special-grid" id="redGrid"></div>
+ <p class="selection" id="redSelection">Selected: None</p>
+
+ <div class="actions">
+  <button onclick="quickPick()">✨ Quick Pick</button>
+  <button onclick="clearSelection()">Clear Numbers</button>
+  <button onclick="saveTicket()">Save Ticket — 100 Coins</button>
+ </div>
+ <p class="small warning" id="message" style="text-align:center"></p>
+</div>
+
+<div class="panel official">
+ <h2>🏆 Latest Official Powerball Result</h2>
+ <p style="text-align:center;color:#bbb">Wednesday, December 23, 2026</p>
+ <div class="ticket-balls" style="justify-content:center">
+  <span class="ticket-ball">31</span>
+  <span class="ticket-ball">41</span>
+  <span class="ticket-ball">46</span>
+  <span class="ticket-ball">55</span>
+  <span class="ticket-ball">64</span>
+  <span class="ticket-ball red">19</span>
+ </div>
+ <p class="small" style="text-align:center">White balls: 31, 41, 46, 55, 64. Red Powerball: 19.</p>
+ <p style="text-align:center"><a href="https://www.powerball.com/previous-results" target="_blank" rel="noopener" style="color:#f4c542">Visit official Powerball results</a></p>
+ <p class="small warning">This is a dated result displayed for reference. Check the official website for newer drawings before checking a ticket. This demo does not automatically retrieve live results.</p>
+ <div class="actions">
+  <button onclick="checkTickets()">Check My Tickets Against This Result</button>
+ </div>
+ <div id="checkResults"></div>
+</div>
+
+<div class="panel">
+ <h2>🎟️ My Tickets</h2>
+ <div id="ticketHistory"><p class="history-empty">You have not saved any tickets yet.</p></div>
+</div>
+
+<p class="small" style="text-align:center"> Entertainment only. These are not official lottery tickets. No real-money prizes, withdrawals, or lottery entries are provided.</p>
+</div>
+
+<footer>👑 Realistic King Casino — Powerball </footer>
+
+<script>
+const COST = 100;
+const GAME = "Powerball";
+const OFFICIAL = {date:"December 23, 2026",white:[31,41,46,55,64],special:19};
+
+let selectedWhite = [];
+let selectedRed = null;
+
+function getBalance(){
+ return Number(localStorage.getItem("casinoBalance") || 0);
+}
+function updateBalance(){
+ document.getElementById("balance").textContent =
+  getBalance().toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function getTickets(){
+ try{
+  return JSON.parse(localStorage.getItem("casinoLotteryTickets") || "[]");
+ }catch(e){return [];}
+}
+function saveTickets(tickets){
+ localStorage.setItem("casinoLotteryTickets",JSON.stringify(tickets));
+}
+function makeGrid(id,max,isSpecial){
+ const grid=document.getElementById(id);
+ for(let n=1;n<=max;n++){
+  const b=document.createElement("button");
+  b.className="ball";
+  b.textContent=n;
+  b.type="button";
+  b.onclick=()=>toggleNumber(n,isSpecial);
+  grid.appendChild(b);
+ }
+}
+function refreshSelection(){
+ document.querySelectorAll("#whiteGrid .ball").forEach(b=>{
+  b.classList.toggle("selected",selectedWhite.includes(Number(b.textContent)));
+ });
+ document.querySelectorAll("#redGrid .ball").forEach(b=>{
+  b.classList.toggle("selected",selectedRed===Number(b.textContent));
+ });
+ document.getElementById("whiteSelection").textContent=
+  "Selected: "+selectedWhite.length+" / 5 — "+selectedWhite.slice().sort((a,b)=>a-b).join(", ");
+ document.getElementById("redSelection").textContent=
+  "Selected: "+(selectedRed===null?"None":selectedRed);
+}
+function toggleNumber(n,isSpecial){
+ if(isSpecial){
+  selectedRed=n;
+ }else if(selectedWhite.includes(n)){
+  selectedWhite=selectedWhite.filter(x=>x!==n);
+ }else if(selectedWhite.length<5){
+  selectedWhite.push(n);
+ }
+ refreshSelection();
+}
+function clearSelection(){
+ selectedWhite=[];
+ selectedRed=null;
+ document.getElementById("message").textContent="";
+ refreshSelection();
+}
+function randomNumbers(max,count){
+ const nums=[];
+ while(nums.length<count){
+  const n=Math.floor(Math.random()*max)+1;
+  if(!nums.includes(n))nums.push(n);
+ }
+ return nums.sort((a,b)=>a-b);
+}
+function quickPick(){
+ selectedWhite=randomNumbers(69,5);
+ selectedRed=Math.floor(Math.random()*26)+1;
+ refreshSelection();
+ document.getElementById("message").textContent="Quick Pick numbers selected!";
+}
+function saveTicket(){
+ const msg=document.getElementById("message");
+ if(selectedWhite.length!==5 || selectedRed===null){
+  msg.textContent="Please choose five white balls and one red Powerball.";
+  return;
+ }
+ if(getBalance()<COST){
+  msg.textContent="You do not have enough coins. Please check your wallet.";
+  return;
+ }
+ const balance=getBalance()-COST;
+ localStorage.setItem("casinoBalance",String(balance));
+ const tickets=getTickets();
+ const ticket={
+  id:Date.now(),
+  game:GAME,
+  date:new Date().toLocaleString(),
+  white:selectedWhite.slice().sort((a,b)=>a-b),
+  special:selectedRed,
+  cost:COST,
+  checked:false,
+  result:"Not checked"
+ };
+ tickets.unshift(ticket);
+ saveTickets(tickets);
+
+ const activity=JSON.parse(localStorage.getItem("casinoActivity") || "[]");
+ activity.unshift({
+  date:new Date().toLocaleString(),
+  activity:"Powerball",
+  description:"Purchased a Powerball ticket for 100 coins.",
+  status:"Played"
+ });
+ localStorage.setItem("casinoActivity",JSON.stringify(activity));
+
+ updateBalance();
+ renderTickets();
+ msg.textContent="Your Powerball ticket has been saved!";
+ clearSelection();
+}
+function compareTicket(ticket){
+ const matches=ticket.white.filter(n=>OFFICIAL.white.includes(n)).length;
+ const special=ticket.special===OFFICIAL.special;
+ let label=matches+" white ball match"+(matches===1?"":"es");
+ if(special)label+=" + Powerball";
+ if(matches===5 && special)label="5 white balls + Powerball";
+ else if(matches===5)label="5 white balls";
+ else if(matches===4 && special)label="4 white balls + Powerball";
+ else if(matches===4)label="4 white balls";
+ else if(matches===3 && special)label="3 white balls + Powerball";
+ else if(matches===3)label="3 white balls";
+ else if(matches===2 && special)label="2 white balls + Powerball";
+ else if(matches===1 && special)label="1 white ball + Powerball";
+ else if(matches===0 && special)label="Powerball only";
+ return {matches,special,label};
+}
+function checkTickets(){
+ const tickets=getTickets().filter(t=>t.game===GAME);
+ const resultBox=document.getElementById("checkResults");
+ if(!tickets.length){
+  resultBox.innerHTML='<p class="warning">You have no Powerball tickets to check.</p>';
+  return;
+ }
+ let output='<h3 style="text-align:center;color:#f4c542">Official result comparison</h3>';
+ tickets.forEach(t=>{
+  const r=compareTicket(t);
+  t.checked=true;
+  t.result=r.label;
+  output+='<div class="ticket"><strong>Ticket #'+t.id+'</strong><p class="result">'+r.label+'</p><p class="small">White balls matched: '+r.matches+' / 5. Powerball matched: '+(r.special?"Yes":"No")+'.</p></div>';
+ });
+ const all=getTickets();
+ const updated=all.map(t=>t.game===GAME ? (tickets.find(x=>x.id===t.id)||t) : t);
+ saveTickets(updated);
+ resultBox.innerHTML=output;
+ renderTickets();
+}
+function renderTickets(){
+ const tickets=getTickets().filter(t=>t.game===GAME);
+ const box=document.getElementById("ticketHistory");
+ if(!tickets.length){
+  box.innerHTML='<p class="history-empty">You have not saved any tickets yet.</p>';
+  return;
+ }
+ box.innerHTML="";
+ tickets.forEach(t=>{
+  const div=document.createElement("div");
+  div.className="ticket";
+  const balls=t.white.map(n=>'<span class="ticket-ball">'+n+'</span>').join("");
+  div.innerHTML='<strong>Powerball Ticket</strong><div class="ticket-balls">'+balls+'<span class="ticket-ball red">'+t.special+'</span></div><p class="small">Saved: '+t.date+' · Cost: '+t.cost+' coins</p><p class="small">Status: '+(t.checked?t.result:"Waiting for result check")+'</p>';
+  box.appendChild(div);
+ });
+}
+makeGrid("whiteGrid",69,false);
+makeGrid("redGrid",26,true);
+updateBalance();
+renderTickets();
+window.addEventListener("storage",e=>{if(e.key==="casinoBalance")updateBalance();});
+window.addEventListener("focus",updateBalance);
+</script>
+</body>
+</html>
