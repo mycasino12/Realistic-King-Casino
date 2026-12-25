@@ -1,1 +1,295 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Casino - Mega Millions</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{background:#151c30;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{color:#f4c542;font-size:22px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:8px}
+nav a:hover{color:#f4c542}
+.container{max-width:1050px;margin:auto;padding:24px}
+h1,h2{color:#f4c542;text-align:center}
+.intro{text-align:center;color:#bbb;line-height:1.6}
+.panel{background:#151c30;border:1px solid #343d59;border-radius:16px;padding:22px;margin:22px 0}
+.balance{text-align:center;color:#f4c542;font-size:30px;font-weight:bold;margin:12px}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer;background:#f4c542;color:#111}
+button:hover{background:#ffe17b}
+button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.actions button{flex:1;min-width:130px}
+.ball-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px auto;max-width:650px}
+.ball{width:43px;height:43px;border-radius:50%;background:#f1f1f1;color:#111;font-weight:bold;border:2px solid #bbb;padding:0}
+.ball.selected{background:#f4c542;border-color:white;box-shadow:0 0 10px #f4c542}
+.special-grid .ball{background:#e8b928;color:#111;border-color:#ffe17b}
+.special-grid .ball.selected{background:#d71920;color:white;border-color:white}
+.selection{text-align:center;color:#ddd;line-height:1.8}
+.ticket{background:#202b45;border:1px solid #59647c;border-radius:12px;padding:15px;margin:12px 0}
+.ticket-balls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.ticket-ball{width:34px;height:34px;border-radius:50%;background:#eee;color:#111;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px}
+.ticket-ball.gold{background:#e8b928;color:#111}
+.official{border:1px solid #e8b928;background:#171d30}
+.small{color:#aaa;font-size:13px;line-height:1.5}
+.result{color:#4ade80;font-weight:bold;line-height:1.6}
+.warning{color:#ffd36b;line-height:1.6}
+.history-empty{text-align:center;color:#aaa}
+footer{text-align:center;color:#999;padding:25px}
+@media(max-width:600px){.container{padding:14px}header{justify-content:center;text-align:center}nav{width:100%;text-align:center}.panel{padding:16px}.ball{width:39px;height:39px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">👑 KING CASINO</div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="dashboard.Html">Dashboard</a>
+  <a href="Games.html">Games Lobby</a>
+  <a href="wallet.html">Wallet</a>
+ </nav>
+</header>
+
+<div class="container">
+<h1>🟡 MEGA MILLIONS</h1>
+<p class="intro">Choose your numbers, save a ticket, and compare it with the published Mega Millions results.</p>
+
+<div class="panel">
+ <h2>🪙 Your Coin Balance</h2>
+ <div class="balance" id="balance">0.00</div>
+ <p class="small" style="text-align:center">Each ticket costs 100 coins.</p>
+</div>
+
+<div class="panel">
+ <h2>Choose Your Numbers</h2>
+ <p class="intro">Select five white numbers from 1–70 and one gold Mega Ball from 1–24.</p>
+
+ <h3 style="text-align:center">White Balls — Choose 5</h3>
+ <div class="ball-grid" id="whiteGrid"></div>
+ <p class="selection" id="whiteSelection">Selected: 0 / 5</p>
+
+ <h3 style="text-align:center">Gold Mega Ball — Choose 1</h3>
+ <div class="ball-grid special-grid" id="goldGrid"></div>
+ <p class="selection" id="goldSelection">Selected: None</p>
+
+ <div class="actions">
+  <button onclick="quickPick()">✨ Quick Pick</button>
+  <button onclick="clearSelection()">Clear Numbers</button>
+  <button onclick="saveTicket()">Save Ticket — 100 Coins</button>
+ </div>
+ <p class="small warning" id="message" style="text-align:center"></p>
+</div>
+
+<div class="panel official">
+ <h2>🏆 Latest Official Mega Millions Result</h2>
+ <p style="text-align:center;color:#bbb">Tuesday, December 22, 2026</p>
+ <div class="ticket-balls" style="justify-content:center">
+  <span class="ticket-ball">13</span>
+  <span class="ticket-ball">17</span>
+  <span class="ticket-ball">20</span>
+  <span class="ticket-ball">32</span>
+  <span class="ticket-ball">50</span>
+  <span class="ticket-ball gold">20</span>
+ </div>
+ <p class="small" style="text-align:center">White balls: 13, 17, 20, 32, 50. Gold Mega Ball: 20.</p>
+ <p style="text-align:center"><a href="https://www.megamillions.com/Winning-Numbers/Previous-Drawings.aspx" target="_blank" rel="noopener" style="color:#f4c542">Visit official Mega Millions results</a></p>
+ <p class="small warning">This is a dated result displayed for reference. Check the official website for newer drawings before checking a ticket. This demo does not automatically retrieve live results.</p>
+ <div class="actions">
+  <button onclick="checkTickets()">Check My Tickets Against This Result</button>
+ </div>
+ <div id="checkResults"></div>
+</div>
+
+<div class="panel">
+ <h2>🎟️ My Tickets</h2>
+ <div id="ticketHistory"><p class="history-empty">You have not saved any tickets yet.</p></div>
+</div>
+
+<p class="small" style="text-align:center"> entertainment only.  Official lottery tickets. real-money prizes, withdrawals, Lottery entries are provided.</p>
+</div>
+
+<footer>👑 Realistic King Casino — Mega Millions </footer>
+
+<script>
+const COST = 100;
+const GAME = "Mega Millions";
+const OFFICIAL = {date:"December 22, 2026",white:[13,17,20,32,50],special:20};
+
+let selectedWhite = [];
+let selectedGold = null;
+
+function getBalance(){
+ return Number(localStorage.getItem("casinoBalance") || 0);
+}
+function updateBalance(){
+ document.getElementById("balance").textContent =
+  getBalance().toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function getTickets(){
+ try{
+  return JSON.parse(localStorage.getItem("casinoLotteryTickets") || "[]");
+ }catch(e){return [];}
+}
+function saveTickets(tickets){
+ localStorage.setItem("casinoLotteryTickets",JSON.stringify(tickets));
+}
+function makeGrid(id,max,isSpecial){
+ const grid=document.getElementById(id);
+ for(let n=1;n<=max;n++){
+  const b=document.createElement("button");
+  b.className="ball";
+  b.textContent=n;
+  b.type="button";
+  b.onclick=()=>toggleNumber(n,isSpecial);
+  grid.appendChild(b);
+ }
+}
+function refreshSelection(){
+ document.querySelectorAll("#whiteGrid .ball").forEach(b=>{
+  b.classList.toggle("selected",selectedWhite.includes(Number(b.textContent)));
+ });
+ document.querySelectorAll("#goldGrid .ball").forEach(b=>{
+  b.classList.toggle("selected",selectedGold===Number(b.textContent));
+ });
+ document.getElementById("whiteSelection").textContent=
+  "Selected: "+selectedWhite.length+" / 5 — "+selectedWhite.slice().sort((a,b)=>a-b).join(", ");
+ document.getElementById("goldSelection").textContent=
+  "Selected: "+(selectedGold===null?"None":selectedGold);
+}
+function toggleNumber(n,isSpecial){
+ if(isSpecial){
+  selectedGold=n;
+ }else if(selectedWhite.includes(n)){
+  selectedWhite=selectedWhite.filter(x=>x!==n);
+ }else if(selectedWhite.length<5){
+  selectedWhite.push(n);
+ }
+ refreshSelection();
+}
+function clearSelection(){
+ selectedWhite=[];
+ selectedGold=null;
+ document.getElementById("message").textContent="";
+ refreshSelection();
+}
+function randomNumbers(max,count){
+ const nums=[];
+ while(nums.length<count){
+  const n=Math.floor(Math.random()*max)+1;
+  if(!nums.includes(n))nums.push(n);
+ }
+ return nums.sort((a,b)=>a-b);
+}
+function quickPick(){
+ selectedWhite=randomNumbers(70,5);
+ selectedGold=Math.floor(Math.random()*24)+1;
+ refreshSelection();
+ document.getElementById("message").textContent="Quick Pick numbers selected!";
+}
+function saveTicket(){
+ const msg=document.getElementById("message");
+ if(selectedWhite.length!==5 || selectedGold===null){
+  msg.textContent="Please choose five white balls and one gold Mega Ball.";
+  return;
+ }
+ if(getBalance()<COST){
+  msg.textContent="You do not have enough coins. Please check your wallet.";
+  return;
+ }
+ const balance=getBalance()-COST;
+ localStorage.setItem("casinoBalance",String(balance));
+ const tickets=getTickets();
+ const ticket={
+  id:Date.now(),
+  game:GAME,
+  date:new Date().toLocaleString(),
+  white:selectedWhite.slice().sort((a,b)=>a-b),
+  special:selectedGold,
+  cost:COST,
+  checked:false,
+  result:"Not checked"
+ };
+ tickets.unshift(ticket);
+ saveTickets(tickets);
+
+ let activity=[];
+ try{activity=JSON.parse(localStorage.getItem("casinoActivity") || "[]");}catch(e){}
+ activity.unshift({
+  date:new Date().toLocaleString(),
+  activity:"Mega Millions",
+  description:"Purchased a Mega Millions ticket for 100 coins.",
+  status:"Played"
+ });
+ localStorage.setItem("casinoActivity",JSON.stringify(activity));
+
+ updateBalance();
+ renderTickets();
+ msg.textContent="Your Mega Millions ticket has been saved!";
+ clearSelection();
+}
+function compareTicket(ticket){
+ const matches=ticket.white.filter(n=>OFFICIAL.white.includes(n)).length;
+ const special=ticket.special===OFFICIAL.special;
+ let label=matches+" white ball match"+(matches===1?"":"es");
+ if(special)label+=" + Mega Ball";
+ if(matches===5 && special)label="5 white balls + Mega Ball";
+ else if(matches===5)label="5 white balls";
+ else if(matches===4 && special)label="4 white balls + Mega Ball";
+ else if(matches===4)label="4 white balls";
+ else if(matches===3 && special)label="3 white balls + Mega Ball";
+ else if(matches===3)label="3 white balls";
+ else if(matches===2 && special)label="2 white balls + Mega Ball";
+ else if(matches===1 && special)label="1 white ball + Mega Ball";
+ else if(matches===0 && special)label="Mega Ball only";
+ return {matches,special,label};
+}
+function checkTickets(){
+ const tickets=getTickets().filter(t=>t.game===GAME);
+ const resultBox=document.getElementById("checkResults");
+ if(!tickets.length){
+  resultBox.innerHTML='<p class="warning">You have no Mega Millions tickets to check.</p>';
+  return;
+ }
+ let output='<h3 style="text-align:center;color:#f4c542">Official result comparison</h3>';
+ tickets.forEach(t=>{
+  const r=compareTicket(t);
+  t.checked=true;
+  t.result=r.label;
+  output+='<div class="ticket"><strong>Ticket #'+t.id+'</strong><p class="result">'+r.label+'</p><p class="small">White balls matched: '+r.matches+' / 5. Mega Ball matched: '+(r.special?"Yes":"No")+'.</p></div>';
+ });
+ const all=getTickets();
+ const updated=all.map(t=>t.game===GAME ? (tickets.find(x=>x.id===t.id)||t) : t);
+ saveTickets(updated);
+ resultBox.innerHTML=output;
+ renderTickets();
+}
+function renderTickets(){
+ const tickets=getTickets().filter(t=>t.game===GAME);
+ const box=document.getElementById("ticketHistory");
+ if(!tickets.length){
+  box.innerHTML='<p class="history-empty">You have not saved any tickets yet.</p>';
+  return;
+ }
+ box.innerHTML="";
+ tickets.forEach(t=>{
+  const div=document.createElement("div");
+  div.className="ticket";
+  const balls=t.white.map(n=>'<span class="ticket-ball">'+n+'</span>').join("");
+  div.innerHTML='<strong>Mega Millions Ticket</strong><div class="ticket-balls">'+balls+'<span class="ticket-ball gold">'+t.special+'</span></div><p class="small">Saved: '+t.date+' · Cost: '+t.cost+' coins</p><p class="small">Status: '+(t.checked?t.result:"Waiting for result check")+'</p>';
+  box.appendChild(div);
+ });
+}
+makeGrid("whiteGrid",70,false);
+makeGrid("goldGrid",24,true);
+updateBalance();
+renderTickets();
+window.addEventListener("storage",e=>{if(e.key==="casinoBalance")updateBalance();});
+window.addEventListener("focus",updateBalance);
+</script>
+</body>
+</html>
+FF
