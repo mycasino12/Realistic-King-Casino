@@ -14,9 +14,7 @@ if(localStorage.getItem("casinoPaymentStatus") !== "approved"){
 </script>
 
 <style>
-*{
- box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
  margin:0;
@@ -47,9 +45,7 @@ nav a{
  margin:8px;
 }
 
-nav a:hover{
- color:#f4c542;
-}
+nav a:hover{color:#f4c542}
 
 .container{
  max-width:1100px;
@@ -77,9 +73,7 @@ h1{
  margin-top:25px;
 }
 
-.coin-panel h2{
- color:#f4c542;
-}
+.coin-panel h2{color:#f4c542}
 
 .coin-total{
  font-size:35px;
@@ -125,21 +119,19 @@ h1{
  border-color:#f4c542;
 }
 
-.symbol{
- font-size:65px;
-}
+.symbol{font-size:65px}
 
-.card h2{
- color:#f4c542;
-}
+.card h2{color:#f4c542}
 
 .card p{
  color:#bbb;
  line-height:1.5;
 }
 
-.status{
- color:#4ade80 !important;
+.status{color:#4ade80 !important}
+
+.lottery-status{
+ color:#f4c542 !important;
 }
 
 button{
@@ -153,9 +145,7 @@ button{
  width:100%;
 }
 
-button:hover{
- background:#ffe17b;
-}
+button:hover{background:#ffe17b}
 
 footer{
  text-align:center;
@@ -168,19 +158,12 @@ footer{
   justify-content:center;
   text-align:center;
  }
-
  nav{
   width:100%;
   text-align:center;
  }
-
- .container{
-  padding:18px;
- }
-
- .card{
-  padding:20px;
- }
+ .container{padding:18px}
+ .card{padding:20px}
 }
 </style>
 </head>
@@ -212,9 +195,7 @@ footer{
 
  <h2>🪙 Coin Score</h2>
 
- <div class="coin-total" id="coinTotal">
-  0.00
- </div>
+ <div class="coin-total" id="coinTotal">0.00</div>
 
  <p>score display only</p>
 
@@ -227,13 +208,12 @@ footer{
   <p>
    Gold Withdrawal
 
-Keep playing and enjoy the games! When coin is up to 20,000 Withdrawal. Let's save it all for you Mega hits!
+   Keep playing and enjoy the games! When coin is up to
+   20,000 Withdrawal. Let's save it all for you Mega hits!
 
-Enjoy the games and have fun! 🎮👑
+   Enjoy the games and have fun! 🎮👑
   </p>
-  <button onclick="closeWithdrawalMessage()">
-   Close
-  </button>
+  <button onclick="closeWithdrawalMessage()">Close</button>
  </div>
 
 </div>
@@ -246,9 +226,7 @@ Enjoy the games and have fun! 🎮👑
  <h2>Slot Machine</h2>
  <p>Explore the reels and see random symbol combinations.</p>
  <p class="status">Available</p>
- <button onclick="playGame('Slots.htm')">
- Play Now
- </button>
+ <button onclick="playGame('Slots.htm')">Play Now</button>
 </div>
 
 <!-- ROULETTE -->
@@ -257,9 +235,7 @@ Enjoy the games and have fun! 🎮👑
  <h2>Roulette</h2>
  <p>Explore the spinning wheel and random results.</p>
  <p class="status">Available</p>
- <button onclick="playGame('Roulette.html')">
- Play Now
- </button>
+ <button onclick="playGame('Roulette.html')">Play Now</button>
 </div>
 
 <!-- BLACKJACK -->
@@ -268,9 +244,7 @@ Enjoy the games and have fun! 🎮👑
  <h2>Blackjack</h2>
  <p>Explore the cards, scores and game rules.</p>
  <p class="status">Available</p>
- <button onclick="playGame('Blackjack.html')">
- Play Now
- </button>
+ <button onclick="playGame('Blackjack.html')">Play Now</button>
 </div>
 
 <!-- POKER -->
@@ -279,9 +253,7 @@ Enjoy the games and have fun! 🎮👑
  <h2>Poker</h2>
  <p>Explore five-card poker and card combinations.</p>
  <p class="status">Available</p>
- <button onclick="playGame('Poker.html')">
- Play Now
- </button>
+ <button onclick="playGame('Poker.html')">Play Now</button>
 </div>
 
 <!-- BACCARAT -->
@@ -290,9 +262,7 @@ Enjoy the games and have fun! 🎮👑
  <h2>Baccarat</h2>
  <p>Explore the cards and the basic Baccarat rules.</p>
  <p class="status">Available</p>
- <button onclick="playGame('baccarat.html')">
- Play Now
- </button>
+ <button onclick="playGame('baccarat.html')">Play Now</button>
 </div>
 
 <!-- CRAPS -->
@@ -301,9 +271,25 @@ Enjoy the games and have fun! 🎮👑
  <h2>Craps</h2>
  <p>Explore the dice and the basic Craps rules.</p>
  <p class="status">Available</p>
- <button onclick="playGame('craps.html')">
- Play Now
- </button>
+ <button onclick="playGame('craps.html')">Play Now</button>
+</div>
+
+<!-- POWERBALL -->
+<div class="card">
+ <div class="symbol">🔴</div>
+ <h2>Powerball</h2>
+ <p>Choose five white numbers and one red Powerball. Check your ticket against the published results.</p>
+ <p class="lottery-status"> Lottery</p>
+ <button onclick="playGame('Powerball.html')">Play Powerball</button>
+</div>
+
+<!-- MEGA MILLIONS -->
+<div class="card">
+ <div class="symbol">🟡</div>
+ <h2>Mega Millions</h2>
+ <p>Pick five white numbers and one gold Mega Ball. Try the lottery and check the results.</p>
+ <p class="lottery-status"> Lottery</p>
+ <button onclick="playGame('MegaMillions.html')">Play Mega Millions</button>
 </div>
 
 </div>
@@ -327,7 +313,6 @@ function checkPayment(){
 
 // READ THE SAME BALANCE USED BY ALL GAMES AND WALLET
 function updateCoinScore(){
-
     const balance = Number(
         localStorage.getItem("casinoBalance") || 0
     );
@@ -339,19 +324,15 @@ function updateCoinScore(){
         });
 }
 
-// DISPLAY BALANCE WHEN LOBBY OPENS
 updateCoinScore();
 
-// UPDATE WHEN ANOTHER TAB CHANGES THE BALANCE
 window.addEventListener("storage",function(event){
     if(event.key === "casinoBalance"){
         updateCoinScore();
     }
 });
 
-// UPDATE WHEN VISITOR RETURNS TO THIS PAGE
 window.addEventListener("focus",updateCoinScore);
-
 window.addEventListener("pageshow",updateCoinScore);
 
 document.addEventListener("visibilitychange",function(){
